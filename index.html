@@ -32,6 +32,19 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <!-- ========== CLIENT ========== -->
 <main class="wrap" id="client">
   <div class="card hero"><h1>Arrivez à Nouméa sans stress</h1><p>Vous remplissez un formulaire de 2 minutes, nous préparons votre arrivée.</p></div>
+  <div class="card" style="text-align:center;background:#f0f9ff;border-color:#087e96">
+    <h2 style="color:#087e96">Comment ça marche ?</h2>
+    <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;margin-top:16px;text-align:center">
+      <div style="flex:1;min-width:150px"><div style="font-size:2rem">📝</div><b>1. Vous faites votre demande</b><p class="muted" style="margin-top:4px">Formulaire en 2 minutes</p></div>
+      <div style="flex:1;min-width:150px"><div style="font-size:2rem">📞</div><b>2. On fait le point</b><p class="muted" style="margin-top:4px">Appel de préparation personnalisé</p></div>
+      <div style="flex:1;min-width:150px"><div style="font-size:2rem">🌴</div><b>3. Vous arrivez sereinement</b><p class="muted" style="margin-top:4px">Accueil et installation accompagnés</p></div>
+    </div>
+  </div>
+  <div class="card"><h2>Qui suis-je ?</h2>
+    <p>Je m'appelle <b>[Votre nom]</b>, j'ai fait le choix de m'installer en Nouvelle-Calédonie et je sais combien c'est complexe : trouver un logement, ouvrir un compte bancaire, scolariser les enfants, comprendre les démarches locales…</p>
+    <p style="margin-top:8px">C'est pour ça que j'ai créé ce service : vous accompagner de A à Z pour que votre installation se passe dans les meilleures conditions, sans stress ni mauvaise surprise.</p>
+    <p class="muted" style="margin-top:8px">Basé à Nouméa, disponible pour vous accompagner avant, pendant et après votre arrivée.</p>
+  </div>
   <div class="card"><h2>Forfait Arrivée</h2><p class="price">80 000 XPF</p>
     <ul><li>Appel de préparation avant le départ</li><li>Guide d'arrivée</li><li>Accueil et installation les premiers jours</li><li>Aide aux démarches (une demi-journée) : téléphone, banque, école, contrats</li><li>Mise en relation avec des agences et loueurs</li></ul>
     <p class="muted" style="margin-top:8px">Transport non compris. La recherche et la location du logement sont assurées par les agences.</p></div>
@@ -41,6 +54,13 @@ input[type=checkbox]{width:auto;margin-right:8px}
     <h3>Les premiers jours</h3><ul><li>Numéro local, compte bancaire, eau, électricité, internet, assurances.</li><li>Santé : confirmez votre couverture avec votre employeur.</li><li>Permis : vérifiez sa validité auprès de la DITTT.</li><li>Saison cyclonique (environ novembre à avril) : renseignez-vous sur les alertes.</li></ul>
     <p class="muted">Repères indicatifs, à confirmer auprès des organismes concernés.</p>
     <button class="btn alt noprint" type="button" onclick="print()">Imprimer le guide</button></section>
+  <section class="card" id="faq"><h2>Questions fréquentes</h2>
+    <details style="margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">Le forfait est-il remboursable ?</summary><p style="margin-top:8px">Oui, si vous annulez votre demande avant notre premier appel de préparation, vous êtes intégralement remboursé. Après cet échange, les frais engagés (réservations, démarches) restent dus.</p></details>
+    <details style="margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">Que se passe-t-il si mon vol est retardé ou annulé ?</summary><p style="margin-top:8px">Nous nous adaptons. Prévenez-nous dès que possible et nous réorganisons l'accueil en fonction de votre nouvel horaire.</p></details>
+    <details style="margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">Le logement est-il inclus dans le forfait ?</summary><p style="margin-top:8px">Non. Le forfait couvre l'accompagnement et la mise en relation. La recherche et la location du logement sont assurées par nos agences partenaires, en toute indépendance.</p></details>
+    <details style="margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">Travaillez-vous avec des familles avec enfants ?</summary><p style="margin-top:8px">Absolument. Nous avons l'habitude d'accompagner des familles : scolarisation, suivi médical, activities extrascolaires. Dites-nous vos besoins dans le formulaire.</p></details>
+    <details><summary style="font-weight:600;cursor:pointer">Comment se passe le paiement ?</summary><p style="margin-top:8px">Un acompte de 30 % est demandé à la confirmation de votre demande. Le solde est payable à votre arrivée. Conditions détaillées dans nos conditions de vente.</p></details>
+  </section>
   <form class="card" id="form">
     <h2>Ma demande</h2>
     <label>Nom *<input name="nom" required maxlength="80" autocomplete="name"></label>
@@ -211,5 +231,20 @@ if(!PUBLIC){
 }
 render();
 </script>
+<footer style="background:#0b2e4a;color:#fff;margin-top:24px;padding:24px 16px;text-align:center">
+  <div class="wrap" style="max-width:720px">
+    <p style="margin-bottom:12px"><b>🌊 Accueil Nouméa</b> — Votre installation en Nouvelle-Calédonie</p>
+    <p style="font-size:.85rem;opacity:.8;line-height:1.6">
+      <b>Mentions légales :</b> Enterprise individuelle [Votre nom] — Siège : Nouméa, Nouvelle-Calédonie<br>
+      Immatriculation : [Numéro RCS/CCI à compléter] — RC Pro : [Assurance à compléter]<br>
+      Contact : [votre@email.nc] — Tél : [votre numéro]
+    </p>
+    <p style="font-size:.85rem;opacity:.8;margin-top:12px">
+      <b>Conditions de vente :</b> Acompte de 30 % à la confirmation, solde à l'arrivée. Annulation et remboursement selon les conditions détaillées sur demande.<br>
+      Transport, logement et location de véhicule non inclus dans le forfait Arrivée.
+    </p>
+    <p style="font-size:.8rem;opacity:.6;margin-top:12px">© 2024 Accueil Nouméa. Tous droits réservés.</p>
+  </div>
+</footer>
 </body>
 </html>
