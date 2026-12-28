@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Stripe Payment Links -->
+<script src="https://js.stripe.com/v3/"></script>
 <style>
 :root {
   --primary: #0a1f3a;
@@ -301,6 +304,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <li class="na">Accompagnement sur place</li>
           </ul>
           <button class="btn-pack" onclick="selectPack('essentiel')">Choisir</button>
+          <button class="btn-pack" onclick="payPack('essentiel')" style="background:var(--success);margin-top:8px">💳 Payer en ligne</button>
         </div>
         <div class="pack-card featured animate-fade-up delay-2">
           <div class="pack-icon">🏆</div>
@@ -315,6 +319,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <li><b>Suivi personnalisé</b></li>
           </ul>
           <button class="btn-pack" onclick="selectPack('confort')">Choisir</button>
+          <button class="btn-pack" onclick="payPack('confort')" style="background:var(--success);margin-top:8px">💳 Payer en ligne</button>
         </div>
         <div class="pack-card animate-fade-up delay-3">
           <div class="pack-icon">👑</div>
@@ -329,6 +334,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <li><b>Tarif sur mesure</b></li>
           </ul>
           <button class="btn-pack" onclick="selectPack('premium')">Choisir</button>
+          <button class="btn-pack" onclick="payPack('premium')" style="background:var(--success);margin-top:8px">💳 Payer en ligne</button>
         </div>
       </div>
     </div>
@@ -1038,6 +1044,68 @@ document.addEventListener("input", function(e) {
 
 // Mise à jour initiale
 updateRecap();
+
+// ========== SYNCHRONISATION CLOUD (JSONBin.io) ==========
+const JSONBIN_API = "https://api.jsonbin.io/v3/b/";
+const JSONBIN_KEY = ""; // À configurer avec votre clé JSONBin
+
+let cloudEnabled = false;
+let lastSync = 0;
+
+async function syncToCloud() {
+  if (!JSONBIN_KEY) return;
+  try {
+    const res = await fetch(JSONBIN_API + JSONBIN_KEY, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_KEY },
+      body: JSON.stringify(db)
+    });
+    if (res.ok) { lastSync = Date.now(); cloudEnabled = true; }
+  } catch(e) { console.log("Sync cloud échouée:", e); }
+}
+
+async function syncFromCloud() {
+  if (!JSONBIN_KEY) return;
+  try {
+    const res = await fetch(JSONBIN_API + JSONBIN_KEY + "/latest", {
+      headers: { "X-Master-Key": JSONBIN_KEY }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.record && data.record.dossiers) {
+        db = data.record;
+        save();
+        renderAdmin();
+      }
+    }
+  } catch(e) { console.log("Sync cloud échouée:", e); }
+}
+
+// Sauvegarde locale + cloud
+const originalSave = save;
+save = function() {
+  originalSave();
+  syncToCloud();
+};
+
+// Synchro périodique toutes les 30 secondes
+setInterval(() => { if (cloudEnabled) syncFromCloud(); }, 30000);
+
+// ========== PAIEMENTS STRIPE ==========
+const STRIPE_PRICES = {
+  essentiel: "https://buy.stripe.com/YOUR_ESSENTIEL_LINK",
+  confort: "https://buy.stripe.com/YOUR_CONFORT_LINK",
+  premium: "https://buy.stripe.com/YOUR_PREMIUM_LINK"
+};
+
+window.payPack = function(pack) {
+  const url = STRIPE_PRICES[pack];
+  if (url && !url.includes("YOUR_")) {
+    window.open(url, "_blank");
+  } else {
+    alert("Lien de paiement à configurer. Contactez-nous pour le paiement.");
+  }
+};
 
 // ========== CARTE NOUMÉA ==========
 let map, marker;
