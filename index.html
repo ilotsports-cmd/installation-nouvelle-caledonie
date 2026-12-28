@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
 :root {
   --primary: #0a1f3a;
@@ -342,6 +343,13 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
       </div>
       <div class="form-card animate-fade-up">
+        <div class="form-group">
+          <label>📍 Quartier souhaité</label>
+          <div id="map" style="height:300px;border-radius:12px;margin-bottom:12px;border:2px solid var(--border);"></div>
+          <p style="font-size:0.8rem;color:var(--text-light)">Cliquez sur la carte pour sélectionner votre quartier préféré.</p>
+          <input type="hidden" id="quartier" name="quartier">
+          <p id="quartierDisplay" style="font-size:0.9rem;color:var(--primary);font-weight:600;margin-top:8px;"></p>
+        </div>
         <form id="contactForm">
           <div class="form-group">
             <label for="pack">Pack souhaité</label>
@@ -579,6 +587,7 @@ $("#contactForm").onsubmit = function(e) {
   const dossier = {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
+    quartier: v.quartier || "",
     pack: v.pack || "confort",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
     statut: "nouveau", createdAt: jour()
@@ -650,7 +659,7 @@ function renderDossiers() {
     return `<div class="dossier-card status-${d.statut}">
       <div class="dossier-header">
         <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span><span class="pack-badge">${pi.nom}</span></h4>
-        <div class="dossier-meta">${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${opts.join(" ")}</div>
+        <div class="dossier-meta">${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} ${d.quartier ? "· 📍 " + esc(d.quartier) : ""} · ${opts.join(" ")}</div>
       </div>
       <div class="dossier-actions">
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
@@ -660,6 +669,7 @@ function renderDossiers() {
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
         <button class="btn btn-outline btn-sm" data-edit="${d.id}">✏️ Modifier</button>
+        <button class="btn btn-accent btn-sm" data-propose="${d.id}">📨 Proposer</button>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter</button>
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">Suppr.</button>
       </div>
@@ -676,6 +686,18 @@ function renderDossiers() {
     pushHistory("update", { id: d.id, previous: { ...d } });
     d.nom = nom; d.email = email; d.tel = tel; d.arrivee = arrivee;
     save(); renderAdmin(); alert("✅ Dossier modifié.");
+  });
+  $$("[data-propose]").forEach(b => b.onclick = () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.propose);
+    if (!d) return;
+    const type = prompt("Type de proposition (logement/véhicule/navette) :", "logement");
+    if (!type) return;
+    const detail = prompt("Détails de la proposition :", "");
+    if (detail === null) return;
+    const p = PACKS[d.pack] || PACKS.confort;
+    const s = encodeURIComponent(`Proposition pour vous — Pack ${p.nom}`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter cette proposition ?\nRépondez simplement à cet email avec "OUI" ou "NON".\n\nÀ très vite,\nNicolas Richitte\nAccueil Nouméa`);
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
   $$("[data-mail]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.mail);
@@ -704,6 +726,65 @@ $("#btnImport").onclick = () => $("#fileInput").click();
 $("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 if (isLoggedIn()) showAdmin();
+
+// ========== CARTE NOUMÉA ==========
+let map, marker;
+const QUARTIERS = {
+  "Anse Vata": [-22.2833, 166.4500],
+  "Baie des Citrons": [-22.2950, 166.4400],
+  "Magenta": [-22.2700, 166.4600],
+  "Centre-ville": [-22.2758, 166.4580],
+  "Quartier Latin": [-22.2780, 166.4550],
+  "Dumbéa": [-22.2400, 166.4800],
+  "Païta": [-22.1500, 166.1500],
+  "Le Mont-Dore": [-22.2000, 166.5500]
+};
+
+function initMap() {
+  if (typeof L === 'undefined') return;
+  map = L.map('map').setView([-22.2758, 166.4580], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+  
+  // Markers pour les quartiers
+  Object.entries(QUARTIERS).forEach(([nom, coords]) => {
+    L.marker(coords).addTo(map)
+      .bindPopup(`<b>${nom}</b><br><button onclick="selectQuartier('${nom}')" style="margin-top:4px;padding:4px 8px;background:#f97316;color:white;border:none;border-radius:4px;cursor:pointer;">Choisir ce quartier</button>`);
+  });
+  
+  map.on('click', function(e) {
+    if (marker) map.removeLayer(marker);
+    marker = L.marker(e.latlng).addTo(map);
+    // Trouver le quartier le plus proche
+    let closest = null, minDist = Infinity;
+    Object.entries(QUARTIERS).forEach(([nom, coords]) => {
+      const dist = Math.sqrt(Math.pow(coords[0]-e.latlng.lat, 2) + Math.pow(coords[1]-e.latlng.lng, 2));
+      if (dist < minDist) { minDist = dist; closest = nom; }
+    });
+    if (closest && minDist < 0.05) selectQuartier(closest);
+  });
+}
+
+window.selectQuartier = function(nom) {
+  $("#quartier").value = nom;
+  $("#quartierDisplay").textContent = "📍 Quartier sélectionné : " + nom;
+  if (map && QUARTIERS[nom]) {
+    map.setView(QUARTIERS[nom], 14);
+    if (marker) map.removeLayer(marker);
+    marker = L.marker(QUARTIERS[nom]).addTo(map);
+  }
+};
+
+// Charger Leaflet dynamiquement
+if (!document.querySelector('script[src*="leaflet"]')) {
+  const script = document.createElement('script');
+  script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  script.onload = initMap;
+  document.head.appendChild(script);
+} else {
+  initMap();
+}
 </script>
 
 </body>
