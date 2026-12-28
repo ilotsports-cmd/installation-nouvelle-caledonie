@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil Nouméa | Votre installation en Nouvelle-Calédonie</title>
+<title>Accueil Nouméa | Pack Sérénité — Votre installation en Nouvelle-Calédonie</title>
 <style>
 :root {
   --primary: #0a2e4a;
@@ -47,14 +47,15 @@ nav .btn-admin { background: var(--accent); color: white; padding: 6px 14px; bor
   text-align: center;
 }
 .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
-.hero p { font-size: 1.1rem; opacity: 0.9; max-width: 500px; margin: 0 auto; }
+.hero p { font-size: 1.1rem; opacity: 0.9; max-width: 550px; margin: 0 auto; }
 
 section { padding: 48px 0; }
 .section-title { text-align: center; margin-bottom: 32px; }
 .section-title h2 { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
 .section-title p { color: var(--text-light); }
 
-.main-offer {
+/* Pack principal */
+.pack-card {
   background: white;
   border-radius: 20px;
   padding: 36px;
@@ -64,7 +65,7 @@ section { padding: 48px 0; }
   margin: 0 auto;
   text-align: center;
 }
-.main-offer .badge {
+.pack-card .badge {
   display: inline-block;
   background: var(--accent);
   color: white;
@@ -74,11 +75,11 @@ section { padding: 48px 0; }
   font-weight: 600;
   margin-bottom: 16px;
 }
-.main-offer h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 8px; }
-.main-offer .price { font-size: 3.5rem; font-weight: 800; color: var(--accent); margin: 16px 0; }
-.main-offer .price small { font-size: 1.2rem; color: var(--text-light); font-weight: 500; }
-.main-offer ul { list-style: none; text-align: left; margin: 24px 0; }
-.main-offer li {
+.pack-card h3 { color: var(--primary); font-size: 1.6rem; margin-bottom: 8px; }
+.pack-card .price { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 16px 0; }
+.pack-card .price small { font-size: 1.1rem; color: var(--text-light); font-weight: 500; }
+.pack-card ul { list-style: none; text-align: left; margin: 24px 0; }
+.pack-card li {
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -86,36 +87,44 @@ section { padding: 48px 0; }
   gap: 12px;
   font-size: 1rem;
 }
-.main-offer li:last-child { border-bottom: none; }
-.main-offer li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
+.pack-card li:last-child { border-bottom: none; }
+.pack-card li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
+.pack-card .note {
+  background: #f0f9ff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 16px;
+}
 
-/* Ce que nous faisons pour vous */
-.how-grid {
+/* Étapes */
+.steps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
   margin-top: 24px;
 }
-.how-card {
+.step-card {
   background: white;
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 20px;
   text-align: center;
 }
-.how-card .icon { font-size: 2rem; margin-bottom: 8px; }
-.how-card h4 { color: var(--primary); margin-bottom: 8px; }
-.how-card p { color: var(--text-light); font-size: 0.9rem; }
-.how-card .free {
+.step-card .step-num {
   display: inline-block;
-  background: var(--success);
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
   color: white;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-top: 8px;
+  border-radius: 50%;
+  line-height: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
+.step-card h4 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+.step-card p { color: var(--text-light); font-size: 0.85rem; }
 
 /* Form */
 .form-section { background: var(--primary); color: white; }
@@ -295,7 +304,7 @@ footer {
 
 @media (max-width: 768px) {
   .hero h1 { font-size: 1.6rem; }
-  .main-offer .price { font-size: 2.5rem; }
+  .pack-card .price { font-size: 2.2rem; }
   .form-row { grid-template-columns: 1fr; }
   .dossier-header { flex-direction: column; gap: 8px; }
 }
@@ -317,31 +326,32 @@ footer {
 <div id="client">
   <header class="hero">
     <div class="wrap">
-      <h1>Installez-vous en Nouvelle-Calédonie<br>en toute sérénité</h1>
-      <p>Nous nous occupons de tout pour vous : dossiers, mises en relation avec les meilleurs professionnels. Vous arrivez, vous choisissez, nous finalisons.</p>
+      <h1>Votre Pack Sérénité<br>pour arriver en Nouvelle-Calédonie</h1>
+      <p>Vous avez une prime d'installation ? Nous organisons tout pour que vous arriviez et vous installiez sans stress : logement, véhicule, démarches.</p>
     </div>
   </header>
 
   <section>
     <div class="wrap">
       <div class="section-title">
-        <h2>Notre forfait</h2>
-        <p>Un service complet pour une installation sans stress</p>
+        <h2>Le Pack Sérénité</h2>
+        <p>Tout est organisé avant votre arrivée. Vous arrivez, vous installez, nous finalisons.</p>
       </div>
-      <div class="main-offer">
-        <span class="badge">⭐ Tout inclus</span>
-        <h3>Forfait Arrivée</h3>
-        <div class="price">80 000 <small>XPF</small></div>
+      <div class="pack-card">
+        <span class="badge">⭐ Clé en main</span>
+        <h3>Pack Sérénité</h3>
+        <div class="price">Sur devis <small>selon vos besoins</small></div>
         <ul>
-          <li>Appel de préparation avant votre départ</li>
-          <li><b>Mise en relation gratuite</b> avec nos agences immobilières agréées</li>
-          <li><b>Dossier bancaire complet</b> préparé pour BCI, BNC, BNP ou Société Générale</li>
-          <li><b>Mise en relation gratuite</b> avec nos loueurs et transporteurs agréés</li>
-          <li>Guide d'arrivée personnalisé</li>
-          <li>Accueil et installation les premiers jours</li>
-          <li>Accompagnement aux démarches (téléphone, école, contrats)</li>
+          <li><b>Appel de préparation</b> — planning, budget, vos besoins</li>
+          <li><b>Logement temporaire réservé</b> — un meublé dès votre jour d'arrivée</li>
+          <li><b>Véhicule réservé</b> — votre voiture vous attend sur place</li>
+          <li><b>Mise en relation gratuite</b> avec nos agences et loueurs agréés</li>
+          <li><b>Dossier bancaire préparé</b> — BCI, BNC, BNP ou Société Générale</li>
+          <li><b>Accompagnement sur place</b> — les premiers jours, sans stress</li>
         </ul>
-        <p style="color:var(--text-light);font-size:0.9rem">Logement, véhicule et transport sont payés directement aux professionnels. Nous ne prenons aucune commission.</p>
+        <div class="note">
+          ℹ️ Le logement, le véhicule et le transport sont payés directement aux professionnels agréés. Nous organisons et accompagnons — nous ne prenons aucune commission sur ces prestations.
+        </div>
       </div>
     </div>
   </section>
@@ -349,33 +359,29 @@ footer {
   <section style="background:#f0f9ff">
     <div class="wrap">
       <div class="section-title">
-        <h2>Comment nous vous aidons</h2>
-        <p>Des services simples, tout est préparé avant votre arrivée</p>
+        <h2>Comment ça se passe</h2>
+        <p>Simple, clair, sans surprise</p>
       </div>
-      <div class="how-grid">
-        <div class="how-card">
-          <div class="icon">🏠</div>
-          <h4>Logement</h4>
-          <p>Nous vous mettons en relation avec des agences immobilières agréées. Vous recevez leurs offres avant votre arrivée.</p>
-          <span class="free">Mise en relation offerte</span>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Vous nous contactez</h4>
+          <p>Formulaire en 2 minutes avec vos besoins et votre date d'arrivée.</p>
         </div>
-        <div class="how-card">
-          <div class="icon">🚗</div>
-          <h4>Véhicule</h4>
-          <p>Nous vous connectons avec des loueurs de confiance. Choisissez votre véhicule sur place.</p>
-          <span class="free">Mise en relation offerte</span>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>On prépare tout</h4>
+          <p>Appel, réservation du logement et du véhicule, dossiers préparés.</p>
         </div>
-        <div class="how-card">
-          <div class="icon">✈️</div>
-          <h4>Transport</h4>
-          <p>Navette aéroport Tontouta ↔ Nouméa avec des transporteurs agréés.</p>
-          <span class="free">Mise en relation offerte</span>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Vous arrivez</h4>
+          <p>Votre logement et votre voiture vous attendent. Vous installez.</p>
         </div>
-        <div class="how-card">
-          <div class="icon">🏦</div>
-          <h4>Banque</h4>
-          <p>Votre dossier complet préparé pour BCI, BNC, BNP ou Société Générale.</p>
-          <span class="free">Inclus au forfait</span>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>On finalise</h4>
+          <p>Nous vous accompagnons les premiers jours pour les démarches.</p>
         </div>
       </div>
     </div>
@@ -384,8 +390,8 @@ footer {
   <section id="contact" class="form-section">
     <div class="wrap">
       <div class="section-title">
-        <h2>Demandez votre forfait</h2>
-        <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
+        <h2>Demandez votre Pack Sérénité</h2>
+        <p>Remplissez ce formulaire, nous vous recontactons sous 24h pour établir votre devis</p>
       </div>
       <div class="form-card">
         <form id="contactForm">
@@ -411,7 +417,7 @@ footer {
           </div>
           <div class="form-group">
             <label>De quoi avez-vous besoin ?</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Recherche de logement</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Logement temporaire</label>
             <div id="logement_opts" class="hidden" style="margin-left:28px;margin-bottom:8px">
               <select name="logement_type" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;margin-bottom:8px">
                 <option value="">Type de logement...</option>
@@ -423,7 +429,7 @@ footer {
               <label class="checkbox-item" style="padding:6px 10px;margin-bottom:4px"><input type="checkbox" name="logement_cuisine"> 🍳 Avec cuisine équipée</label>
               <label class="checkbox-item" style="padding:6px 10px"><input type="checkbox" name="logement_meuble"> 🛋️ Meublé</label>
             </div>
-            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Location de véhicule</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
             <div id="vehicule_opts" class="hidden" style="margin-left:28px;margin-bottom:8px">
               <select name="vehicule_type" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px">
                 <option value="">Type de véhicule...</option>
@@ -435,8 +441,8 @@ footer {
                 <option value="pick-up">Pick-up / Utilitaire</option>
               </select>
             </div>
-            <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Navette aéroport</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Aide pour ouvrir un compte bancaire</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Transfert aéroport</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Ouverture de compte bancaire</label>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -444,9 +450,13 @@ footer {
               <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
             </div>
             <div class="form-group">
-              <label for="budget">Budget logement / mois (XPF)</label>
-              <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
+              <label for="duree">Durée du logement temporaire (semaines)</label>
+              <input type="number" id="duree" name="duree" min="1" max="52" value="2" placeholder="2">
             </div>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget logement / mois (XPF)</label>
+            <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
           </div>
           <div class="form-group">
             <label for="notes">Précisions (école, animaux, quartier...)</label>
@@ -456,7 +466,7 @@ footer {
             <input type="checkbox" required>
             J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires agréés.
           </label>
-          <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+          <button type="submit" class="btn-submit">Demander mon devis →</button>
         </form>
       </div>
     </div>
@@ -520,7 +530,7 @@ footer {
 
 <footer>
   <div class="wrap">
-    <p><b>🌊 Accueil Nouméa</b> — Votre installation en Nouvelle-Calédonie</p>
+    <p><b>🌊 Accueil Nouméa</b> — Pack Sérénité pour votre installation</p>
     <p>Entreprise individuelle — Nouméa, Nouvelle-Calédonie</p>
     <p>Contact : [votre@email.nc] — Tél : [votre numéro]</p>
     <p style="margin-top:12px;font-size:0.8rem;opacity:0.6">© 2024 Accueil Nouméa. Tous droits réservés.</p>
@@ -534,7 +544,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v3";
+const KEY = "accueil_noumea_v4";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => d ? d.split("-").reverse().join("/") : "?";
@@ -577,6 +587,7 @@ $("#contactForm").onsubmit = function(e) {
     id: uid(),
     nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1",
+    duree: v.duree || "2",
     budget: v.budget || "", notes: v.notes || "",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque,
     logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble,
@@ -589,7 +600,7 @@ $("#contactForm").onsubmit = function(e) {
   this.reset();
   $("#logement_opts").classList.add("hidden");
   $("#vehicule_opts").classList.add("hidden");
-  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h.");
+  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h pour votre devis.");
 };
 
 let currentMonth = moisDe(jour());
@@ -613,8 +624,8 @@ function renderDossiers() {
   $("#dossiersList").innerHTML = list.map(d => {
     const opts = [];
     if (d.opt_logement) {
-      let l = "🏨 Logement";
-      if (d.logement_type) l += ` (${d.logement_type.replace("_"," ")})`;
+      let l = `🏨 Logement (${d.duree || "2"} sem.)`;
+      if (d.logement_type) l += ` — ${d.logement_type.replace("_"," ")}`;
       if (d.logement_cuisine) l += " +cuisine";
       if (d.logement_meuble) l += " +meublé";
       opts.push(l);
@@ -624,7 +635,7 @@ function renderDossiers() {
       if (d.vehicule_type) v += ` (${d.vehicule_type})`;
       opts.push(v);
     }
-    if (d.opt_navette) opts.push("✈️ Navette");
+    if (d.opt_navette) opts.push("✈️ Transfert");
     if (d.opt_banque) opts.push("🏦 Banque");
     const statutLabels = { nouveau: "Nouveau", contacte: "Contacté", termine: "Terminé" };
     return `<div class="dossier-card">
@@ -659,8 +670,8 @@ function renderDossiers() {
   $$("[data-mail]").forEach(btn => btn.onclick = () => {
     const d = db.dossiers.find(x => x.id === btn.dataset.mail);
     if (!d) return;
-    const subject = encodeURIComponent("Votre demande d'arrivée en Nouvelle-Calédonie");
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour préparer votre installation ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
+    const subject = encodeURIComponent("Votre Pack Sérénité — Arrivée en Nouvelle-Calédonie");
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande de Pack Sérénité pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour établir votre devis personnalisé ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
     window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
   });
   $$("[data-partner]").forEach(btn => btn.onclick = () => {
@@ -672,7 +683,8 @@ function renderDossiers() {
     const subject = encodeURIComponent(`Mise en relation - Arrivée le ${fr(d.arrivee)}`);
     let detail = "";
     if (type === "logement") {
-      detail = `Type recherché : ${d.logement_type ? d.logement_type.replace(/_/g," ") : "Non précisé"}\n`;
+      detail = `Durée : ${d.duree || "2"} semaines\n`;
+      detail += `Type recherché : ${d.logement_type ? d.logement_type.replace(/_/g," ") : "Non précisé"}\n`;
       if (d.logement_cuisine) detail += "Cuisine équipée : Oui\n";
       if (d.logement_meuble) detail += "Meublé : Oui\n";
       if (d.budget) detail += `Budget : ${d.budget} XPF/mois\n`;
@@ -680,7 +692,7 @@ function renderDossiers() {
       detail = `Type de véhicule : ${d.vehicule_type || "Non précisé"}\n`;
     }
     const body = encodeURIComponent(
-      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous.\n\n` +
+      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous pour son Pack Sérénité.\n\n` +
       `Arrivée : ${fr(d.arrivee)}\nPersonnes : ${d.foyer}\n` +
       detail +
       (d.notes ? `Précisions : ${d.notes}\n` : "") +
