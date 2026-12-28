@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil Nouméa | Pack Sérénité — Votre installation en toute sérénité</title>
+<title>Accueil Nouméa | Pack Sérénité — Arrivez l'esprit libre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,10 +20,7 @@
   --text: #0f172a;
   --text-light: #64748b;
   --border: #e2e8f0;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
   --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
   --radius: 16px;
   --radius-lg: 24px;
@@ -38,21 +35,18 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .hidden { display: none !important; }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.3); } 50% { box-shadow: 0 0 40px rgba(249, 115, 22, 0.6); } }
 @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 .animate-fade-up { animation: fadeUp 0.8s ease-out both; }
-.animate-fade-in { animation: fadeIn 1s ease-out both; }
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.3s; }
 .delay-4 { animation-delay: 0.4s; }
-.delay-5 { animation-delay: 0.5s; }
 
 nav {
   background: rgba(10, 31, 58, 0.95);
@@ -62,23 +56,20 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 nav .wrap { display: flex; justify-content: space-between; align-items: center; }
 nav .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 nav .logo .wave { font-size: 1.8rem; animation: float 3s ease-in-out infinite; }
 nav .nav-actions { display: flex; gap: 16px; align-items: center; }
-nav a, nav button { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; font-weight: 500; background: none; border: none; cursor: pointer; font-family: inherit; transition: color 0.2s; }
-nav a:hover, nav button:hover { color: white; }
-nav .btn-admin { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 8px 20px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); transition: all 0.3s; }
-nav .btn-admin:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5); }
+nav a, nav button { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; font-weight: 500; background: none; border: none; cursor: pointer; font-family: inherit; }
+nav .btn-admin { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 8px 20px; border-radius: 50px; font-weight: 600; }
 
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, #0d2a4a 100%);
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
   color: white;
-  padding: 80px 0 100px;
+  padding: 100px 0 120px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -95,157 +86,154 @@ nav .btn-admin:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(
 .hero .wrap { position: relative; z-index: 1; }
 .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.15; letter-spacing: -0.02em; }
 .hero h1 .accent { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.hero p { font-size: 1.25rem; opacity: 0.9; max-width: 600px; margin: 0 auto 24px; font-weight: 300; }
-.hero .single-contact { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; padding: 10px 24px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; backdrop-filter: blur(8px); }
+.hero p { font-size: 1.3rem; opacity: 0.9; max-width: 550px; margin: 0 auto 24px; font-weight: 300; }
+.hero .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; padding: 10px 24px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; }
 
 section { padding: 80px 0; }
 .section-title { text-align: center; margin-bottom: 48px; }
 .section-title .eyebrow { display: inline-block; color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
-.section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; letter-spacing: -0.01em; }
+.section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
 .section-title p { color: var(--text-light); font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
 
-.packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch; }
+/* Packs simplifiés */
+.packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch; }
 .pack-card {
   background: var(--card);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-md);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-lg);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
+  text-align: center;
 }
-.pack-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); transform: scaleX(0); transition: transform 0.4s; }
-.pack-card:hover::before { transform: scaleX(1); }
-.pack-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); border-color: transparent; }
+.pack-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); }
 .pack-card.featured { border: 2px solid var(--accent); background: linear-gradient(180deg, #fff 0%, #fff7ed 100%); }
-.pack-card.featured::before { transform: scaleX(1); }
-.pack-card.featured::after { content: '★ Le plus choisi'; position: absolute; top: 20px; right: -35px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 6px 40px; font-size: 0.7rem; font-weight: 700; transform: rotate(45deg); letter-spacing: 0.05em; }
-.pack-card h3 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.5rem; margin-bottom: 4px; text-align: center; }
-.pack-card .pack-sub { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; }
-.pack-card .price { font-size: 2rem; font-weight: 900; color: var(--accent); text-align: center; margin: 16px 0; letter-spacing: -0.02em; }
-.pack-card .price small { font-size: 0.9rem; color: var(--text-light); font-weight: 500; display: block; margin-top: 4px; }
-.pack-card ul { list-style: none; flex: 1; margin: 20px 0; }
-.pack-card li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
-.pack-card li:last-child { border-bottom: none; }
-.pack-card li::before { content: ''; width: 20px; height: 20px; background: var(--success); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.pack-card li::after { content: '✓'; color: white; font-size: 0.7rem; font-weight: bold; margin-left: -20px; margin-top: 4px; }
-.pack-card li.na { color: var(--text-light); opacity: 0.5; }
-.pack-card li.na::before { background: var(--border); }
-.pack-card li.na::after { content: '✕'; }
-.pack-card .btn-pack { display: block; width: 100%; text-align: center; padding: 16px; border-radius: 12px; font-weight: 700; text-decoration: none; margin-top: 20px; background: var(--primary); color: white; border: none; cursor: pointer; font-family: inherit; font-size: 1rem; transition: all 0.3s; }
-.pack-card.featured .btn-pack { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); animation: pulse-glow 2s ease-in-out infinite; }
+.pack-card.featured::after {
+  content: '★ Populaire';
+  position: absolute;
+  top: 20px;
+  right: -35px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 6px 40px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(45deg);
+}
+.pack-icon { font-size: 3rem; margin-bottom: 16px; }
+.pack-card h3 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.6rem; margin-bottom: 8px; }
+.pack-card .pack-sub { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; min-height: 48px; }
+.pack-card .price { font-size: 2.2rem; font-weight: 900; color: var(--accent); margin: 16px 0; }
+.pack-card .price small { font-size: 0.9rem; color: var(--text-light); font-weight: 500; display: block; }
+.pack-card ul { list-style: none; flex: 1; margin: 20px 0; text-align: left; }
+.pack-card li { padding: 8px 0; display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
+.pack-card li::before { content: '✓'; color: var(--success); font-weight: bold; flex-shrink: 0; }
+.pack-card li.na { color: var(--text-light); opacity: 0.4; }
+.pack-card li.na::before { content: '—'; }
+.pack-card .btn-pack {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s;
+  margin-top: 20px;
+}
+.pack-card.featured .btn-pack { background: linear-gradient(135deg, var(--accent), var(--accent-2)); animation: pulse-glow 2s ease-in-out infinite; }
 .pack-card .btn-pack:hover { transform: translateY(-2px); }
 
-.pack-note { text-align: center; margin-top: 32px; color: var(--text-light); font-size: 0.9rem; max-width: 600px; margin-left: auto; margin-right: auto; background: #f0f9ff; padding: 16px 24px; border-radius: var(--radius); border: 1px solid #bae6fd; }
-
-.form-section { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: white; position: relative; overflow: hidden; }
-.form-section::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%); border-radius: 50%; }
-.form-section .wrap { position: relative; z-index: 1; }
+/* Form */
+.form-section { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: white; }
 .form-section .section-title h2 { color: white; }
 .form-section .section-title p { color: rgba(255,255,255,0.7); }
 .form-section .section-title .eyebrow { color: var(--accent-2); }
-.form-card { background: white; border-radius: var(--radius-lg); padding: 36px; max-width: 520px; margin: 0 auto; color: var(--text); box-shadow: var(--shadow-2xl); }
+.form-card { background: white; border-radius: var(--radius-lg); padding: 36px; max-width: 500px; margin: 0 auto; color: var(--text); box-shadow: var(--shadow-2xl); }
 .form-group { margin-bottom: 20px; }
 .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary); font-size: 0.9rem; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; font-family: inherit; transition: all 0.2s; background: var(--bg); }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: white; box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; font-family: inherit; background: var(--bg); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: white; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.checkbox-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bg); border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: all 0.2s; border: 2px solid transparent; }
-.checkbox-item:hover { background: #f1f5f9; }
+.checkbox-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bg); border-radius: 10px; cursor: pointer; margin-bottom: 10px; border: 2px solid transparent; }
 .checkbox-item:has(input:checked) { background: #fff7ed; border-color: var(--accent); }
-.checkbox-item input { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
-.btn-submit { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 18px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 12px; transition: all 0.3s; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); }
-.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5); }
+.checkbox-item input { width: 20px; height: 20px; accent-color: var(--accent); }
+.btn-submit { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 18px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 12px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4); }
+.btn-submit:hover { transform: translateY(-2px); }
 
+/* Login */
 #login { display: none; min-height: 100vh; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); align-items: center; justify-content: center; padding: 20px; }
 #login.active { display: flex; }
 .login-card { background: white; border-radius: var(--radius-lg); padding: 48px; max-width: 420px; width: 100%; text-align: center; box-shadow: var(--shadow-2xl); animation: fadeUp 0.5s ease-out; }
 .login-card .lock-icon { font-size: 3.5rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
 .login-card h2 { font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 8px; font-size: 1.8rem; }
-.login-card p { color: var(--text-light); margin-bottom: 28px; font-size: 0.95rem; }
-.login-card input { width: 100%; padding: 16px; border: 2px solid var(--border); border-radius: 12px; font-size: 1.2rem; text-align: center; letter-spacing: 6px; font-family: monospace; margin-bottom: 20px; transition: all 0.2s; }
-.login-card input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1); }
-.login-card .btn-login { width: 100%; background: var(--primary); color: white; padding: 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
-.login-card .btn-login:hover { background: var(--primary-2); transform: translateY(-2px); }
+.login-card p { color: var(--text-light); margin-bottom: 28px; }
+.login-card input { width: 100%; padding: 16px; border: 2px solid var(--border); border-radius: 12px; font-size: 1.2rem; text-align: center; letter-spacing: 6px; font-family: monospace; margin-bottom: 20px; }
+.login-card input:focus { outline: none; border-color: var(--accent); }
+.login-card .btn-login { width: 100%; background: var(--primary); color: white; padding: 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; }
 .login-card .error { color: #dc2626; font-size: 0.85rem; margin-top: 16px; display: none; }
 .login-card .back-link { display: block; margin-top: 20px; color: var(--text-light); text-decoration: none; font-size: 0.85rem; }
-.login-card .back-link:hover { color: var(--primary); }
 
+/* Admin */
 #admin { display: none; padding: 40px 0; min-height: 100vh; }
-#admin.active { display: block; animation: fadeIn 0.4s; }
+#admin.active { display: block; }
 .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
 .admin-header h2 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 2rem; }
-.admin-header .user-badge { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-top: 8px; }
-.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; font-family: inherit; font-size: 0.9rem; transition: all 0.2s; }
-.btn:hover { transform: translateY(-1px); }
+.admin-header .user-badge { background: var(--primary); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; font-size: 0.9rem; }
 .btn-primary { background: var(--primary); color: white; }
 .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
 .btn-outline { background: white; color: var(--primary); border: 2px solid var(--border); }
-.btn-outline:hover { border-color: var(--primary); }
-.btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
-.btn-danger { background: #dc2626; color: white; }
+.btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
-.dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 32px; }
-.stat-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; transition: all 0.3s; position: relative; overflow: hidden; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.stat-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
 .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.stat-card { position: relative; overflow: hidden; }
 .stat-card.stat-total::before { background: var(--primary); }
 .stat-card.stat-nouveau::before { background: #f59e0b; }
 .stat-card.stat-contacte::before { background: #3b82f6; }
 .stat-card.stat-en-cours::before { background: #8b5cf6; }
 .stat-card.stat-termine::before { background: var(--success); }
-.stat-card .stat-number { font-size: 2.5rem; font-weight: 900; margin-bottom: 4px; letter-spacing: -0.02em; }
-.stat-card .stat-label { font-size: 0.85rem; color: var(--text-light); font-weight: 500; }
+.stat-card .stat-number { font-size: 2.2rem; font-weight: 900; }
+.stat-card .stat-label { font-size: 0.8rem; color: var(--text-light); }
 .stat-card.stat-total .stat-number { color: var(--primary); }
 .stat-card.stat-nouveau .stat-number { color: #f59e0b; }
 .stat-card.stat-contacte .stat-number { color: #3b82f6; }
 .stat-card.stat-en-cours .stat-number { color: #8b5cf6; }
 .stat-card.stat-termine .stat-number { color: var(--success); }
 
-.month-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-.month-tab { padding: 10px 20px; border: 2px solid var(--border); border-radius: 50px; background: white; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; }
-.month-tab:hover { border-color: var(--primary); }
-.month-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-.dossier-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; border-left: 4px solid var(--border); transition: all 0.3s; }
-.dossier-card:hover { box-shadow: var(--shadow-lg); transform: translateX(4px); }
+.dossier-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; border-left: 4px solid var(--border); }
 .dossier-card.status-nouveau { border-left-color: #f59e0b; }
 .dossier-card.status-contacte { border-left-color: #3b82f6; }
 .dossier-card.status-en-cours { border-left-color: #8b5cf6; }
 .dossier-card.status-termine { border-left-color: var(--success); }
-.dossier-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-.dossier-header h4 { color: var(--primary); font-size: 1.2rem; }
-.dossier-meta { color: var(--text-light); font-size: 0.85rem; margin-top: 4px; }
-.dossier-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.status-badge { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+.dossier-header h4 { color: var(--primary); font-size: 1.1rem; margin-bottom: 4px; }
+.dossier-meta { color: var(--text-light); font-size: 0.85rem; }
+.dossier-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.status-badge { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; }
 .status-nouveau { background: #fef3c7; color: #92400e; }
 .status-contacte { background: #dbeafe; color: #1e40af; }
 .status-en-cours { background: #ede9fe; color: #5b21b6; }
 .status-termine { background: #d1fae5; color: #065f46; }
-.pack-badge { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; background: linear-gradient(135deg, #ede9fe, #f5f3ff); color: #5b21b6; margin-left: 8px; }
-.next-step { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: 10px; padding: 12px 16px; margin: 16px 0; font-size: 0.9rem; border: 1px solid #bae6fd; }
-.next-step b { color: var(--primary); }
+.pack-badge { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; background: #ede9fe; color: #5b21b6; margin-left: 6px; }
 
-.partner-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.partner-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .partner-item:last-child { border-bottom: none; }
-.partner-item .partner-info { flex: 1; }
 .partner-item .partner-name { font-weight: 700; color: var(--primary); }
 .partner-item .partner-type { font-size: 0.8rem; color: var(--text-light); }
-.partner-item .partner-agre { font-size: 0.75rem; color: var(--success); font-weight: 600; }
-
-.settings-row { margin-bottom: 16px; }
-.settings-row label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: var(--primary); }
-.settings-row input { width: 100%; padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; }
-.settings-row input:focus { outline: none; border-color: var(--accent); }
 
 details.admin-section { background: white; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; }
-details.admin-section summary { padding: 20px 24px; cursor: pointer; font-weight: 700; color: var(--primary); background: var(--bg); list-style: none; font-size: 1rem; }
+details.admin-section summary { padding: 18px 24px; cursor: pointer; font-weight: 700; color: var(--primary); background: var(--bg); list-style: none; }
 details.admin-section summary::-webkit-details-marker { display: none; }
-details.admin-section summary::before { content: '▶'; font-size: 0.7rem; margin-right: 8px; display: inline-block; transition: transform 0.2s; }
-details.admin-section[open] summary::before { transform: rotate(90deg); }
 details.admin-section .section-content { padding: 24px; border-top: 1px solid var(--border); }
 
 footer { background: var(--primary); color: rgba(255,255,255,0.6); padding: 40px 0; text-align: center; font-size: 0.9rem; }
@@ -253,14 +241,9 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 
 @media (max-width: 768px) {
   .hero h1 { font-size: 2rem; }
-  .hero p { font-size: 1rem; }
-  .section-title h2 { font-size: 1.8rem; }
   .packs-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .dossier-header { flex-direction: column; }
   .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
-  .admin-header { flex-direction: column; align-items: flex-start; }
-  nav .nav-actions a { display: none; }
 }
 </style>
 </head>
@@ -272,8 +255,8 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <h2>Espace professionnel</h2>
     <p>Accès réservé à Nicolas Richitte</p>
     <input type="password" id="loginCode" placeholder="••••••••" autocomplete="off">
-    <button class="btn-login" id="btnLogin">Se connecter</button>
-    <div class="error" id="loginError">Code incorrect. Veuillez réessayer.</div>
+    <button class="btn-login" id="btnLogin" style="width:100%;background:var(--primary);color:white;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;">Se connecter</button>
+    <div class="error" id="loginError">Code incorrect.</div>
     <a href="#" class="back-link" id="btnLoginBack">← Retour au site</a>
   </div>
 </div>
@@ -291,108 +274,62 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 <div id="client">
   <header class="hero">
     <div class="wrap">
-      <h1 class="animate-fade-up">Votre <span class="accent">Pack Sérénité</span><br>pour arriver en Nouvelle-Calédonie</h1>
-      <p class="animate-fade-up delay-1">Vous avez une prime d'installation ? Un seul contact pour tout organiser : logement, véhicule, transport, banque.</p>
-      <span class="single-contact animate-fade-up delay-2">✓ Un seul contact, tout est géré par nous</span>
+      <h1 class="animate-fade-up">Arrivez en Nouvelle-Calédonie<br><span class="accent">l'esprit libre</span></h1>
+      <p class="animate-fade-up delay-1">Logement, véhicule, banque, transport. Nous organisons tout. Vous n'avez qu'un seul contact.</p>
+      <span class="badge animate-fade-up delay-2">✓ Un seul contact, tout est géré</span>
     </div>
   </header>
 
   <section>
     <div class="wrap">
       <div class="section-title animate-fade-up">
-        <span class="eyebrow">Nos offres</span>
-        <h2>Choisissez votre pack</h2>
-        <p>Trois niveaux, un seul interlocuteur. Le tarif évolue selon vos options.</p>
+        <span class="eyebrow">Vos options</span>
+        <h2>Choisissez votre sérénité</h2>
+        <p>Le tarif s'adapte à vos besoins. Devis personnalisé gratuit.</p>
       </div>
       <div class="packs-grid">
         <div class="pack-card animate-fade-up delay-1">
-          <div style="text-align:center;margin-bottom:12px"><span style="font-size:2rem">📋</span></div>
+          <div class="pack-icon">📋</div>
           <h3>Essentiel</h3>
-          <p class="pack-sub">Pour partir préparé</p>
-          <div class="price">à partir de 80 000<small>XPF</small></div>
+          <p class="pack-sub">Pour arriver préparé, sans stress</p>
+          <div class="price">dès 80 000<small>XPF</small></div>
           <ul>
-            <li><b>Mise en relation</b> avec logements et loueurs agréés</li>
-            <li><b>Email de préparation</b> automatisé et personnalisé</li>
-            <li><b>Dossier bancaire</b> avec contacts des banques (BCI, BNC, BNP, SG)</li>
-            <li><b>Contacts CAFAT</b> pour vos démarches sociales</li>
-            <li class="na">Logement temporaire réservé</li>
-            <li class="na">Véhicule réservé</li>
+            <li>Mise en relation logements & loueurs</li>
+            <li>Email de préparation personnalisé</li>
+            <li>Dossier bancaire + contacts CAFAT</li>
+            <li class="na">Logement réservé</li>
             <li class="na">Accompagnement sur place</li>
           </ul>
-          <button class="btn-pack" onclick="selectPack('essentiel')">Choisir Essentiel</button>
+          <button class="btn-pack" onclick="selectPack('essentiel')">Choisir</button>
         </div>
         <div class="pack-card featured animate-fade-up delay-2">
-          <div style="text-align:center;margin-bottom:12px"><span style="font-size:2rem">🏆</span></div>
+          <div class="pack-icon">🏆</div>
           <h3>Confort</h3>
-          <p class="pack-sub">Le meilleur rapport qualité/prix</p>
-          <div class="price">à partir de 180 000<small>XPF</small></div>
+          <p class="pack-sub">Tout est organisé pour vous</p>
+          <div class="price">dès 180 000<small>XPF</small></div>
           <ul>
-            <li><b>Tout l'Essentiel</b>, plus :</li>
-            <li><b>Logement temporaire 1 mois</b> réservé</li>
-            <li><b>2e mois possible</b> au tarif du prestataire</li>
-            <li><b>Véhicule réservé</b> (2e mois au tarif prestataire)</li>
-            <li><b>Banque :</b> correspondant direct + dossier CAFAT</li>
-            <li><b>Carte prépayée téléphone</b> pour 1 mois</li>
+            <li><b>Tout l'Essentiel</b></li>
+            <li><b>Logement 1 mois réservé</b></li>
+            <li><b>Véhicule réservé</b></li>
             <li><b>Accueil à l'aéroport</b></li>
             <li><b>Suivi personnalisé</b></li>
+            <li class="na">2e mois au tarif prestataire</li>
           </ul>
-          <button class="btn-pack" onclick="selectPack('confort')">Choisir Confort</button>
+          <button class="btn-pack" onclick="selectPack('confort')">Choisir</button>
         </div>
         <div class="pack-card animate-fade-up delay-3">
-          <div style="text-align:center;margin-bottom:12px"><span style="font-size:2rem">👑</span></div>
+          <div class="pack-icon">👑</div>
           <h3>Premium</h3>
-          <p class="pack-sub">La sérénité totale, sur mesure</p>
-          <div class="price">à partir de 300 000<small>XPF</small></div>
+          <p class="pack-sub">La sérénité totale</p>
+          <div class="price">dès 300 000<small>XPF</small></div>
           <ul>
-            <li><b>Tout le Confort</b>, plus :</li>
-            <li><b>Accueil aéroport</b> avec transfert premium</li>
-            <li><b>Accompagnement renforcé</b> (1 semaine)</li>
-            <li><b>Suivi hebdo</b> pendant 1 mois</li>
-            <li><b>Points à J+7, J+15, J+30</b></li>
-            <li><b>Tarif sur mesure</b> selon vos options</li>
+            <li><b>Tout le Confort</b></li>
+            <li><b>Transfert premium aéroport</b></li>
+            <li><b>Accompagnement 1 semaine</b></li>
+            <li><b>Suivi hebdo 1 mois</b></li>
+            <li><b>Tarif sur mesure</b></li>
           </ul>
-          <button class="btn-pack" onclick="selectPack('premium')">Choisir Premium</button>
-        </div>
-      </div>
-      <p class="pack-note animate-fade-up delay-4">
-        ℹ️ Vous avez <b>un seul contact</b> : nous. Nous nous occupons de tout.<br>
-        <b>Tarifs "à partir de" :</b> le prix final dépend de vos options (durée du logement, type de véhicule, nombre de personnes...). Devis personnalisé gratuit.
-      </p>
-    </div>
-  </section>
-
-  <section style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%)">
-    <div class="wrap">
-      <div class="section-title animate-fade-up">
-        <span class="eyebrow">Nos engagements</span>
-        <h2>Pourquoi nous faire confiance ?</h2>
-        <p>Des garanties claires pour une installation sereine</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
-        <div class="pack-card animate-fade-up delay-1" style="text-align:center;padding:24px">
-          <div style="font-size:2.5rem;margin-bottom:12px">✅</div>
-          <h3 style="font-size:1.1rem">Professionnels agréés</h3>
-          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Tous nos partenaires sont agréés par l'État.</p>
-        </div>
-        <div class="pack-card animate-fade-up delay-2" style="text-align:center;padding:24px">
-          <div style="font-size:2.5rem;margin-bottom:12px">👁️</div>
-          <h3 style="font-size:1.1rem">Transparence totale</h3>
-          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Vous savez exactement ce que vous payez, à qui.</p>
-        </div>
-        <div class="pack-card animate-fade-up delay-3" style="text-align:center;padding:24px">
-          <div style="font-size:2.5rem;margin-bottom:12px">🤝</div>
-          <h3 style="font-size:1.1rem">Un seul contact</h3>
-          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Vous ne devez contacter qu'une personne : nous.</p>
-        </div>
-        <div class="pack-card animate-fade-up delay-4" style="text-align:center;padding:24px">
-          <div style="font-size:2.5rem;margin-bottom:12px">🛡️</div>
-          <h3 style="font-size:1.1rem">Accompagnement garanti</h3>
-          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Nous sommes là avant, pendant et après.</p>
-        </div>
-        <div class="pack-card animate-fade-up delay-5" style="text-align:center;padding:24px">
-          <div style="font-size:2.5rem;margin-bottom:12px">🌴</div>
-          <h3 style="font-size:1.1rem">Experts locaux</h3>
-          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Nous vivons en NC, nous connaissons le territoire.</p>
+          <button class="btn-pack" onclick="selectPack('premium')">Choisir</button>
         </div>
       </div>
     </div>
@@ -402,22 +339,22 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div class="wrap">
       <div class="section-title">
         <span class="eyebrow">Contact</span>
-        <h2>Demandez votre pack</h2>
-        <p>Un seul formulaire, nous nous occupons de tout</p>
+        <h2>Parlons de votre projet</h2>
+        <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
       </div>
       <div class="form-card animate-fade-up">
         <form id="contactForm">
           <div class="form-group">
-            <label for="pack">Pack souhaité *</label>
-            <select id="pack" name="pack" required>
-              <option value="essentiel">Essentiel — à partir de 80 000 XPF</option>
-              <option value="confort" selected>Confort — à partir de 180 000 XPF</option>
-              <option value="premium">Premium — à partir de 300 000 XPF</option>
+            <label for="pack">Pack souhaité</label>
+            <select id="pack" name="pack">
+              <option value="essentiel">Essentiel — dès 80 000 XPF</option>
+              <option value="confort" selected>Confort — dès 180 000 XPF</option>
+              <option value="premium">Premium — dès 300 000 XPF</option>
             </select>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="nom">Nom complet *</label>
+              <label for="nom">Nom *</label>
               <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
             </div>
             <div class="form-group">
@@ -436,63 +373,30 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             </div>
           </div>
           <div class="form-group">
-            <label for="reserv_mois">Réserver pour le mois de *</label>
-            <input type="month" id="reserv_mois" name="reserv_mois" required>
-            <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">Vous pouvez réserver pour un mois futur.</p>
-          </div>
-          <div class="form-group">
-            <label>De quoi avez-vous besoin ?</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Logement temporaire</label>
-            <div id="logement_opts" class="hidden" style="margin-left:32px;margin-bottom:12px">
-              <select name="logement_type" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:10px">
-                <option value="">Type de logement...</option>
-                <option value="1_chambre">1 chambre</option>
-                <option value="2_chambres">2 chambres</option>
-                <option value="3_chambres">3 chambres</option>
-                <option value="4_chambres+">4 chambres et +</option>
-              </select>
-              <label class="checkbox-item" style="padding:10px 14px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Avec cuisine équipée</label>
-              <label class="checkbox-item" style="padding:10px 14px"><input type="checkbox" name="logement_meuble"> 🛋️ Meublé</label>
-              <label class="checkbox-item" style="padding:10px 14px"><input type="checkbox" name="logement_2mois"> 📅 Réserver aussi le 2e mois (tarif prestataire)</label>
-            </div>
-            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
-            <div id="vehicule_opts" class="hidden" style="margin-left:32px;margin-bottom:12px">
-              <select name="vehicule_type" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:10px">
-                <option value="">Type de véhicule...</option>
-                <option value="citadine">Citadine</option>
-                <option value="compacte">Compacte</option>
-                <option value="berline">Berline</option>
-                <option value="suv">SUV / 4x4</option>
-                <option value="van">Van / Minibus</option>
-                <option value="pick-up">Pick-up / Utilitaire</option>
-              </select>
-              <label class="checkbox-item" style="padding:10px 14px"><input type="checkbox" name="vehicule_2mois"> 📅 Réserver aussi le 2e mois (tarif prestataire)</label>
-            </div>
+            <label>Vos besoins</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_logement"> 🏨 Logement</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule"> 🚗 Véhicule</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Transfert aéroport</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Ouverture de compte bancaire + CAFAT</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Carte prépayée téléphone (1 mois)</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Banque + CAFAT</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Carte SIM téléphone</label>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="foyer">Nombre de personnes</label>
+              <label for="foyer">Personnes</label>
               <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
             </div>
             <div class="form-group">
-              <label for="duree">Durée logement (semaines)</label>
-              <input type="number" id="duree" name="duree" min="1" max="52" value="4">
+              <label for="budget">Budget logement/mois (XPF)</label>
+              <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
             </div>
           </div>
           <div class="form-group">
-            <label for="budget">Budget logement / mois (XPF)</label>
-            <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
-          </div>
-          <div class="form-group">
-            <label for="notes">Précisions (école, animaux, quartier...)</label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
+            <label for="notes">Précisions</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="École, animaux, quartier..."></textarea>
           </div>
           <label class="checkbox-item">
             <input type="checkbox" required>
-            J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires agréés.
+            J'accepte d'être recontacté.
           </label>
           <button type="submit" class="btn-submit">Envoyer ma demande →</button>
         </form>
@@ -508,50 +412,37 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
       <span class="user-badge">Nicolas Richitte</span>
     </div>
     <div style="display:flex;gap:10px">
-      <button class="btn btn-outline btn-sm" id="btnLogout">↪ Déconnexion</button>
-      <button class="btn btn-outline btn-sm" id="btn-back">← Site public</button>
+      <button class="btn btn-outline btn-sm" id="btnLogout">↪ Quitter</button>
+      <button class="btn btn-outline btn-sm" id="btn-back">← Site</button>
     </div>
   </div>
 
   <div class="dashboard-stats" id="dashboardStats"></div>
 
-  <details class="admin-section" id="renewalsSection" open>
-    <summary>🔄 Renouvellements à traiter</summary>
+  <details class="admin-section" open>
+    <summary>🔄 Renouvellements</summary>
     <div class="section-content">
-      <p style="color:var(--text-light);margin-bottom:16px;font-size:0.9rem">Clients dont le 1er mois se termine prochainement.</p>
       <div id="renewalsList"></div>
     </div>
   </details>
 
-  <div class="month-tabs" id="monthTabs"></div>
   <div id="dossiersList"></div>
 
   <details class="admin-section">
-    <summary>👥 Mes partenaires agréés</summary>
+    <summary>👥 Partenaires</summary>
     <div class="section-content">
-      <p style="color:var(--text-light);margin-bottom:16px;font-size:0.9rem">Agents immobiliers agréés, loueurs, transporteurs autorisés, banques, CAFAT.</p>
-      <div id="partnersList" style="margin-bottom:20px"></div>
-      <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end">
-        <div class="form-group" style="margin:0">
-          <label>Nom</label>
-          <input name="nom" required placeholder="Ex: Agence Magenta">
-        </div>
-        <div class="form-group" style="margin:0">
-          <label>E-mail</label>
-          <input name="email" type="email" required placeholder="contact@agence.nc">
-        </div>
-        <div class="form-group" style="margin:0">
-          <label>Type</label>
-          <select name="type">
-            <option value="logement">Logement</option>
-            <option value="vehicule">Véhicule</option>
-            <option value="navette">Transport</option>
-            <option value="banque">Banque</option>
-            <option value="cafat">CAFAT</option>
-            <option value="sim">Carte SIM</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Ajouter le partenaire</button>
+      <div id="partnersList" style="margin-bottom:16px"></div>
+      <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end">
+        <input name="nom" required placeholder="Nom">
+        <input name="email" type="email" required placeholder="Email">
+        <select name="type">
+          <option value="logement">Logement</option>
+          <option value="vehicule">Véhicule</option>
+          <option value="navette">Transport</option>
+          <option value="banque">Banque</option>
+          <option value="cafat">CAFAT</option>
+        </select>
+        <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Ajouter</button>
       </form>
     </div>
   </details>
@@ -559,22 +450,13 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <details class="admin-section">
     <summary>⚙️ Réglages</summary>
     <div class="section-content">
-      <div class="settings-row">
-        <label>Mon e-mail (reçoit les demandes clients)</label>
-        <input type="email" id="monEmail" placeholder="votre@email.nc">
-      </div>
-      <div class="settings-row">
-        <label>Changer le code d'accès</label>
-        <input type="password" id="newCode" placeholder="Nouveau code (min. 4 caractères)">
-        <button class="btn btn-outline btn-sm" id="btnChangeCode" style="margin-top:10px">Modifier le code</button>
-      </div>
-      <div class="settings-row">
-        <label>Données</label>
-        <div style="display:flex;gap:10px;margin-top:8px">
-          <button class="btn btn-outline btn-sm" id="btnExport">📤 Exporter</button>
-          <button class="btn btn-outline btn-sm" id="btnImport">📥 Importer</button>
-          <input type="file" id="fileInput" accept=".json" class="hidden">
-        </div>
+      <input type="email" id="monEmail" placeholder="Votre email" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:12px;">
+      <input type="password" id="newCode" placeholder="Nouveau code" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:12px;">
+      <button class="btn btn-outline btn-sm" id="btnChangeCode">Modifier le code</button>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-outline btn-sm" id="btnExport">📤 Exporter</button>
+        <button class="btn btn-outline btn-sm" id="btnImport">📥 Importer</button>
+        <input type="file" id="fileInput" accept=".json" class="hidden">
       </div>
     </div>
   </details>
@@ -584,271 +466,147 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="wrap">
     <p class="logo">🌊 Accueil Nouméa</p>
     <p>Un seul contact, tout est organisé</p>
-    <p style="margin-top:8px">Entreprise individuelle — Nouméa, Nouvelle-Calédonie</p>
-    <p style="margin-top:4px">Contact : [votre@email.nc] — Tél : [votre numéro]</p>
-    <p style="margin-top:16px;font-size:0.8rem;opacity:0.5">© 2024 Accueil Nouméa. Tous droits réservés.</p>
+    <p style="margin-top:8px">Nouméa, Nouvelle-Calédonie</p>
+    <p style="margin-top:16px;font-size:0.8rem;opacity:0.5">© 2024 Accueil Nouméa</p>
   </div>
 </footer>
 
 <script>
 "use strict";
-
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v9";
+const KEY = "accueil_noumea_v10";
 const CODE_KEY = "accueil_noumea_code";
 const DEFAULT_CODE = "nicolas2024";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => d ? d.split("-").reverse().join("/") : "?";
-const moisLabel = (ym) => {
-  const [y, m] = ym.split("-");
-  const noms = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-  return noms[parseInt(m)-1] + " " + y;
-};
-const moisDe = (dateStr) => dateStr ? dateStr.slice(0,7) : jour().slice(0,7);
+const moisLabel = (ym) => { const [y,m] = ym.split("-"); const noms = ["jan","fév","mar","avr","mai","jui","jll","aoû","sep","oct","nov","déc"]; return noms[parseInt(m)-1] + " " + y; };
+const moisDe = (d) => d ? d.slice(0,7) : jour().slice(0,7);
 
 const PACKS = {
-  essentiel: { nom: "Essentiel", prix: "à partir de 80 000 XPF" },
-  confort: { nom: "Confort", prix: "à partir de 180 000 XPF" },
-  premium: { nom: "Premium", prix: "à partir de 300 000 XPF" }
+  essentiel: { nom: "Essentiel", prix: "dès 80 000 XPF" },
+  confort: { nom: "Confort", prix: "dès 180 000 XPF" },
+  premium: { nom: "Premium", prix: "dès 300 000 XPF" }
 };
-
 const STATUTS = {
   nouveau: { label: "Nouveau", next: "Contacter le client" },
-  contacte: { label: "Contacté", next: "Coordonner avec les partenaires" },
+  contacte: { label: "Contacté", next: "Coordonner les partenaires" },
   "en-cours": { label: "En cours", next: "Suivre l'installation" },
-  termine: { label: "Terminé", next: "Client installé ✓" }
+  termine: { label: "Terminé", next: "Installé ✓" }
 };
 
 const DEFAULT_PARTNERS = [
-  { id: "p-hertz", nom: "Hertz Nouméa", email: "reservation@hertz.nc", type: "vehicule", tel: "", agre: true },
-  { id: "p-europcar", nom: "Europcar Nouméa", email: "reservation@europcar.nc", type: "vehicule", tel: "+687 28 48 00", agre: true },
-  { id: "p-pointrouge", nom: "Point Rouge Location", email: "contact@pointrouge.com", type: "vehicule", tel: "", agre: true },
-  { id: "p-marinabeach", nom: "Marina Beach Hôtel", email: "reservation@marinabeach.nc", type: "logement", tel: "+687 78 19 19", agre: true },
-  { id: "p-ramada", nom: "Ramada Nouméa Anse Vata", email: "info@ramadanoumea.com", type: "logement", tel: "+687 23 90 90", agre: true },
-  { id: "p-hilton", nom: "Hilton Nouméa La Promenade", email: "noulp.res@hilton.com", type: "logement", tel: "+687 24 46 00", agre: true },
-  { id: "p-arcenciel", nom: "Arc en Ciel Navettes", email: "reservation@arcenciel.nc", type: "navette", tel: "+687 27 19 80", agre: true },
-  { id: "p-mouettes", nom: "Navette les Mouettes", email: "contact@navette-lesmouettes.nc", type: "navette", tel: "", agre: true },
-  { id: "p-cafat", nom: "CAFAT — Installation", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true },
-  { id: "p-bci", nom: "BCI Banque", email: "contact@bci.nc", type: "banque", tel: "", agre: true },
-  { id: "p-bnc", nom: "BNC Banque", email: "contact@bnc.nc", type: "banque", tel: "", agre: true }
+  { id: "p1", nom: "Loueur A", email: "loueur@exemple.nc", type: "vehicule", agre: true },
+  { id: "p2", nom: "Loueur B", email: "loueur2@exemple.nc", type: "vehicule", agre: true },
+  { id: "p3", nom: "Hôtel A", email: "hotel@exemple.nc", type: "logement", agre: true },
+  { id: "p4", nom: "Hôtel B", email: "hotel2@exemple.nc", type: "logement", agre: true },
+  { id: "p5", nom: "Transporteur A", email: "transpo@exemple.nc", type: "navette", agre: true },
+  { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true }
 ];
 
-window.selectPack = function(pack) {
-  $("#pack").value = pack;
-  $("#contact").scrollIntoView({ behavior: "smooth" });
-};
+window.selectPack = function(pack) { $("#pack").value = pack; $("#contact").scrollIntoView({ behavior: "smooth" }); };
 
 function getCode() { return localStorage.getItem(CODE_KEY) || DEFAULT_CODE; }
 function isLoggedIn() { return sessionStorage.getItem("admin_auth") === "true"; }
-
-function showLogin() {
-  $("#login").classList.add("active");
-  $("#mainNav").classList.add("hidden");
-  $("#client").classList.add("hidden");
-  $("#admin").classList.remove("active");
-}
-function showAdmin() {
-  $("#login").classList.remove("active");
-  $("#mainNav").classList.add("hidden");
-  $("#client").classList.add("hidden");
-  $("#admin").classList.add("active");
-  renderAdmin();
-  window.scrollTo(0,0);
-}
-function showSite() {
-  $("#login").classList.remove("active");
-  $("#mainNav").classList.remove("hidden");
-  $("#client").classList.remove("hidden");
-  $("#admin").classList.remove("active");
-  window.scrollTo(0,0);
-}
+function showLogin() { $("#login").classList.add("active"); $("#mainNav").classList.add("hidden"); $("#client").classList.add("hidden"); $("#admin").classList.remove("active"); }
+function showAdmin() { $("#login").classList.remove("active"); $("#mainNav").classList.add("hidden"); $("#client").classList.add("hidden"); $("#admin").classList.add("active"); renderAdmin(); window.scrollTo(0,0); }
+function showSite() { $("#login").classList.remove("active"); $("#mainNav").classList.remove("hidden"); $("#client").classList.remove("hidden"); $("#admin").classList.remove("active"); window.scrollTo(0,0); }
 
 $("#btnLogin").onclick = function() {
-  if ($("#loginCode").value.trim() === getCode()) {
-    sessionStorage.setItem("admin_auth", "true");
-    $("#loginCode").value = "";
-    $("#loginError").style.display = "none";
-    showAdmin();
-  } else {
-    $("#loginError").style.display = "block";
-    $("#loginCode").value = "";
-  }
+  if ($("#loginCode").value.trim() === getCode()) { sessionStorage.setItem("admin_auth", "true"); $("#loginCode").value = ""; $("#loginError").style.display = "none"; showAdmin(); }
+  else { $("#loginError").style.display = "block"; $("#loginCode").value = ""; }
 };
 $("#loginCode").onkeypress = function(e) { if (e.key === "Enter") $("#btnLogin").click(); };
 $("#btnLoginBack").onclick = function(e) { e.preventDefault(); showSite(); };
 $("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); showSite(); };
 $("#btn-admin").onclick = function() { isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btn-back").onclick = showSite;
-
-$("#btnChangeCode").onclick = function() {
-  const newCode = $("#newCode").value.trim();
-  if (newCode.length < 4) { alert("Le code doit faire au moins 4 caractères."); return; }
-  localStorage.setItem(CODE_KEY, newCode);
-  $("#newCode").value = "";
-  alert("Code modifié avec succès.");
-};
+$("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
 
 let db = { dossiers: [], partenaires: [], email: "" };
 try {
   const saved = localStorage.getItem(KEY);
-  if (saved) {
-    db = JSON.parse(saved);
-    DEFAULT_PARTNERS.forEach(p => {
-      if (!db.partenaires.some(ex => ex.id === p.id)) db.partenaires.push(p);
-    });
-  } else {
-    db.partenaires = [...DEFAULT_PARTNERS];
-  }
-} catch(e) {
-  db.partenaires = [...DEFAULT_PARTNERS];
-}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { alert("Sauvegarde impossible."); } };
-
-$("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
-$("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
+  if (saved) { db = JSON.parse(saved); DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
+  else db.partenaires = [...DEFAULT_PARTNERS];
+} catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
 $("#contactForm").onsubmit = function(e) {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(this));
   db.dossiers.push({
-    id: uid(),
-    nom: v.nom, email: v.email, tel: v.tel,
-    arrivee: v.arrivee, foyer: v.foyer || "1",
-    duree: v.duree || "4",
-    budget: v.budget || "", notes: v.notes || "",
+    id: uid(), nom: v.nom, email: v.email, tel: v.tel,
+    arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     pack: v.pack || "confort",
-    reserv_mois: v.reserv_mois || moisDe(v.arrivee),
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
-    logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble, logement_2mois: !!v.logement_2mois,
-    vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
-    statut: "nouveau",
-    createdAt: jour()
+    statut: "nouveau", createdAt: jour()
   });
-  save();
-  this.reset();
-  $("#logement_opts").classList.add("hidden");
-  $("#vehicule_opts").classList.add("hidden");
-  alert("✅ Demande enregistrée ! Un email de préparation vous sera envoyé. Nous vous recontactons sous 24h.");
+  save(); this.reset();
+  alert("✅ Demande envoyée ! Nous vous recontactons sous 24h.");
 };
 
 let currentMonth = moisDe(jour());
 
 function renderStats() {
   const all = db.dossiers;
-  const counts = { nouveau: 0, contacte: 0, "en-cours": 0, termine: 0 };
-  all.forEach(d => { counts[d.statut] = (counts[d.statut] || 0) + 1; });
+  const c = { nouveau: 0, contacte: 0, "en-cours": 0, termine: 0 };
+  all.forEach(d => { c[d.statut] = (c[d.statut] || 0) + 1; });
   $("#dashboardStats").innerHTML = `
-    <div class="stat-card stat-total"><div class="stat-number">${all.length}</div><div class="stat-label">Total dossiers</div></div>
-    <div class="stat-card stat-nouveau"><div class="stat-number">${counts.nouveau}</div><div class="stat-label">Nouveaux</div></div>
-    <div class="stat-card stat-contacte"><div class="stat-number">${counts.contacte}</div><div class="stat-label">Contactés</div></div>
-    <div class="stat-card stat-en-cours"><div class="stat-number">${counts["en-cours"]}</div><div class="stat-label">En cours</div></div>
-    <div class="stat-card stat-termine"><div class="stat-number">${counts.termine}</div><div class="stat-label">Terminés</div></div>
+    <div class="stat-card stat-total"><div class="stat-number">${all.length}</div><div class="stat-label">Total</div></div>
+    <div class="stat-card stat-nouveau"><div class="stat-number">${c.nouveau}</div><div class="stat-label">Nouveaux</div></div>
+    <div class="stat-card stat-contacte"><div class="stat-number">${c.contacte}</div><div class="stat-label">Contactés</div></div>
+    <div class="stat-card stat-en-cours"><div class="stat-number">${c["en-cours"]}</div><div class="stat-label">En cours</div></div>
+    <div class="stat-card stat-termine"><div class="stat-number">${c.termine}</div><div class="stat-label">Terminés</div></div>
   `;
 }
 
 function renderRenewals() {
   const today = new Date();
   const renewals = db.dossiers.filter(d => {
-    if (d.statut === "termine") return false;
-    if (!d.arrivee) return false;
-    const arrivee = new Date(d.arrivee);
-    const finMois1 = new Date(arrivee);
-    finMois1.setMonth(finMois1.getMonth() + 1);
-    const joursRestants = Math.ceil((finMois1 - today) / (1000 * 60 * 60 * 24));
-    return joursRestants <= 30 && joursRestants >= 0;
+    if (d.statut === "termine" || !d.arrivee) return false;
+    const a = new Date(d.arrivee); a.setMonth(a.getMonth() + 1);
+    const j = Math.ceil((a - today) / 86400000);
+    return j <= 30 && j >= 0;
   });
-  
-  if (!renewals.length) {
-    $("#renewalsList").innerHTML = `<p style="color:var(--text-light);text-align:center;padding:16px">Aucun renouvellement à traiter pour le moment.</p>`;
-    return;
-  }
-  
-  $("#renewalsList").innerHTML = renewals.map(d => {
-    const arrivee = new Date(d.arrivee);
-    const finMois1 = new Date(arrivee);
-    finMois1.setMonth(finMois1.getMonth() + 1);
-    const joursRestants = Math.ceil((finMois1 - new Date()) / (1000 * 60 * 60 * 24));
-    const packInfo = PACKS[d.pack] || PACKS.confort;
-    return `<div class="dossier-card" style="border-left-color:var(--accent);margin-bottom:12px">
-      <div class="dossier-header">
-        <div>
-          <h4>${esc(d.nom)} <span class="pack-badge">${packInfo.nom}</span></h4>
-          <div class="dossier-meta">1er mois se termine le ${fr(finMois1.toISOString().slice(0,10))} · ${joursRestants} jour(s) restants</div>
-        </div>
-      </div>
-      <div class="dossier-actions">
-        <button class="btn btn-accent btn-sm" data-renew="${d.id}">🔄 Proposer le renouvellement</button>
-        <button class="btn btn-outline btn-sm" data-mail="${d.id}">✉️ Contacter</button>
-      </div>
+  $("#renewalsList").innerHTML = renewals.length ? renewals.map(d => {
+    const a = new Date(d.arrivee); a.setMonth(a.getMonth() + 1);
+    const j = Math.ceil((a - new Date()) / 86400000);
+    return `<div class="dossier-card" style="border-left-color:var(--accent)">
+      <h4>${esc(d.nom)} <span class="pack-badge">${(PACKS[d.pack]||PACKS.confort).nom}</span></h4>
+      <div class="dossier-meta">Fin 1er mois : ${fr(a.toISOString().slice(0,10))} · ${j} j restants</div>
+      <div class="dossier-actions"><button class="btn btn-accent btn-sm" data-renew="${d.id}">🔄 Renouveler</button></div>
     </div>`;
-  }).join("");
-  
-  $$("[data-renew]").forEach(btn => btn.onclick = () => {
-    const d = db.dossiers.find(x => x.id === btn.dataset.renew);
-    if (!d) return;
-    const packInfo = PACKS[d.pack] || PACKS.confort;
-    const subject = encodeURIComponent(`Votre installation continue — Pack ${packInfo.nom}`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre premier mois en Nouvelle-Calédonie se termine bientôt. Comment se passe votre installation ?\n\nNous vous proposons de renouveler pour le second mois au tarif préférentiel réservé à nos clients satisfaits.\n\nSouhaitez-vous que nous organisions la suite ?\n\nÀ très vite,\nNicolas Richitte\nAccueil Nouméa`);
-    window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun renouvellement.</p>`;
+  $$("[data-renew]").forEach(b => b.onclick = () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.renew);
+    const p = PACKS[d.pack] || PACKS.confort;
+    const s = encodeURIComponent(`Renouvellement — Pack ${p.nom}`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre 1er mois se termine bientôt. Souhaitez-vous renouveler pour le 2e mois au tarif préférentiel ?\n\nÀ très vite,\nNicolas`);
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
-}
-
-function renderMonthTabs() {
-  const months = [...new Set(db.dossiers.map(d => moisDe(d.arrivee)))].sort().reverse();
-  if (!months.includes(currentMonth)) currentMonth = months[0] || moisDe(jour());
-  if (!months.length) months.push(currentMonth);
-  $("#monthTabs").innerHTML = months.map(m =>
-    `<button class="month-tab ${m === currentMonth ? "active" : ""}" data-month="${m}">${moisLabel(m)}</button>`
-  ).join("");
-  $$(".month-tab").forEach(tab => tab.onclick = () => { currentMonth = tab.dataset.month; renderAdmin(); });
 }
 
 function renderDossiers() {
   const list = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth);
-  if (!list.length) {
-    $("#dossiersList").innerHTML = `<p style="text-align:center;padding:40px;color:var(--text-light)">Aucune demande pour ${moisLabel(currentMonth)}.</p>`;
-    return;
-  }
   const ordre = { nouveau: 0, contacte: 1, "en-cours": 2, termine: 3 };
-  list.sort((a, b) => (ordre[a.statut] || 0) - (ordre[b.statut] || 0));
-  
-  $("#dossiersList").innerHTML = list.map(d => {
+  list.sort((a, b) => (ordre[a.statut]||0) - (ordre[b.statut]||0));
+  $("#dossiersList").innerHTML = list.length ? list.map(d => {
+    const si = STATUTS[d.statut] || STATUTS.nouveau;
+    const pi = PACKS[d.pack] || PACKS.confort;
     const opts = [];
-    if (d.opt_logement) {
-      let l = `🏨 Logement (${d.duree || "4"} sem.)`;
-      if (d.logement_type) l += ` — ${d.logement_type.replace("_"," ")}`;
-      if (d.logement_cuisine) l += " +cuisine";
-      if (d.logement_meuble) l += " +meublé";
-      if (d.logement_2mois) l += " +2e mois";
-      opts.push(l);
-    }
-    if (d.opt_vehicule) {
-      let v = "🚗 Véhicule";
-      if (d.vehicule_type) v += ` (${d.vehicule_type})`;
-      if (d.vehicule_2mois) v += " +2e mois";
-      opts.push(v);
-    }
-    if (d.opt_navette) opts.push("✈️ Transfert");
-    if (d.opt_banque) opts.push("🏦 Banque + CAFAT");
-    if (d.opt_sim) opts.push("📱 Carte SIM");
-    const statutInfo = STATUTS[d.statut] || STATUTS.nouveau;
-    const packInfo = PACKS[d.pack] || PACKS.confort;
-    
+    if (d.opt_logement) opts.push("🏨");
+    if (d.opt_vehicule) opts.push("🚗");
+    if (d.opt_navette) opts.push("✈️");
+    if (d.opt_banque) opts.push("🏦");
+    if (d.opt_sim) opts.push("📱");
     return `<div class="dossier-card status-${d.statut}">
       <div class="dossier-header">
-        <div>
-          <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${statutInfo.label}</span><span class="pack-badge">${packInfo.nom}</span></h4>
-          <div class="dossier-meta">Arrivée le ${fr(d.arrivee)} · Réservation : ${d.reserv_mois ? moisLabel(d.reserv_mois) : moisLabel(moisDe(d.arrivee))} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${esc(d.email)}</div>
-        </div>
+        <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span><span class="pack-badge">${pi.nom}</span></h4>
+        <div class="dossier-meta">${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${opts.join(" ")}</div>
       </div>
-      <div class="next-step">➡️ <b>Prochaine étape :</b> ${statutInfo.next}</div>
-      ${d.notes ? `<p style="font-size:0.9rem;margin-bottom:8px"><b>Notes :</b> ${esc(d.notes)}</p>` : ""}
-      ${opts.length ? `<p style="font-size:0.85rem;color:var(--text-light)">Besoins : ${opts.join(" · ")}</p>` : ""}
-      ${d.budget ? `<p style="font-size:0.85rem;color:var(--text-light)">Budget logement : ${esc(d.budget)} XPF/mois</p>` : ""}
       <div class="dossier-actions">
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
           <option value="nouveau" ${d.statut==="nouveau"?"selected":""}>Nouveau</option>
@@ -857,112 +615,36 @@ function renderDossiers() {
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter</button>
-        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Agences</button>` : ""}
-        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Loueurs</button>` : ""}
-        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Transporteurs</button>` : ""}
-        ${d.opt_banque ? `<button class="btn btn-outline btn-sm" data-partner="banque" data-id="${d.id}">🏦 Banques</button>` : ""}
-        ${d.opt_banque ? `<button class="btn btn-outline btn-sm" data-partner="cafat" data-id="${d.id}">🏥 CAFAT</button>` : ""}
-        <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">Supprimer</button>
+        <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">Suppr.</button>
       </div>
     </div>`;
-  }).join("");
-
-  $$("[data-status]").forEach(sel => sel.onchange = () => {
-    const d = db.dossiers.find(x => x.id === sel.dataset.status);
-    if (d) { d.statut = sel.value; save(); renderAdmin(); }
+  }).join("") : `<p style="text-align:center;padding:32px;color:var(--text-light)">Aucune demande.</p>`;
+  $$("[data-status]").forEach(s => s.onchange = () => { const d = db.dossiers.find(x => x.id === s.dataset.status); if (d) { d.statut = s.value; save(); renderAdmin(); } });
+  $$("[data-mail]").forEach(b => b.onclick = () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.mail);
+    const p = PACKS[d.pack] || PACKS.confort;
+    const s = encodeURIComponent(`Votre Pack ${p.nom}`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
-  $$("[data-mail]").forEach(btn => btn.onclick = () => {
-    const d = db.dossiers.find(x => x.id === btn.dataset.mail);
-    if (!d) return;
-    const packInfo = PACKS[d.pack] || PACKS.confort;
-    const subject = encodeURIComponent(`Votre Pack ${packInfo.nom} — Arrivée le ${fr(d.arrivee)}`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre email de préparation pour votre Pack ${packInfo.nom} :\n\n📋 Votre demande : arrivée le ${fr(d.arrivee)}, ${esc(d.foyer)} personne(s)\n\n🏦 Banque : nous vous transmettrons le dossier complet avec les contacts BCI, BNC, BNP, Société Générale\n🏥 CAFAT : nous vous donnerons le contact pour vos démarches sociales (25 58 35)\n\nNous nous occupons de tout : agences, loueurs, transporteurs.\n\nPouvons-nous convenir d'un appel ?\n\nÀ très vite,\nNicolas Richitte\nAccueil Nouméa`);
-    window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
-  });
-  $$("[data-partner]").forEach(btn => btn.onclick = () => {
-    const d = db.dossiers.find(x => x.id === btn.dataset.id);
-    const type = btn.dataset.partner;
-    const pros = db.partenaires.filter(p => p.type === type);
-    if (!pros.length) { alert(`Ajoutez d'abord des partenaires de type "${type}".`); return; }
-    const emails = pros.map(p => p.email).join(",");
-    const subject = encodeURIComponent(`Demande client - Arrivée le ${fr(d.arrivee)}`);
-    let detail = "";
-    if (type === "logement") {
-      detail = `Durée : ${d.duree || "4"} semaines\n`;
-      detail += `Type : ${d.logement_type ? d.logement_type.replace(/_/g," ") : "Non précisé"}\n`;
-      if (d.logement_cuisine) detail += "Cuisine : Oui\n";
-      if (d.logement_meuble) detail += "Meublé : Oui\n";
-      if (d.logement_2mois) detail += "2e mois : Oui (tarif prestataire)\n";
-      if (d.budget) detail += `Budget : ${d.budget} XPF/mois\n`;
-    } else if (type === "vehicule") {
-      detail = `Type : ${d.vehicule_type || "Non précisé"}\n`;
-      if (d.vehicule_2mois) detail += "2e mois : Oui (tarif prestataire)\n";
-    }
-    const body = encodeURIComponent(
-      `Bonjour,\n\nJe vous transmets la demande d'un de mes clients qui arrive le ${fr(d.arrivee)}.\n\n` +
-      `Client : ${d.nom}\nPersonnes : ${d.foyer}\n` +
-      detail +
-      (d.notes ? `Précisions : ${d.notes}\n` : "") +
-      `\nPouvez-vous me proposer vos disponibilités ?\n\nMerci,\nNicolas Richitte\nAccueil Nouméa`
-    );
-    window.location.href = `mailto:${db.email || ""}?subject=${subject}&body=${body}&bcc=${encodeURIComponent(emails)}`;
-  });
-  $$("[data-del]").forEach(btn => btn.onclick = () => {
-    if (!confirm("Supprimer ce dossier ?")) return;
-    db.dossiers = db.dossiers.filter(x => x.id !== btn.dataset.del);
-    save(); renderAdmin();
-  });
+  $$("[data-del]").forEach(b => b.onclick = () => { if (confirm("Supprimer ?")) { db.dossiers = db.dossiers.filter(x => x.id !== b.dataset.del); save(); renderAdmin(); } });
 }
 
 function renderPartners() {
-  $("#partnersList").innerHTML = db.partenaires.length ? db.partenaires.map(p => `
-    <div class="partner-item">
-      <div class="partner-info">
-        <div class="partner-name">${esc(p.nom)}</div>
-        <div class="partner-type">${p.type} · ${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
-        <div class="partner-agre">✓ Professionnel agréé</div>
-      </div>
-      <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">Retirer</button>
-    </div>
-  `).join("") : `<p style="color:var(--text-light)">Aucun partenaire.</p>`;
-  $$("[data-out]").forEach(btn => btn.onclick = () => {
-    db.partenaires = db.partenaires.filter(p => p.id !== btn.dataset.out);
-    save(); renderAdmin();
-  });
+  $("#partnersList").innerHTML = db.partenaires.map(p => `<div class="partner-item"><div><div class="partner-name">${esc(p.nom)}</div><div class="partner-type">${p.type} · ${esc(p.email)}</div></div><button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button></div>`).join("");
+  $$("[data-out]").forEach(b => b.onclick = () => { db.partenaires = db.partenaires.filter(p => p.id !== b.dataset.out); save(); renderAdmin(); });
 }
 
 function renderAdmin() {
-  renderStats();
-  renderRenewals();
-  renderMonthTabs();
-  renderDossiers();
-  renderPartners();
+  renderStats(); renderRenewals(); renderDossiers(); renderPartners();
   $("#monEmail").value = db.email || "";
 }
 
-$("#partnerForm").onsubmit = function(e) {
-  e.preventDefault();
-  const v = Object.fromEntries(new FormData(this));
-  db.partenaires.push({ id: uid(), ...v, agre: true });
-  save(); this.reset(); renderAdmin();
-};
+$("#partnerForm").onsubmit = function(e) { e.preventDefault(); const v = Object.fromEntries(new FormData(this)); db.partenaires.push({ id: uid(), ...v, agre: true }); save(); this.reset(); renderAdmin(); };
 $("#monEmail").onchange = function() { db.email = this.value.trim(); save(); };
-
-$("#btnExport").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], {type: "application/json"}));
-  a.download = `accueil-noumea-${jour()}.json`;
-  a.click();
-};
+$("#btnExport").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"})); a.download = `accueil-${jour()}.json`; a.click(); };
 $("#btnImport").onclick = () => $("#fileInput").click();
-$("#fileInput").onchange = async function() {
-  try {
-    const data = JSON.parse(await this.files[0].text());
-    if (!Array.isArray(data.dossiers)) throw 0;
-    if (confirm("Remplacer les données actuelles ?")) { db = data; save(); renderAdmin(); }
-  } catch(e) { alert("Fichier invalide."); }
-  this.value = "";
-};
+$("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 if (isLoggedIn()) showAdmin();
 </script>
