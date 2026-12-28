@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil Nouméa | Pack Sérénité — Votre installation en Nouvelle-Calédonie</title>
+<title>Accueil Nouméa | Pack Sérénité — Un seul contact, tout est organisé</title>
 <style>
 :root {
   --primary: #0a2e4a;
@@ -48,6 +48,16 @@ nav .btn-admin { background: var(--accent); color: white; padding: 6px 14px; bor
 }
 .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
 .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 550px; margin: 0 auto; }
+.hero .single-contact {
+  display: inline-block;
+  background: var(--success);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
 
 section { padding: 48px 0; }
 .section-title { text-align: center; margin-bottom: 32px; }
@@ -344,7 +354,8 @@ footer {
   <header class="hero">
     <div class="wrap">
       <h1>Votre Pack Sérénité<br>pour arriver en Nouvelle-Calédonie</h1>
-      <p>Vous avez une prime d'installation ? Choisissez le pack qui vous correspond. Nous organisons tout avant votre arrivée.</p>
+      <p>Vous avez une prime d'installation ? Un seul contact pour tout organiser : logement, véhicule, transport, banque.</p>
+      <span class="single-contact">✓ Un seul contact, tout est géré par nous</span>
     </div>
   </header>
 
@@ -352,22 +363,22 @@ footer {
     <div class="wrap">
       <div class="section-title">
         <h2>Nos packs</h2>
-        <p>Trois niveaux d'accompagnement, du essentiel au complet</p>
+        <p>Trois niveaux, un seul interlocuteur pour tout</p>
       </div>
       <div class="packs-grid">
         <div class="pack-card">
           <h3>Essentiel</h3>
-          <p class="pack-sub">L'essentiel pour une arrivée préparé</p>
+          <p class="pack-sub">L'essentiel pour une arrivée prépare</p>
           <div class="price">80 000 <small>XPF</small></div>
           <ul>
             <li>Appel de préparation avant le départ</li>
-            <li>Mise en relation avec agences et loueurs agréés</li>
+            <li>Nous contactons les agences et loueurs pour vous</li>
             <li>Dossier bancaire complet préparé</li>
             <li>Guide d'arrivée personnalisé</li>
             <li class="na">Réservation logement temporaire</li>
             <li class="na">Accompagnement sur place</li>
           </ul>
-          <button class="btn-pack" data-pack="essentiel" onclick="selectPack('essentiel')">Choisir Essentiel</button>
+          <button class="btn-pack" onclick="selectPack('essentiel')">Choisir Essentiel</button>
         </div>
         <div class="pack-card featured">
           <h3>Confort</h3>
@@ -375,13 +386,13 @@ footer {
           <div class="price">180 000 <small>XPF</small></div>
           <ul>
             <li>Tout l'Essentiel, plus :</li>
-            <li>Réservation logement temporaire (2 sem.)</li>
-            <li>Réservation de votre véhicule</li>
-            <li>Accompagnement sur place (2-3 jours)</li>
+            <li>Nous réservons votre logement temporaire (2 sem.)</li>
+            <li>Nous réservons votre véhicule</li>
+            <li>Nous vous accompagnons sur place (2-3 jours)</li>
             <li class="na">Accueil à l'aéroport</li>
             <li class="na">Suivi hebdomadaire 1 mois</li>
           </ul>
-          <button class="btn-pack" data-pack="confort" onclick="selectPack('confort')">Choisir Confort</button>
+          <button class="btn-pack" onclick="selectPack('confort')">Choisir Confort</button>
         </div>
         <div class="pack-card">
           <h3>Premium</h3>
@@ -389,16 +400,16 @@ footer {
           <div class="price">300 000 <small>XPF</small></div>
           <ul>
             <li>Tout le Confort, plus :</li>
-            <li>Accueil à l'aéroport avec transfert</li>
+            <li>Nous vous accueillons à l'aéroport avec transfert</li>
             <li>Accompagnement renforcé (1 semaine)</li>
             <li>Suivi hebdomadaire pendant 1 mois</li>
-            <li>Point de suivi avec vous à J+7, J+15, J+30</li>
+            <li>Points de suivi à J+7, J+15, J+30</li>
           </ul>
-          <button class="btn-pack" data-pack="premium" onclick="selectPack('premium')">Choisir Premium</button>
+          <button class="btn-pack" onclick="selectPack('premium')">Choisir Premium</button>
         </div>
       </div>
       <p class="pack-note">
-        ℹ️ Le logement, le véhicule et le transport sont payés directement aux professionnels agréés. Vos packs couvrent uniquement notre organisation et accompagnement. Devis personnalisé selon vos besoins.
+        ℹ️ Vous avez <b>un seul contact</b> : nous. Nous nous occupons de contacter les agences immobilières agréées, les loueurs et les transporteurs pour vous. Le logement, le véhicule et le transport sont réglés directement aux professionnels via nous.
       </p>
     </div>
   </section>
@@ -407,7 +418,7 @@ footer {
     <div class="wrap">
       <div class="section-title">
         <h2>Demandez votre pack</h2>
-        <p>Remplissez ce formulaire, nous vous recontactons sous 24h pour confirmer</p>
+        <p>Un seul formulaire, nous nous occupons de tout</p>
       </div>
       <div class="form-card">
         <form id="contactForm">
@@ -510,7 +521,7 @@ footer {
   <details class="admin-section">
     <summary>👥 Mes partenaires agréés</summary>
     <div class="section-content">
-      <p class="muted" style="margin-bottom:12px;font-size:0.85rem">Seuls des professionnels agréés (agent immobilier, transporteur autorisé) doivent figurer ici.</p>
+      <p class="muted" style="margin-bottom:12px;font-size:0.85rem">Agents immobiliers agréés, loueurs, transporteurs autorisés. Vous gérez tout pour vos clients.</p>
       <div id="partnersList" style="margin-bottom:16px"></div>
       <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
         <div class="form-group" style="margin:0">
@@ -554,7 +565,7 @@ footer {
 
 <footer>
   <div class="wrap">
-    <p><b>🌊 Accueil Nouméa</b> — Pack Sérénité pour votre installation</p>
+    <p><b>🌊 Accueil Nouméa</b> — Un seul contact, tout est organisé</p>
     <p>Entreprise individuelle — Nouméa, Nouvelle-Calédonie</p>
     <p>Contact : [votre@email.nc] — Tél : [votre numéro]</p>
     <p style="margin-top:12px;font-size:0.8rem;opacity:0.6">© 2024 Accueil Nouméa. Tous droits réservés.</p>
@@ -568,7 +579,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v5";
+const KEY = "accueil_noumea_v6";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => d ? d.split("-").reverse().join("/") : "?";
@@ -636,7 +647,7 @@ $("#contactForm").onsubmit = function(e) {
   this.reset();
   $("#logement_opts").classList.add("hidden");
   $("#vehicule_opts").classList.add("hidden");
-  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h.");
+  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h. Vous avez un seul contact : nous.");
 };
 
 let currentMonth = moisDe(jour());
@@ -692,9 +703,9 @@ function renderDossiers() {
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter le client</button>
-        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Agences agréées</button>` : ""}
-        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Loueurs</button>` : ""}
-        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Transporteurs</button>` : ""}
+        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Contacter agences</button>` : ""}
+        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Contacter loueurs</button>` : ""}
+        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Contacter transporteurs</button>` : ""}
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#b3372f">Supprimer</button>
       </div>
     </div>`;
@@ -709,7 +720,7 @@ function renderDossiers() {
     if (!d) return;
     const packInfo = PACKS[d.pack] || PACKS.confort;
     const subject = encodeURIComponent(`Votre Pack ${packInfo.nom} — Arrivée le ${fr(d.arrivee)}`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande de Pack ${packInfo.nom} (${packInfo.prix}) pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour confirmer les détails ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande de Pack ${packInfo.nom} (${packInfo.prix}) pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout : nous contacterons les agences, loueurs et transporteurs pour vous.\n\nPouvons-nous convenir d'un appel ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
     window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
   });
   $$("[data-partner]").forEach(btn => btn.onclick = () => {
@@ -718,7 +729,7 @@ function renderDossiers() {
     const pros = db.partenaires.filter(p => p.type === type);
     if (!pros.length) { alert(`Ajoutez d'abord des partenaires de type "${type}" dans la section Partenaires.`); return; }
     const emails = pros.map(p => p.email).join(",");
-    const subject = encodeURIComponent(`Mise en relation - Arrivée le ${fr(d.arrivee)}`);
+    const subject = encodeURIComponent(`Demande client - Arrivée le ${fr(d.arrivee)}`);
     let detail = "";
     if (type === "logement") {
       detail = `Durée : ${d.duree || "2"} semaines\n`;
@@ -730,11 +741,11 @@ function renderDossiers() {
       detail = `Type de véhicule : ${d.vehicule_type || "Non précisé"}\n`;
     }
     const body = encodeURIComponent(
-      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous.\n\n` +
-      `Arrivée : ${fr(d.arrivee)}\nPersonnes : ${d.foyer}\n` +
+      `Bonjour,\n\nJe vous transmets la demande d'un de mes clients qui arrive le ${fr(d.arrivee)}.\n\n` +
+      `Client : ${d.nom}\nPersonnes : ${d.foyer}\n` +
       detail +
       (d.notes ? `Précisions : ${d.notes}\n` : "") +
-      `\nPouvez-vous lui proposer vos disponibilités ?\n\nMerci`
+      `\nPouvez-vous me proposer vos disponibilités ? Je reviendrai vers mon client.\n\nMerci`
     );
     window.location.href = `mailto:${db.email || ""}?subject=${subject}&body=${body}&bcc=${encodeURIComponent(emails)}`;
   });
