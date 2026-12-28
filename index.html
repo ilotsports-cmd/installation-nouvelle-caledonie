@@ -89,30 +89,35 @@ section { padding: 48px 0; }
 .main-offer li:last-child { border-bottom: none; }
 .main-offer li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
 
-.options-grid {
+/* Ce que nous faisons pour vous */
+.how-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   margin-top: 24px;
 }
-.option-card {
+.how-card {
   background: white;
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 20px;
   text-align: center;
 }
-.option-card h4 { color: var(--primary); margin-bottom: 8px; }
-.option-card p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 12px; }
-.option-card .option-price {
+.how-card .icon { font-size: 2rem; margin-bottom: 8px; }
+.how-card h4 { color: var(--primary); margin-bottom: 8px; }
+.how-card p { color: var(--text-light); font-size: 0.9rem; }
+.how-card .free {
   display: inline-block;
-  background: var(--primary);
+  background: var(--success);
   color: white;
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
   font-weight: 600;
+  margin-top: 8px;
 }
 
+/* Form */
 .form-section { background: var(--primary); color: white; }
 .form-section .section-title h2 { color: white; }
 .form-section .section-title p { color: rgba(255,255,255,0.8); }
@@ -164,7 +169,6 @@ section { padding: 48px 0; }
 /* ========== BACK OFFICE ========== */
 #admin { display: none; padding: 32px 0; }
 #admin.active { display: block; }
-#client.active ~ #admin { display: none; }
 
 .admin-header {
   display: flex;
@@ -255,6 +259,7 @@ section { padding: 48px 0; }
 .partner-item .partner-info { flex: 1; }
 .partner-item .partner-name { font-weight: 600; }
 .partner-item .partner-type { font-size: 0.8rem; color: var(--text-light); }
+.partner-item .partner-agre { font-size: 0.75rem; color: var(--success); }
 
 .settings-row { margin-bottom: 12px; }
 .settings-row label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
@@ -313,29 +318,30 @@ footer {
   <header class="hero">
     <div class="wrap">
       <h1>Installez-vous en Nouvelle-Calédonie<br>en toute sérénité</h1>
-      <p>Nous préparons tout avant votre arrivée : offres de logement, dossier bancaire, transport. Vous arrivez, vous choisissez, nous nous occupons du reste.</p>
+      <p>Nous nous occupons de tout pour vous : dossiers, mises en relation avec les meilleurs professionnels. Vous arrivez, vous choisissez, nous finalisons.</p>
     </div>
   </header>
 
   <section>
     <div class="wrap">
       <div class="section-title">
-        <h2>Notre offre</h2>
-        <p>Une offre simple et complète pour votre installation</p>
+        <h2>Notre forfait</h2>
+        <p>Un service complet pour une installation sans stress</p>
       </div>
       <div class="main-offer">
-        <span class="badge">⭐ Offre complète</span>
+        <span class="badge">⭐ Tout inclus</span>
         <h3>Forfait Arrivée</h3>
         <div class="price">80 000 <small>XPF</small></div>
         <ul>
           <li>Appel de préparation avant votre départ</li>
-          <li><b>Offres de logement reçues avant votre arrivée</b> — vous choisissez sur place</li>
+          <li><b>Mise en relation gratuite</b> avec nos agences immobilières agréées</li>
           <li><b>Dossier bancaire complet</b> préparé pour BCI, BNC, BNP ou Société Générale</li>
+          <li><b>Mise en relation gratuite</b> avec nos loueurs et transporteurs agréés</li>
           <li>Guide d'arrivée personnalisé</li>
           <li>Accueil et installation les premiers jours</li>
           <li>Accompagnement aux démarches (téléphone, école, contrats)</li>
         </ul>
-        <p style="color:var(--text-light);font-size:0.9rem">Transport, logement et véhicule en option ci-dessous.</p>
+        <p style="color:var(--text-light);font-size:0.9rem">Logement, véhicule et transport sont payés directement aux professionnels. Nous ne prenons aucune commission.</p>
       </div>
     </div>
   </section>
@@ -343,30 +349,35 @@ footer {
   <section style="background:#f0f9ff">
     <div class="wrap">
       <div class="section-title">
-        <h2>Options (en plus du forfait)</h2>
-        <p>Ajoutez ces services selon vos besoins</p>
+        <h2>Comment nous vous aidons</h2>
+        <p>Des services simples, tout est préparé avant votre arrivée</p>
       </div>
-      <div class="options-grid">
-        <div class="option-card">
-          <h3>🏨 Logement provisoire</h3>
-          <p>Meublé, cuisine équipée, dès votre arrivée</p>
-          <span class="option-price">1 ch. : 280 000+ XPF/mois</span><br>
-          <span class="option-price" style="margin-top:4px">2 ch. : 400 000+ XPF/mois</span><br>
-          <span class="option-price" style="margin-top:4px">3 ch. : 550 000+ XPF/mois</span>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="icon">🏠</div>
+          <h4>Logement</h4>
+          <p>Nous vous mettons en relation avec des agences immobilières agréées. Vous recevez leurs offres avant votre arrivée.</p>
+          <span class="free">Mise en relation offerte</span>
         </div>
-        <div class="option-card">
-          <h3>🚗 Location véhicule</h3>
-          <p>Longue durée, tous types de véhicules</p>
-          <span class="option-price">Citadine : 200 000+ XPF/mois</span><br>
-          <span class="option-price" style="margin-top:4px">SUV / Van : 320 000+ XPF/mois</span>
+        <div class="how-card">
+          <div class="icon">🚗</div>
+          <h4>Véhicule</h4>
+          <p>Nous vous connectons avec des loueurs de confiance. Choisissez votre véhicule sur place.</p>
+          <span class="free">Mise en relation offerte</span>
         </div>
-        <div class="option-card">
-          <h3>✈️ Navette aéroport</h3>
-          <p>Transfert Tontouta ↔ Nouméa, partagé ou privé</p>
-          <span class="option-price">dès 3 500 XPF/trajet</span>
+        <div class="how-card">
+          <div class="icon">✈️</div>
+          <h4>Transport</h4>
+          <p>Navette aéroport Tontouta ↔ Nouméa avec des transporteurs agréés.</p>
+          <span class="free">Mise en relation offerte</span>
+        </div>
+        <div class="how-card">
+          <div class="icon">🏦</div>
+          <h4>Banque</h4>
+          <p>Votre dossier complet préparé pour BCI, BNC, BNP ou Société Générale.</p>
+          <span class="free">Inclus au forfait</span>
         </div>
       </div>
-      <p style="text-align:center;margin-top:20px;color:var(--text-light);font-size:0.9rem">Tarifs indicatifs avec service inclus. Confirmés sur devis.</p>
     </div>
   </section>
 
@@ -399,12 +410,11 @@ footer {
             </div>
           </div>
           <div class="form-group">
-            <label>Options souhaitées (en plus du forfait) :</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Logement provisoire</label>
+            <label>De quoi avez-vous besoin ?</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Recherche de logement</label>
             <div id="logement_opts" class="hidden" style="margin-left:28px;margin-bottom:8px">
-              <label style="font-size:0.85rem;color:var(--text-light);margin-bottom:4px">Type de logement :</label>
               <select name="logement_type" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;margin-bottom:8px">
-                <option value="">Sélectionnez...</option>
+                <option value="">Type de logement...</option>
                 <option value="1_chambre">1 chambre</option>
                 <option value="2_chambres">2 chambres</option>
                 <option value="3_chambres">3 chambres</option>
@@ -415,18 +425,18 @@ footer {
             </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Location de véhicule</label>
             <div id="vehicule_opts" class="hidden" style="margin-left:28px;margin-bottom:8px">
-              <label style="font-size:0.85rem;color:var(--text-light);margin-bottom:4px">Type de véhicule :</label>
               <select name="vehicule_type" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px">
-                <option value="">Sélectionnez...</option>
-                <option value="citadine">Citadine (économique)</option>
+                <option value="">Type de véhicule...</option>
+                <option value="citadine">Citadine</option>
                 <option value="compacte">Compacte</option>
                 <option value="berline">Berline</option>
                 <option value="suv">SUV / 4x4</option>
-                <option value="van">Van / Minibus (famille)</option>
+                <option value="van">Van / Minibus</option>
                 <option value="pick-up">Pick-up / Utilitaire</option>
               </select>
             </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Navette aéroport</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Aide pour ouvrir un compte bancaire</label>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -444,7 +454,7 @@ footer {
           </div>
           <label class="checkbox-item">
             <input type="checkbox" required>
-            J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires.
+            J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires agréés.
           </label>
           <button type="submit" class="btn-submit">Envoyer ma demande →</button>
         </form>
@@ -460,15 +470,13 @@ footer {
     <button class="btn btn-outline" id="btn-back">← Retour au site</button>
   </div>
 
-  <!-- Filtres par mois -->
   <div class="month-tabs" id="monthTabs"></div>
-
-  <!-- Liste des dossiers du mois sélectionné -->
   <div id="dossiersList"></div>
 
   <details class="admin-section">
-    <summary>👥 Mes partenaires (professionnels)</summary>
+    <summary>👥 Mes partenaires agréés</summary>
     <div class="section-content">
+      <p class="muted" style="margin-bottom:12px;font-size:0.85rem">Seuls des professionnels agréés (agent immobilier, transporteur autorisé) doivent figurer ici.</p>
       <div id="partnersList" style="margin-bottom:16px"></div>
       <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
         <div class="form-group" style="margin:0">
@@ -482,9 +490,9 @@ footer {
         <div class="form-group" style="margin:0">
           <label>Type</label>
           <select name="type">
-            <option value="logement">Logement</option>
-            <option value="vehicule">Véhicule</option>
-            <option value="navette">Navette</option>
+            <option value="logement">Logement (agent immo agréé)</option>
+            <option value="vehicule">Véhicule (loueur)</option>
+            <option value="navette">Transport (TRP/VLC autorisé)</option>
             <option value="banque">Banque</option>
           </select>
         </div>
@@ -501,7 +509,7 @@ footer {
         <input type="email" id="monEmail" placeholder="votre@email.nc">
       </div>
       <div class="settings-row">
-        <label>Exporter mes données (JSON)</label>
+        <label>Données</label>
         <button class="btn btn-outline btn-sm" id="btnExport">Exporter</button>
         <button class="btn btn-outline btn-sm" id="btnImport">Importer</button>
         <input type="file" id="fileInput" accept=".json" class="hidden">
@@ -526,7 +534,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v2";
+const KEY = "accueil_noumea_v3";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => d ? d.split("-").reverse().join("/") : "?";
@@ -537,7 +545,6 @@ const moisLabel = (ym) => {
 };
 const moisDe = (dateStr) => dateStr ? dateStr.slice(0,7) : jour().slice(0,7);
 
-// ========== DONNÉES ==========
 let db = { dossiers: [], partenaires: [], email: "" };
 try {
   const saved = localStorage.getItem(KEY);
@@ -545,31 +552,23 @@ try {
 } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { alert("Sauvegarde impossible."); } };
 
-// ========== NAVIGATION ==========
 $("#btn-admin").onclick = () => {
   $("#client").classList.add("hidden");
   $("#admin").classList.add("active");
   $("#nav-contact").classList.add("hidden");
   $("#btn-admin").textContent = "← Retour au site";
-  $("#btn-admin").onclick = () => {
-    $("#client").classList.remove("hidden");
-    $("#admin").classList.remove("active");
-    $("#nav-contact").classList.remove("hidden");
-    $("#btn-admin").textContent = "Mon espace";
-    $("#btn-admin").onclick = arguments.callee;
-  };
   renderAdmin();
   window.scrollTo(0,0);
 };
-$("#btn-back").onclick = () => $("#btn-admin").click();
+$("#btn-back").onclick = () => {
+  $("#client").classList.remove("hidden");
+  $("#admin").classList.remove("active");
+  $("#nav-contact").classList.remove("hidden");
+  window.scrollTo(0,0);
+};
 
-// ========== FORMULAIRE CLIENT ==========
-$("#chk_logement").onchange = function() {
-  $("#logement_opts").classList.toggle("hidden", !this.checked);
-};
-$("#chk_vehicule").onchange = function() {
-  $("#vehicule_opts").classList.toggle("hidden", !this.checked);
-};
+$("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
+$("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
 
 $("#contactForm").onsubmit = function(e) {
   e.preventDefault();
@@ -579,7 +578,7 @@ $("#contactForm").onsubmit = function(e) {
     nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1",
     budget: v.budget || "", notes: v.notes || "",
-    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette,
+    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque,
     logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble,
     vehicule_type: v.vehicule_type || "",
     statut: "nouveau",
@@ -593,7 +592,6 @@ $("#contactForm").onsubmit = function(e) {
   alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h.");
 };
 
-// ========== BACK OFFICE : RENDU ==========
 let currentMonth = moisDe(jour());
 
 function renderMonthTabs() {
@@ -627,6 +625,7 @@ function renderDossiers() {
       opts.push(v);
     }
     if (d.opt_navette) opts.push("✈️ Navette");
+    if (d.opt_banque) opts.push("🏦 Banque");
     const statutLabels = { nouveau: "Nouveau", contacte: "Contacté", termine: "Terminé" };
     return `<div class="dossier-card">
       <div class="dossier-header">
@@ -636,7 +635,7 @@ function renderDossiers() {
         </div>
       </div>
       ${d.notes ? `<p style="font-size:0.9rem;margin-bottom:8px"><b>Notes :</b> ${esc(d.notes)}</p>` : ""}
-      ${opts.length ? `<p style="font-size:0.85rem;color:var(--text-light)">Options : ${opts.join(" · ")}</p>` : ""}
+      ${opts.length ? `<p style="font-size:0.85rem;color:var(--text-light)">Besoins : ${opts.join(" · ")}</p>` : ""}
       ${d.budget ? `<p style="font-size:0.85rem;color:var(--text-light)">Budget logement : ${esc(d.budget)} XPF/mois</p>` : ""}
       <div class="dossier-actions">
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
@@ -645,15 +644,14 @@ function renderDossiers() {
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter le client</button>
-        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Proposer agences</button>` : ""}
-        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Proposer loueurs</button>` : ""}
-        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Proposer navette</button>` : ""}
+        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Agences agréées</button>` : ""}
+        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Loueurs</button>` : ""}
+        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Transporteurs</button>` : ""}
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#b3372f">Supprimer</button>
       </div>
     </div>`;
   }).join("");
 
-  // Événements
   $$("[data-status]").forEach(sel => sel.onchange = () => {
     const d = db.dossiers.find(x => x.id === sel.dataset.status);
     if (d) { d.statut = sel.value; save(); renderAdmin(); }
@@ -682,11 +680,11 @@ function renderDossiers() {
       detail = `Type de véhicule : ${d.vehicule_type || "Non précisé"}\n`;
     }
     const body = encodeURIComponent(
-      `Bonjour,\n\nUn nouveau client (${d.nom}) recherche :\n\n` +
+      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous.\n\n` +
       `Arrivée : ${fr(d.arrivee)}\nPersonnes : ${d.foyer}\n` +
       detail +
       (d.notes ? `Précisions : ${d.notes}\n` : "") +
-      `\nPouvez-vous me proposer vos disponibilités ?\n\nMerci`
+      `\nPouvez-vous lui proposer vos disponibilités ?\n\nMerci`
     );
     window.location.href = `mailto:${db.email || ""}?subject=${subject}&body=${body}&bcc=${encodeURIComponent(emails)}`;
   });
@@ -703,10 +701,11 @@ function renderPartners() {
       <div class="partner-info">
         <div class="partner-name">${esc(p.nom)}</div>
         <div class="partner-type">${p.type} · ${esc(p.email)}</div>
+        <div class="partner-agre">✓ Professionnel agréé</div>
       </div>
       <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#b3372f">Retirer</button>
     </div>
-  `).join("") : `<p class="muted">Aucun partenaire. Ajoutez vos agences, loueurs, transporteurs et banques.</p>`;
+  `).join("") : `<p class="muted">Aucun partenaire. Ajoutez des professionnels agréés (agents immobiliers, transporteurs autorisés).</p>`;
   $$("[data-out]").forEach(btn => btn.onclick = () => {
     db.partenaires = db.partenaires.filter(p => p.id !== btn.dataset.out);
     save(); renderAdmin();
@@ -720,7 +719,6 @@ function renderAdmin() {
   $("#monEmail").value = db.email || "";
 }
 
-// ========== ÉVÉNEMENTS ADMIN ==========
 $("#partnerForm").onsubmit = function(e) {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(this));
