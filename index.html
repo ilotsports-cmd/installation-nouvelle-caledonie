@@ -254,7 +254,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="login-card">
     <div class="lock-icon">🔐</div>
     <h2>Espace professionnel</h2>
-    <p>Accès réservé à Nicolas Richitte</p>
+    <p>Accès réservé à Nicolas Richette</p>
     <input type="password" id="loginCode" placeholder="••••••••" autocomplete="off">
     <button class="btn-login" id="btnLogin" style="width:100%;background:var(--primary);color:white;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;">Se connecter</button>
     <div class="error" id="loginError">Code incorrect.</div>
@@ -443,7 +443,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="admin-header">
     <div>
       <h2>📊 Tableau de bord</h2>
-      <span class="user-badge">Nicolas Richitte</span>
+      <span class="user-badge">Nicolas Richette</span>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-outline btn-sm" id="btnUndo">↶ Annuler</button>
@@ -521,7 +521,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         <div style="font-size:0.9rem;line-height:1.7;color:var(--text)">
           <b>Objet :</b> Proposition de partenariat — Accueil Nouméa<br><br>
           Bonjour,<br><br>
-          Je m'appelle Nicolas Richitte et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.<br><br>
+          Je m'appelle Nicolas Richette et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.<br><br>
           <b>Le concept :</b><br>
           • Un client me contacte une seule fois avec ses besoins (logement, véhicule, transport, banque)<br>
           • Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous<br>
@@ -537,7 +537,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           • Un revenu récurrent via la commission du 2e mois<br><br>
           Seriez-vous disponible pour en discuter ?<br><br>
           Cordialement,<br>
-          Nicolas Richitte<br>
+          Nicolas Richette<br>
           Accueil Nouméa — Nouméa, Nouvelle-Calédonie<br>
           [votre@email.nc] — [votre numéro]
         </div>
@@ -694,7 +694,7 @@ $("#btnNewPartnerEmail").onclick = function() {
   const email = $("#newPartnerEmail").value.trim();
   if (!email) { alert("Entrez l'email du prestataire."); return; }
   const s = encodeURIComponent("Proposition de partenariat — Accueil Nouméa");
-  const body = encodeURIComponent(`Bonjour,\n\nJe m'appelle Nicolas Richitte et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.\n\nLe concept :\n• Un client me contacte une seule fois avec ses besoins\n• Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous\n• Le client paie directement les prestations aux prestataires\n• Je perçois un forfait de service pour mon organisation\n\nCe que je vous propose :\n1. Vos tarifs : pourriez-vous me communiquer vos grilles tarifaires ?\n2. Commission 2e mois : si le client renouvelle, seriez-vous disposé à me reverse une commission (10-15% du montant du 2e mois) ?\n3. Mise en relation : je vous transmets les demandes de clients qualifiés.\n\nAvantages pour vous :\n• Des clients qualifiés et préparés\n• Une relation simple et transparente\n• Un revenu récurrent via la commission du 2e mois\n\nSeriez-vous disponible pour en discuter ?\n\nCordialement,\nNicolas Richitte\nAccueil Nouméa\nNouméa, Nouvelle-Calédonie`);
+  const body = encodeURIComponent(`Bonjour,\n\nJe m'appelle Nicolas Richette et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.\n\nLe concept :\n• Un client me contacte une seule fois avec ses besoins\n• Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous\n• Le client paie directement les prestations aux prestataires\n• Je perçois un forfait de service pour mon organisation\n\nCe que je vous propose :\n1. Vos tarifs : pourriez-vous me communiquer vos grilles tarifaires ?\n2. Commission 2e mois : si le client renouvelle, seriez-vous disposé à me reverse une commission (10-15% du montant du 2e mois) ?\n3. Mise en relation : je vous transmets les demandes de clients qualifiés.\n\nAvantages pour vous :\n• Des clients qualifiés et préparés\n• Une relation simple et transparente\n• Un revenu récurrent via la commission du 2e mois\n\nSeriez-vous disponible pour en discuter ?\n\nCordialement,\nNicolas Richette\nAccueil Nouméa\nNouméa, Nouvelle-Calédonie`);
   window.location.href = `mailto:${email}?subject=${s}&body=${body}`;
 };
 
@@ -859,7 +859,7 @@ function renderDossiers() {
     if (detail === null) return;
     const p = PACKS[d.pack] || PACKS.confort;
     const s = encodeURIComponent(`Proposition pour vous — Pack ${p.nom}`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter cette proposition ?\nRépondez simplement à cet email avec "OUI" ou "NON".\n\nÀ très vite,\nNicolas Richitte\nAccueil Nouméa`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter cette proposition ?\nRépondez simplement à cet email avec "OUI" ou "NON".\n\nÀ très vite,\nNicolas Richette\nAccueil Nouméa`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
   $$("[data-mail]").forEach(b => b.onclick = () => {
