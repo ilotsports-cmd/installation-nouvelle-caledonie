@@ -481,7 +481,24 @@ const CODE_KEY = "accueil_noumea_code";
 const DEFAULT_CODE = "nicolas2024";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
-const fr = d => d ? d.split("-").reverse().join("/") : "?";
+const fr = d => {
+  if (!d) return "?";
+  try {
+    const parts = d.split("-");
+    if (parts.length === 3) return parts[2] + "/" + parts[1] + "/" + parts[0];
+    return d;
+  } catch(e) { return d; }
+};
+const parseDate = (d) => {
+  if (!d) return null;
+  try {
+    const parts = d.split("-").map(Number);
+    if (parts.length === 3 && parts.every(n => !isNaN(n))) {
+      return new Date(parts[0], parts[1]-1, parts[2]);
+    }
+    return new Date(d);
+  } catch(e) { return null; }
+};
 const moisLabel = (ym) => { const [y,m] = ym.split("-"); const noms = ["jan","fév","mar","avr","mai","jui","jll","aoû","sep","oct","nov","déc"]; return noms[parseInt(m)-1] + " " + y; };
 const moisDe = (d) => d ? d.slice(0,7) : jour().slice(0,7);
 
@@ -566,12 +583,16 @@ function renderRenewals() {
   const today = new Date();
   const renewals = db.dossiers.filter(d => {
     if (d.statut === "termine" || !d.arrivee) return false;
-    const a = new Date(d.arrivee); a.setMonth(a.getMonth() + 1);
+    const a = parseDate(d.arrivee);
+    if (!a) return false;
+    a.setMonth(a.getMonth() + 1);
     const j = Math.ceil((a - today) / 86400000);
     return j <= 30 && j >= 0;
   });
   $("#renewalsList").innerHTML = renewals.length ? renewals.map(d => {
-    const a = new Date(d.arrivee); a.setMonth(a.getMonth() + 1);
+    const a = parseDate(d.arrivee);
+    if (!a) return "";
+    a.setMonth(a.getMonth() + 1);
     const j = Math.ceil((a - new Date()) / 86400000);
     return `<div class="dossier-card" style="border-left-color:var(--accent)">
       <h4>${esc(d.nom)} <span class="pack-badge">${(PACKS[d.pack]||PACKS.confort).nom}</span></h4>
