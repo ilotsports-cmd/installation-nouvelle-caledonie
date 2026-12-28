@@ -3,620 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil Nouméa | Votre installation en Nouvelle-Calédonie</title>
-<meta name="description" content="Service d'accompagnement premium pour votre arrivée en Nouvelle-Calédonie. De l'anticipation à l'installation, nous simplifions votre transition.">
+<title>Accueil Nouméa | Votre arrivée en Nouvelle-Calédonie</title>
 <style>
-:root {
-  --primary: #0a2e4a;
-  --primary-light: #1a4a6a;
-  --accent: #e86a33;
-  --accent-light: #f08a5d;
-  --success: #0d9488;
-  --bg: #faf9f6;
-  --card: #ffffff;
-  --text: #1a2e3a;
-  --text-light: #5a6a76;
-  --border: #e2e8f0;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-/* Navigation */
-nav {
-  background: var(--primary);
-  color: white;
-  padding: 16px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: var(--shadow);
-}
-nav .wrap { display: flex; justify-content: space-between; align-items: center; }
-nav .logo { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-nav .logo svg { width: 28px; height: 28px; }
-nav ul { display: flex; list-style: none; gap: 32px; }
-nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 500; transition: color 0.2s; }
-nav a:hover { color: white; }
-
-/* Hero */
-.hero {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  color: white;
-  padding: 80px 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(232, 106, 51, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-}
-.hero h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 16px;
-  line-height: 1.2;
-  position: relative;
-}
-.hero p {
-  font-size: 1.25rem;
-  opacity: 0.9;
-  max-width: 600px;
-  margin: 0 auto 32px;
-  position: relative;
-}
-.hero .cta {
-  display: inline-block;
-  background: var(--accent);
-  color: white;
-  padding: 16px 32px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
-  transition: all 0.3s;
-  position: relative;
-  box-shadow: 0 4px 14px rgba(232, 106, 51, 0.4);
-}
-.hero .cta:hover {
-  background: var(--accent-light);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(232, 106, 51, 0.5);
-}
-
-/* Sections */
-section { padding: 80px 0; }
-.section-title {
-  text-align: center;
-  margin-bottom: 48px;
-}
-.section-title h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 12px;
-}
-.section-title p {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* Cards */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
-}
-.card {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: var(--shadow);
-  transition: all 0.3s;
-  border: 1px solid var(--border);
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-.card-icon {
-  width: 56px;
-  height: 56px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-.card-icon svg { width: 28px; height: 28px; stroke: white; }
-.card h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 12px;
-}
-.card p { color: var(--text-light); }
-
-/* Pricing */
-.pricing {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-}
-.price-card {
-  background: white;
-  border-radius: 24px;
-  padding: 48px;
-  max-width: 500px;
-  margin: 0 auto;
-  box-shadow: var(--shadow-lg);
-  border: 2px solid var(--accent);
-  position: relative;
-  overflow: hidden;
-}
-.price-card::before {
-  content: 'Populaire';
-  position: absolute;
-  top: 20px;
-  right: -40px;
-  background: var(--accent);
-  color: white;
-  padding: 6px 50px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transform: rotate(45deg);
-}
-.price-card h3 {
-  font-size: 1.5rem;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
-.price {
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: var(--accent);
-  margin: 16px 0;
-  line-height: 1;
-}
-.price small {
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--text-light);
-}
-.price-features {
-  list-style: none;
-  margin: 24px 0;
-}
-.price-features li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.price-features li:last-child { border-bottom: none; }
-.price-features li svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--success);
-  flex-shrink: 0;
-}
-.price-features li span { color: var(--text); }
-.price-note {
-  background: #fef3c7;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 0.9rem;
-  color: #92400e;
-  margin-top: 24px;
-}
-
-/* Guide */
-.guide-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-}
-.guide-card {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  border-left: 4px solid var(--accent);
-  box-shadow: var(--shadow);
-}
-.guide-card h4 {
-  color: var(--primary);
-  margin-bottom: 12px;
-  font-size: 1.1rem;
-}
-.guide-card ul {
-  list-style: none;
-  padding: 0;
-}
-.guide-card li {
-  padding: 6px 0;
-  color: var(--text-light);
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-.guide-card li::before {
-  content: '→';
-  color: var(--accent);
-  font-weight: bold;
-}
-
-/* Form */
-.form-section {
-  background: var(--primary);
-  color: white;
-}
-.form-section .section-title h2 { color: white; }
-.form-section .section-title p { color: rgba(255,255,255,0.8); }
-.form-card {
-  background: white;
-  border-radius: 16px;
-  padding: 40px;
-  max-width: 600px;
-  margin: 0 auto;
-  color: var(--text);
-}
-.form-group { margin-bottom: 20px; }
-.form-group label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--primary);
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-  font-family: inherit;
-}
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.checkbox-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 16px 0;
-}
-.checkbox-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.checkbox-item input { width: auto; }
-.btn-submit {
-  width: 100%;
-  background: var(--accent);
-  color: white;
-  padding: 16px;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.btn-submit:hover {
-  background: var(--accent-light);
-  transform: translateY(-2px);
-}
-
-/* Footer */
-footer {
-  background: var(--primary);
-  color: rgba(255,255,255,0.7);
-  padding: 40px 0;
-  text-align: center;
-}
-footer a { color: var(--accent-light); text-decoration: none; }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero h1 { font-size: 2rem; }
-  .hero p { font-size: 1rem; }
-  nav ul { display: none; }
-  .section-title h2 { font-size: 1.8rem; }
-  .price { font-size: 2.5rem; }
-  .form-row { grid-template-columns: 1fr; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f6f1;color:#1d2b36;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+nav{background:#0b2e4a;color:#fff}nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1,h2,h3{color:#0b2e4a;line-height:1.25;margin-bottom:8px}
+.card{background:#fff;border:1px solid #dde3e4;border-radius:14px;padding:16px;margin-bottom:14px}
+.hero{background:#087e96;color:#fff;border:0}.hero h1{color:#fff}
+ul{padding-left:20px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:10px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #cdd6d8;border-radius:8px;margin-top:4px;background:#fff}
+input[type=checkbox]{width:auto;margin-right:8px}
+.btn{display:inline-block;border:1px solid #087e96;background:#087e96;color:#fff;border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:#087e96}.btn.ok{background:#0b7a55;border-color:#0b7a55}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:#5d6b76;font-size:.9rem}
+.price{font-size:1.6rem;font-weight:800;color:#087e96}
+.done{color:#0b7a55;font-weight:700}
+.hidden{display:none!important}
+@media print{nav,main>*:not(#guide),#switch,.noprint{display:none!important}#admin{display:none!important}body{background:#fff}#guide{border:0}}
 </style>
 </head>
 <body>
+<nav><div class="wrap"><b>🌊 Accueil Nouméa</b><button class="btn alt" id="switch">Mon espace</button></div></nav>
 
-<nav>
-  <div class="wrap">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
-      </svg>
-      Accueil Nouméa
-    </div>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#tarifs">Tarifs</a></li>
-      <li><a href="#guide">Guide</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<!-- ========== CLIENT ========== -->
+<main class="wrap" id="client">
+  <div class="card hero"><h1>Arrivez à Nouméa sans stress</h1><p>Vous remplissez un formulaire de 2 minutes, nous préparons votre arrivée.</p></div>
+  <div class="card"><h2>Forfait Arrivée</h2><p class="price">80 000 XPF</p>
+    <ul><li>Appel de préparation avant le départ</li><li>Guide d'arrivée</li><li>Accueil et installation les premiers jours</li><li>Aide aux démarches (une demi-journée) : téléphone, banque, école, contrats</li><li>Mise en relation avec des agences et loueurs</li></ul>
+    <p class="muted" style="margin-top:8px">Transport non compris. La recherche et la location du logement sont assurées par les agences.</p></div>
+  <section class="card" id="guide"><h2>Guide d'arrivée</h2>
+    <h3>Avant le départ</h3><ul><li>Emportez originaux et copies : identité, arrêté ou contrat, livret de famille, permis, carnets de santé.</li><li>École : l'année va de mi-février à mi-décembre, contactez l'établissement tôt.</li><li>Animaux : permis d'importation et formalités vétérinaires, plusieurs mois à l'avance.</li><li>Déménagement : inventaire et conditions douanières à vérifier.</li></ul>
+    <h3>À l'arrivée</h3><ul><li>La Tontouta est à environ 50 km de Nouméa (environ 45 minutes).</li><li>Réservez votre transfert avant le vol. Monnaie : franc Pacifique (XPF).</li></ul>
+    <h3>Les premiers jours</h3><ul><li>Numéro local, compte bancaire, eau, électricité, internet, assurances.</li><li>Santé : confirmez votre couverture avec votre employeur.</li><li>Permis : vérifiez sa validité auprès de la DITTT.</li><li>Saison cyclonique (environ novembre à avril) : renseignez-vous sur les alertes.</li></ul>
+    <p class="muted">Repères indicatifs, à confirmer auprès des organismes concernés.</p>
+    <button class="btn alt noprint" type="button" onclick="print()">Imprimer le guide</button></section>
+  <form class="card" id="form">
+    <h2>Ma demande</h2>
+    <label>Nom *<input name="nom" required maxlength="80" autocomplete="name"></label>
+    <label>E-mail *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Téléphone *<input name="tel" type="tel" required maxlength="30"></label>
+    <label>Date d'arrivée *<input name="arrivee" type="date" required></label>
+    <label>Vol et heure d'atterrissage<input name="vol" maxlength="40"></label>
+    <label>Nombre de personnes<input name="foyer" type="number" min="1" max="15" value="1"></label>
+    <p><b>J'ai besoin de :</b></p>
+    <label><input type="checkbox" name="logement" checked>Un logement</label>
+    <label><input type="checkbox" name="vehicule">Un véhicule</label>
+    <label><input type="checkbox" name="transfert">Un transfert depuis l'aéroport</label>
+    <label>Budget logement par mois (XPF)<input name="budget" type="number" min="0" step="5000"></label>
+    <label>Quartier souhaité<input name="quartier" maxlength="80"></label>
+    <label>Précisions (école, animaux, travail…)<textarea name="notes" rows="3" maxlength="800"></textarea></label>
+    <label><input type="checkbox" required>J'accepte que les informations utiles soient transmises aux agences, loueurs et transporteurs concernés.</label>
+    <button class="btn ok" type="submit">Envoyer ma demande</button>
+    <div id="retour" style="margin-top:12px" role="status"></div>
+  </form>
+</main>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Votre arrivée en Nouvelle-Calédonie,<br>en toute sérénité</h1>
-    <p>De l'anticipation de votre départ à votre installation complète, nous vous accompagnons à chaque étape de votre nouveau départ.</p>
-    <a href="#contact" class="cta">Demander mon accompagnement →</a>
-  </div>
-</header>
+<!-- ========== VOTRE ESPACE ========== -->
+<main class="wrap hidden" id="admin">
+  <h2>Mes dossiers</h2>
+  <div id="list"></div>
+  <details class="card"><summary><b>Ajouter une demande reçue (code)</b></summary>
+    <label style="margin-top:10px">Code<textarea id="code" rows="3"></textarea></label><button class="btn" id="add">Ajouter</button></details>
+  <details class="card"><summary><b>Mes partenaires</b></summary>
+    <div id="partners" style="margin:10px 0"></div>
+    <form id="partner"><label>Nom<input name="nom" required></label><label>E-mail<input name="email" type="email" required></label>
+      <label>Type<select name="type"><option value="logement">Agence immobilière</option><option value="vehicule">Loueur de véhicules</option><option value="transfert">Transporteur</option></select></label>
+      <button class="btn">Ajouter</button></form></details>
+  <details class="card"><summary><b>Avant de lancer</b></summary><div id="launch" style="margin-top:10px"></div></details>
+  <details class="card"><summary><b>Réglages et sauvegarde</b></summary>
+    <label style="margin-top:10px">Mon e-mail (reçoit les demandes)<input id="monEmail" type="email"></label>
+    <label>Adresse d'envoi automatique (facultatif)<input id="formUrl" type="url" placeholder="https://formspree.io/f/…"></label>
+    <div class="row"><button class="btn ok" id="publish">Télécharger la vitrine à publier</button><button class="btn alt" id="export">Exporter</button><button class="btn alt" id="import">Importer</button><input type="file" id="file" accept=".json" class="hidden"></div>
+  </details>
+</main>
 
-<section id="services">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Un service complet</h2>
-      <p>Tout ce dont vous avez besoin pour une installation réussie</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
-          </svg>
-        </div>
-        <h3>Appel de préparation</h3>
-        <p>Un échange personnalisé avant votre départ pour répondre à toutes vos questions et vous préparer.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-          </svg>
-        </div>
-        <h3>Accueil & installation</h3>
-        <p>Votre arrivée à l'aéroport et les premiers jours pour vous installer dans les meilleures conditions.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0110 0v4"/>
-          </svg>
-        </div>
-        <h3>Démarches administratives</h3>
-        <p>Assistance pour téléphone, banque, école, contrats et toutes les formalités locales.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </div>
-        <h3>Mise en relation</h3>
-        <p>Connexion avec nos partenaires de confiance : agences immobilières, loueurs, transporteurs.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tarifs" class="pricing">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Notre forfait Arrivée</h2>
-      <p>Une offre tout-en-un pour une transition en toute tranquillité</p>
-    </div>
-    <div class="price-card">
-      <h3>Forfait Arrivée Premium</h3>
-      <div class="price">80 000 <small>XPF</small></div>
-      <ul class="price-features">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Appel de préparation avant le départ</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Guide d'arrivée personnalisé</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Accueil et installation les premiers jours</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Aide aux démarches (une demi-journée) : téléphone, banque, école, contrats</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Mise en relation avec des agences et loueurs partenaires</span>
-        </li>
-      </ul>
-      <div class="price-note">
-        ℹ️ Transport et logement non compris. Nous vous mettons en relation avec nos partenaires locaux.
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="guide">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Guide d'arrivée</h2>
-      <p>Les essentiels pour préparer votre installation</p>
-    </div>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <h4>📋 Avant le départ</h4>
-        <ul>
-          <li>Originaux et copies : identité, arrêté ou contrat, livret de famille, permis, carnets de santé</li>
-          <li>École : année de mi-février à mi-décembre, contactez tôt</li>
-          <li>Animaux : permis d'importation, plusieurs mois à l'avance</li>
-          <li>Déménagement : inventaire et conditions douanières</li>
-        </ul>
-      </div>
-      <div class="guide-card">
-        <h4>✈️ À l'arrivée</h4>
-        <ul>
-          <li>Aéroport de Tontouta à ~50 km de Nouméa (~45 min)</li>
-          <li>Réservez votre transfert avant le vol</li>
-          <li>Monnaie locale : franc Pacifique (XPF)</li>
-        </ul>
-      </div>
-      <div class="guide-card">
-        <h4>🏠 Les premiers jours</h4>
-        <ul>
-          <li>Numéro local, compte bancaire</li>
-          <li>Eau, électricité, internet, assurances</li>
-          <li>Santé : confirmez votre couverture</li>
-          <li>Permis : vérifiez sa validité auprès de la DITTT</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="form-section">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Parlons de votre projet</h2>
-      <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
-    </div>
-    <div class="form-card">
-      <form id="contactForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nom">Nom complet *</label>
-            <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
-          </div>
-          <div class="form-group">
-            <label for="email">E-mail *</label>
-            <input type="email" id="email" name="email" required placeholder="jean@exemple.com">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="tel">Téléphone *</label>
-            <input type="tel" id="tel" name="tel" required placeholder="+687 12 34 56">
-          </div>
-          <div class="form-group">
-            <label for="arrivee">Date d'arrivée *</label>
-            <input type="date" id="arrivee" name="arrivee" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="vol">Vol & heure</label>
-            <input type="text" id="vol" name="vol" placeholder="Air Calédonie A22, 14h30">
-          </div>
-          <div class="form-group">
-            <label for="foyer">Nombre de personnes</label>
-            <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Vos besoins</label>
-          <div class="checkbox-group">
-            <label class="checkbox-item"><input type="checkbox" name="logement" checked> Recherche de logement</label>
-            <label class="checkbox-item"><input type="checkbox" name="vehicule"> Location de véhicule</label>
-            <label class="checkbox-item"><input type="checkbox" name="transfert"> Transfert aéroport</label>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="budget">Budget logement / mois (XPF)</label>
-            <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
-          </div>
-          <div class="form-group">
-            <label for="quartier">Quartier souhaité</label>
-            <input type="text" id="quartier" name="quartier" placeholder="Magenta, Anse Vata...">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="notes">Précisions (école, animaux, travail...)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
-        </div>
-        <div class="form-group">
-          <label class="checkbox-item">
-            <input type="checkbox" required>
-            J'accepte que mes informations soient transmises à nos partenaires locaux.
-          </label>
-        </div>
-        <button type="submit" class="btn-submit">Envoyer ma demande →</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>&copy; 2024 Accueil Nouméa — Votre installation en Nouvelle-Calédonie</p>
-    <p style="margin-top: 8px; font-size: 0.9rem;">Une question ? <a href="mailto:contact@accueil-noumea.nc">contact@accueil-noumea.nc</a></p>
-  </div>
-</footer>
-
+<script id="publicData" type="application/json">null</script>
 <script>
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const formData = new FormData(this);
-  const data = Object.fromEntries(formData);
-  
-  // Construire l'email
-  const subject = encodeURIComponent('Nouvelle demande - ' + data.nom);
-  const body = encodeURIComponent(
-    'Nom : ' + data.nom + '\n' +
-    'Email : ' + data.email + '\n' +
-    'Téléphone : ' + data.tel + '\n' +
-    'Date d\'arrivée : ' + data.arrivee + '\n' +
-    'Vol : ' + (data.vol || 'Non précisé') + '\n' +
-    'Personnes : ' + data.foyer + '\n' +
-    'Logement : ' + (data.logement ? 'Oui' : 'Non') + '\n' +
-    'Véhicule : ' + (data.vehicule ? 'Oui' : 'Non') + '\n' +
-    'Transfert : ' + (data.transfert ? 'Oui' : 'Non') + '\n' +
-    'Budget : ' + (data.budget || 'Non précisé') + ' XPF/mois\n' +
-    'Quartier : ' + (data.quartier || 'Indifférent') + '\n' +
-    'Notes : ' + (data.notes || 'Aucune')
-  );
-  
-  window.location.href = 'mailto:contact@accueil-noumea.nc?subject=' + subject + '&body=' + body;
-  alert('Votre client email va s\'ouvrir avec les informations de votre demande.');
-});
-</script>
+"use strict";
+const SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // copie avant affichage
+const PUBLIC = JSON.parse(document.getElementById("publicData").textContent);
+const KEY = "accueil_simple_v1";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const fr = d => d ? d.split("-").reverse().join("/") : "?";
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
+const clean = d => {
+  const t = v => String(v ?? "");
+  const id = v => /^\w+$/.test(v || "") ? v : uid();
+  const dossier = x => ({id:id(x.id),nom:t(x.nom),email:t(x.email),tel:t(x.tel),arrivee:t(x.arrivee),vol:t(x.vol),foyer:t(x.foyer),budget:t(x.budget),quartier:t(x.quartier),notes:t(x.notes),
+    logement:!!x.logement,vehicule:!!x.vehicule,transfert:!!x.transfert,faits:Array.isArray(x.faits)?x.faits.map(t):[],relance:t(x.relance),paye:!!x.paye,fini:!!x.fini});
+  return {dossiers:(d?.dossiers || []).map(dossier),
+    partenaires:(d?.partenaires || []).map(p => ({id:id(p.id),nom:t(p.nom),email:t(p.email),type:t(p.type)})),
+    email:t(d?.email), formUrl:t(d?.formUrl), lancement:Array.isArray(d?.lancement)?d.lancement.map(t):[]};
+};
+const demo = {dossiers:[{id:"demo",nom:"Camille Exemple",email:"camille@example.com",tel:"00 00 00",arrivee:jour(40),foyer:"3",budget:"200000",quartier:"Magenta",logement:true,transfert:true}]};
+let db;
+try{ db = clean(PUBLIC || JSON.parse(localStorage.getItem(KEY)) || demo); }catch(e){ db = clean(demo); }
+const save = () => { if(PUBLIC) return; try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ alert("Sauvegarde impossible : exportez vos données."); } };
+
+const LANCEMENT = ["Autorisation d'activité secondaire vérifiée auprès de mon employeur","Statut et inscription confirmés (CCI)","Assurance responsabilité civile professionnelle souscrite","Confirmation écrite : mon offre ne nécessite pas la carte immobilière","Conditions de vente rédigées (contenu, prix, annulation, moment du paiement)","Une agence et un transporteur autorisé ont donné leur accord","Envoi automatique testé avec une fausse demande","3 personnes prêtes à payer"];
+
+/* ========== Étapes : chaque clic prépare un e-mail ========== */
+const prenom = d => d.nom.split(" ")[0];
+const mail = (to,sujet,corps,bcc) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}${bcc?"&bcc="+bcc.map(encodeURIComponent).join(","):""}`;
+const infos = d => `Arrivée : ${fr(d.arrivee)} ${d.vol}\nPersonnes : ${d.foyer || "?"}`;
+function etapes(d){
+  const pros = type => db.partenaires.filter(p => p.type === type).map(p => p.email);
+  const groupe = (cle,titre,type,detail) => {
+    const l = pros(type);
+    return {cle,titre,manque:l.length ? "" : "ajoutez un partenaire",url:mail(db.email, `${titre} - arrivée le ${fr(d.arrivee)}`,
+      `Bonjour,\n\nUn nouvel arrivant (${prenom(d)}) souhaite être mis en relation.\n${infos(d)}${detail}\n\nPouvez-vous me dire ce que vous avez de disponible ?\n\nMerci`, l)};
+  };
+  return [
+    {cle:"accuse",titre:"Confirmer au client",url:mail(d.email,"Votre demande est bien reçue",`Bonjour ${prenom(d)},\n\nNous avons bien reçu votre demande pour le ${fr(d.arrivee)}. Pouvons-nous convenir d'un appel ?\n\nÀ bientôt`)},
+    d.logement && groupe("logement","Contacter les agences","logement",`\nBudget : ${d.budget || "à préciser"} XPF/mois\nQuartier : ${d.quartier || "indifférent"}`),
+    d.vehicule && groupe("vehicule","Contacter les loueurs","vehicule",""),
+    d.transfert && groupe("transfert","Demander le transfert","transfert",""),
+    {cle:"programme",titre:"Envoyer le programme d'arrivée",url:mail(d.email,"Votre programme d'arrivée",`Bonjour ${prenom(d)},\n\nVotre arrivée : ${fr(d.arrivee)} ${d.vol}\n- À prévoir : pièces d'identité, arrêté d'affectation ou contrat, permis, carnets de santé\n- Premiers jours : téléphone, banque, contrats, école\n\nPoint de rendez-vous et horaires : à compléter\n\nÀ très vite`)}
+  ].filter(Boolean);
+}
+
+function render(){
+  if(PUBLIC) return;
+  const urgent = d => d.fini ? "9" : d.relance || d.arrivee;
+  $("#list").innerHTML = db.dossiers.slice().sort((a,b) => urgent(a).localeCompare(urgent(b))).map(d => {
+    const liste = etapes(d), suivante = liste.find(e => !d.faits.includes(e.cle));
+    return `<article class="card"><h3>${esc(d.nom)}${d.fini?" (terminé)":""}</h3>
+      <p class="muted">Arrivée le ${esc(fr(d.arrivee))} · ${esc(d.foyer)} pers. · ${esc(d.tel)}${d.notes?"<br>"+esc(d.notes):""}</p>
+      ${d.relance && d.relance <= jour() && !d.fini ? `<p style="color:#b3372f"><b>⏰ À relancer : avez-vous eu les réponses ?</b></p>` : ""}
+      <ul style="list-style:none;padding:0;margin:8px 0">${liste.map(e => `<li class="${d.faits.includes(e.cle)?"done":""}">${d.faits.includes(e.cle)?"✓":"○"} ${e.titre}</li>`).join("")}</ul>
+      ${suivante && !d.fini ? (suivante.manque ? `<p class="muted">Prochaine étape : ${suivante.titre}. Il faut d'abord : ${suivante.manque} (Mes partenaires).</p>` : `<a class="btn ok" href="${esc(suivante.url)}" data-step="${suivante.cle}" data-id="${d.id}">➜ ${suivante.titre}</a>`) : ""}
+      <div class="row" style="margin-top:12px"><label><input type="checkbox" data-flag="paye" data-id="${d.id}" ${d.paye?"checked":""}>Payé</label><label><input type="checkbox" data-flag="fini" data-id="${d.id}" ${d.fini?"checked":""}>Terminé</label>
+      ${d.faits.length?`<button class="btn alt" data-undo="${d.id}">Annuler la dernière étape</button>`:""}<button class="btn alt" data-del="${d.id}">Supprimer</button></div></article>`;
+  }).join("") || `<p class="card">Aucun dossier.</p>`;
+  $("#launch").innerHTML = LANCEMENT.map((l,i) => `<label><input type="checkbox" data-launch="${i}" ${db.lancement.includes(String(i))?"checked":""}>${l}</label>`).join("");
+  $("#partners").innerHTML = db.partenaires.map(p => `<p style="margin-bottom:8px">${esc(p.nom)} · ${esc(p.email)} <a class="btn alt" href="${esc(mail(p.email,"Proposition de partenariat","Bonjour,\n\nJe prépare un service d'accueil pour les nouveaux arrivants à Nouméa. Accepteriez-vous de recevoir leurs demandes ?\nQuels sont vos tarifs, délais et conditions ?\n\nMerci"))}">Proposer un partenariat</a> <button class="btn alt" data-out="${p.id}">Retirer</button></p>`).join("") || `<p class="muted">Ajoutez vos agences, loueurs et transporteur.</p>`;
+  $("#monEmail").value = db.email; $("#formUrl").value = db.formUrl;
+}
+
+/* ========== Demande du client ========== */
+const encode = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+const decode = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c => c.charCodeAt(0))));
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, v = Object.fromEntries(new FormData(form));
+  const d = clean({dossiers:[{...v,id:uid()}]}).dossiers[0];
+  const code = encode(d), corps = `Demande de ${d.nom}\n${infos(d)}\nE-mail : ${d.email}\nTéléphone : ${d.tel}\n\nCode dossier :\n${code}`;
+  const bouton = form.querySelector("[type=submit]"), retour = $("#retour");
+  if(!PUBLIC){ db.dossiers.push(d); save(); render(); form.reset(); retour.textContent = "Dossier enregistré dans votre espace."; return; }
+  bouton.disabled = true;
+  try{
+    if(!db.formUrl) throw new Error("manuel");
+    const r = await fetch(db.formUrl, {method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({email:d.email,nom:d.nom,message:corps})});
+    if(!r.ok) throw new Error("envoi");
+    form.reset(); retour.innerHTML = `<p class="done">✓ Demande envoyée. Nous vous recontactons.</p>`;
+  }catch(err){
+    retour.innerHTML = `<p><b>Dernière étape :</b> envoyez l'e-mail préparé.</p><a class="btn ok" href="${esc(mail(db.email,"Demande d'arrivée - "+d.nom,corps))}">Envoyer l'e-mail</a>
+      <label style="margin-top:8px">Si rien ne s'ouvre, copiez ce texte et envoyez-le à ${esc(db.email)}<textarea rows="4" readonly>${esc(corps)}</textarea></label>`;
+  }
+  bouton.disabled = false;
+};
+
+/* ========== Actions de votre espace ========== */
+if(!PUBLIC){
+  $("#switch").onclick = () => { const admin = $("#admin").classList.toggle("hidden"); $("#client").classList.toggle("hidden", !admin); $("#switch").textContent = admin ? "Mon espace" : "Voir la vitrine"; };
+  $("#admin").addEventListener("click", e => {
+    const el = e.target.closest("[data-step],[data-undo],[data-del],[data-out]"); if(!el) return;
+    const s = el.dataset, find = id => db.dossiers.find(x => x.id === id);
+    if(s.step){ const d = find(s.id); d.faits.push(s.step); if(["logement","vehicule","transfert"].includes(s.step)) d.relance = jour(3); }
+    else if(s.undo){ find(s.undo).faits.pop(); }
+    else if(s.del){ if(!confirm("Supprimer ce dossier ?")) return; db.dossiers = db.dossiers.filter(x => x.id !== s.del); }
+    else db.partenaires = db.partenaires.filter(p => p.id !== s.out);
+    save(); setTimeout(render, 100); // laisse le lien e-mail s'ouvrir
+  });
+  $("#list").addEventListener("change", e => { const s = e.target.dataset; if(!s.flag) return; db.dossiers.find(x => x.id === s.id)[s.flag] = e.target.checked; save(); render(); });
+  $("#launch").onchange = e => { const i = e.target.dataset.launch; db.lancement = e.target.checked ? [...db.lancement,i] : db.lancement.filter(x => x !== i); save(); };
+  $("#partner").onsubmit = e => { e.preventDefault(); db.partenaires.push({id:uid(), ...Object.fromEntries(new FormData(e.target))}); e.target.reset(); save(); render(); };
+  $("#monEmail").onchange = e => { db.email = e.target.value.trim(); save(); render(); };
+  $("#formUrl").onchange = e => { db.formUrl = e.target.value.trim(); save(); };
+  $("#add").onclick = () => {
+    try{
+      const x = decode($("#code").value.split(":").pop());
+      const d = clean({dossiers:[{...x,faits:[],relance:"",paye:false,fini:false}]}).dossiers[0];
+      if(!d.nom) throw 0;
+      if(db.dossiers.some(y => y.id === d.id)) return alert("Dossier déjà ajouté.");
+      db.dossiers.push(d); $("#code").value = ""; save(); render();
+    }catch(err){ alert("Code invalide."); }
+  };
+  const download = (name,text,type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),1000); };
+  $("#export").onclick = () => download(`accueil-${jour()}.json`, JSON.stringify(db,null,2), "application/json");
+  $("#import").onclick = () => $("#file").click();
+  $("#file").onchange = async e => { try{ const x = JSON.parse(await e.target.files[0].text()); if(!Array.isArray(x.dossiers)) throw 0; if(confirm("Remplacer les données actuelles ?")){ db = clean(x); save(); render(); } }catch(err){ alert("Fichier invalide."); } e.target.value = ""; };
+  // Vitrine publique : ni dossiers, ni partenaires, ni espace privé
+  $("#publish").onclick = () => {
+    if(!db.email) return alert("Indiquez d'abord votre e-mail.");
+    const doc = new DOMParser().parseFromString(SOURCE, "text/html");
+    doc.querySelectorAll("#admin,#switch").forEach(x => x.remove());
+    doc.getElementById("publicData").textContent = JSON.stringify({email:db.email,formUrl:db.formUrl}).replace(/</g,"\\u003c");
+    download("index.html", "<!DOCTYPE html>\n" + doc.documentElement.outerHTML, "text/html");
+  };
+}
+render();
+</script>
 </body>
 </html>
