@@ -410,7 +410,8 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
       <h2>📊 Tableau de bord</h2>
       <span class="user-badge">Nicolas Richitte</span>
     </div>
-    <div style="display:flex;gap:10px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" id="btnUndo">↶ Annuler</button>
       <button class="btn btn-outline btn-sm" id="btnLogout">↪ Quitter</button>
       <button class="btn btn-outline btn-sm" id="btn-back">← Site</button>
     </div>
@@ -540,6 +541,7 @@ $("#btnLoginBack").onclick = function(e) { e.preventDefault(); showSite(); };
 $("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); showSite(); };
 $("#btn-admin").onclick = function() { isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btn-back").onclick = showSite;
+$("#btnUndo").onclick = undo;
 $("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
 
 let db = { dossiers: [], partenaires: [], email: "" };
@@ -550,16 +552,39 @@ try {
 } catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
+// Historique pour annuler les modifications
+let history = [];
+function pushHistory(action, data) {
+  history.push({ action, data, timestamp: Date.now() });
+  if (history.length > 50) history.shift(); // Garder max 50 actions
+}
+function undo() {
+  if (!history.length) { alert("Aucune action à annuler."); return; }
+  const last = history.pop();
+  if (last.action === "update") {
+    const idx = db.dossiers.findIndex(d => d.id === last.data.id);
+    if (idx !== -1) db.dossiers[idx] = last.data.previous;
+  } else if (last.action === "delete") {
+    db.dossiers.push(last.data);
+  } else if (last.action === "add") {
+    db.dossiers = db.dossiers.filter(d => d.id !== last.data.id);
+  }
+  save(); renderAdmin();
+  alert("Action annulée : " + last.action);
+}
+
 $("#contactForm").onsubmit = function(e) {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(this));
-  db.dossiers.push({
+  const dossier = {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     pack: v.pack || "confort",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
     statut: "nouveau", createdAt: jour()
-  });
+  };
+  db.dossiers.push(dossier);
+  pushHistory("add", dossier);
   save(); this.reset();
   alert("✅ Demande envoyée ! Nous vous recontactons sous 24h.");
 };
@@ -634,12 +659,24 @@ function renderDossiers() {
           <option value="en-cours" ${d.statut==="en-cours"?"selected":""}>En cours</option>
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
+        <button class="btn btn-outline btn-sm" data-edit="${d.id}">✏️ Modifier</button>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter</button>
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">Suppr.</button>
       </div>
     </div>`;
   }).join("") : `<p style="text-align:center;padding:32px;color:var(--text-light)">Aucune demande.</p>`;
-  $$("[data-status]").forEach(s => s.onchange = () => { const d = db.dossiers.find(x => x.id === s.dataset.status); if (d) { d.statut = s.value; save(); renderAdmin(); } });
+  $$("[data-status]").forEach(s => s.onchange = () => { const d = db.dossiers.find(x => x.id === s.dataset.status); if (d) { pushHistory("update", { id: d.id, previous: { ...d } }); d.statut = s.value; save(); renderAdmin(); } });
+  $$("[data-edit]").forEach(b => b.onclick = () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.edit);
+    if (!d) return;
+    const nom = prompt("Nom :", d.nom); if (nom === null) return;
+    const email = prompt("Email :", d.email); if (email === null) return;
+    const tel = prompt("Téléphone :", d.tel); if (tel === null) return;
+    const arrivee = prompt("Date (AAAA-MM-JJ) :", d.arrivee); if (arrivee === null) return;
+    pushHistory("update", { id: d.id, previous: { ...d } });
+    d.nom = nom; d.email = email; d.tel = tel; d.arrivee = arrivee;
+    save(); renderAdmin(); alert("✅ Dossier modifié.");
+  });
   $$("[data-mail]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.mail);
     const p = PACKS[d.pack] || PACKS.confort;
