@@ -24,6 +24,7 @@ body {
   line-height: 1.6;
 }
 .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+.hidden { display: none !important; }
 
 nav {
   background: var(--primary);
@@ -35,7 +36,9 @@ nav {
 }
 nav .wrap { display: flex; justify-content: space-between; align-items: center; }
 nav .logo { font-size: 1.3rem; font-weight: 700; }
-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; }
+nav .nav-actions { display: flex; gap: 12px; align-items: center; }
+nav a, nav button { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; background: none; border: none; cursor: pointer; font-family: inherit; }
+nav .btn-admin { background: var(--accent); color: white; padding: 6px 14px; border-radius: 6px; }
 
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, #1a4a6a 100%);
@@ -51,7 +54,6 @@ section { padding: 48px 0; }
 .section-title h2 { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
 .section-title p { color: var(--text-light); }
 
-/* Offer principale */
 .main-offer {
   background: white;
   border-radius: 20px;
@@ -87,7 +89,6 @@ section { padding: 48px 0; }
 .main-offer li:last-child { border-bottom: none; }
 .main-offer li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
 
-/* Options */
 .options-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -111,14 +112,7 @@ section { padding: 48px 0; }
   border-radius: 8px;
   font-weight: 600;
 }
-.options-note {
-  text-align: center;
-  margin-top: 20px;
-  color: var(--text-light);
-  font-size: 0.9rem;
-}
 
-/* Form */
 .form-section { background: var(--primary); color: white; }
 .form-section .section-title h2 { color: white; }
 .form-section .section-title p { color: rgba(255,255,255,0.8); }
@@ -132,7 +126,7 @@ section { padding: 48px 0; }
 }
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--primary); font-size: 0.95rem; }
-.form-group input, .form-group textarea {
+.form-group input, .form-group select, .form-group textarea {
   width: 100%;
   padding: 12px 14px;
   border: 2px solid var(--border);
@@ -140,7 +134,7 @@ section { padding: 48px 0; }
   font-size: 1rem;
   font-family: inherit;
 }
-.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .checkbox-item {
   display: flex;
@@ -167,6 +161,125 @@ section { padding: 48px 0; }
 }
 .btn-submit:hover { opacity: 0.9; }
 
+/* ========== BACK OFFICE ========== */
+#admin { display: none; padding: 32px 0; }
+#admin.active { display: block; }
+#client.active ~ #admin { display: none; }
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.admin-header h2 { color: var(--primary); }
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-accent { background: var(--accent); color: white; }
+.btn-outline { background: white; color: var(--primary); border: 2px solid var(--border); }
+.btn-sm { padding: 4px 10px; font-size: 0.8rem; }
+
+.admin-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.admin-card h3 { color: var(--primary); margin-bottom: 8px; }
+.admin-card .muted { color: var(--text-light); font-size: 0.9rem; }
+
+.month-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.month-tab {
+  padding: 8px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.month-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+.dossier-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.dossier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.dossier-header h4 { color: var(--primary); }
+.dossier-meta { color: var(--text-light); font-size: 0.85rem; }
+.dossier-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-nouveau { background: #fef3c7; color: #92400e; }
+.status-contacte { background: #dbeafe; color: #1e40af; }
+.status-termine { background: #d1fae5; color: #065f46; }
+
+.partner-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.partner-item:last-child { border-bottom: none; }
+.partner-item .partner-info { flex: 1; }
+.partner-item .partner-name { font-weight: 600; }
+.partner-item .partner-type { font-size: 0.8rem; color: var(--text-light); }
+
+.settings-row { margin-bottom: 12px; }
+.settings-row label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.settings-row input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+
+details.admin-section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+details.admin-section summary {
+  padding: 16px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg);
+  list-style: none;
+}
+details.admin-section summary::-webkit-details-marker { display: none; }
+details.admin-section summary::before { content: '▶ '; font-size: 0.8rem; }
+details.admin-section[open] summary::before { content: '▼ '; }
+details.admin-section .section-content { padding: 20px; }
+
 footer {
   background: var(--primary);
   color: rgba(255,255,255,0.7);
@@ -179,6 +292,7 @@ footer {
   .hero h1 { font-size: 1.6rem; }
   .main-offer .price { font-size: 2.5rem; }
   .form-row { grid-template-columns: 1fr; }
+  .dossier-header { flex-direction: column; gap: 8px; }
 }
 </style>
 </head>
@@ -187,124 +301,187 @@ footer {
 <nav>
   <div class="wrap">
     <div class="logo">🌊 Accueil Nouméa</div>
-    <a href="#contact" style="background:var(--accent);padding:8px 16px;border-radius:8px;color:white;text-decoration:none;font-weight:600;font-size:0.9rem">Demander</a>
+    <div class="nav-actions">
+      <a href="#contact" id="nav-contact">Demander</a>
+      <button class="btn-admin" id="btn-admin">Mon espace</button>
+    </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Installez-vous en Nouvelle-Calédonie<br>en toute sérénité</h1>
-    <p>Nous préparons tout avant votre arrivée : offres de logement, dossier bancaire, transport. Vous arrivez, vous choisissez, nous nous occupons du reste.</p>
-  </div>
-</header>
+<!-- ========== SITE PUBLIC ========== -->
+<div id="client">
+  <header class="hero">
+    <div class="wrap">
+      <h1>Installez-vous en Nouvelle-Calédonie<br>en toute sérénité</h1>
+      <p>Nous préparons tout avant votre arrivée : offres de logement, dossier bancaire, transport. Vous arrivez, vous choisissez, nous nous occupons du reste.</p>
+    </div>
+  </header>
 
-<section>
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Notre offre</h2>
-      <p>Une offre simple et complète pour votre installation</p>
-    </div>
-    <div class="main-offer">
-      <span class="badge">⭐ Offre complète</span>
-      <h3>Forfait Arrivée</h3>
-      <div class="price">80 000 <small>XPF</small></div>
-      <ul>
-        <li>Appel de préparation avant votre départ</li>
-        <li><b>Offres de logement reçues avant votre arrivée</b> — vous choisissez sur place</li>
-        <li><b>Dossier bancaire complet</b> préparé pour BCI, BNC, BNP ou Société Générale</li>
-        <li>Guide d'arrivée personnalisé</li>
-        <li>Accueil et installation les premiers jours</li>
-        <li>Accompagnement aux démarches (téléphone, école, contrats)</li>
-      </ul>
-      <p style="color:var(--text-light);font-size:0.9rem">Transport, logement et véhicule en option ci-dessous.</p>
-    </div>
-  </div>
-</section>
-
-<section style="background:#f0f9ff">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Options (en plus du forfait)</h2>
-      <p>Ajoutez ces services selon vos besoins</p>
-    </div>
-    <div class="options-grid">
-      <div class="option-card">
-        <h3>🏨 Logement provisoire</h3>
-        <p>Un toit dès votre arrivée le temps de trouver le logement idéal</p>
-        <span class="option-price">dès 250 000 XPF/mois</span>
+  <section>
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Notre offre</h2>
+        <p>Une offre simple et complète pour votre installation</p>
       </div>
-      <div class="option-card">
-        <h3>🚗 Location véhicule</h3>
-        <p>Longue durée auprès des meilleurs loueurs de Nouméa</p>
-        <span class="option-price">dès 130 000 XPF/mois</span>
-      </div>
-      <div class="option-card">
-        <h3>✈️ Navette aéroport</h3>
-        <p>Transfert Tontouta ↔ Nouméa, partagé ou privé</p>
-        <span class="option-price">dès 3 500 XPF/trajet</span>
+      <div class="main-offer">
+        <span class="badge">⭐ Offre complète</span>
+        <h3>Forfait Arrivée</h3>
+        <div class="price">80 000 <small>XPF</small></div>
+        <ul>
+          <li>Appel de préparation avant votre départ</li>
+          <li><b>Offres de logement reçues avant votre arrivée</b> — vous choisissez sur place</li>
+          <li><b>Dossier bancaire complet</b> préparé pour BCI, BNC, BNP ou Société Générale</li>
+          <li>Guide d'arrivée personnalisé</li>
+          <li>Accueil et installation les premiers jours</li>
+          <li>Accompagnement aux démarches (téléphone, école, contrats)</li>
+        </ul>
+        <p style="color:var(--text-light);font-size:0.9rem">Transport, logement et véhicule en option ci-dessous.</p>
       </div>
     </div>
-    <p class="options-note">Tarifs indicatifs avec service inclus. Confirmés sur devis.</p>
-  </div>
-</section>
+  </section>
 
-<section id="contact" class="form-section">
-  <div class="wrap">
-    <div class="section-title">
-      <h2>Demandez votre forfait</h2>
-      <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
+  <section style="background:#f0f9ff">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Options (en plus du forfait)</h2>
+        <p>Ajoutez ces services selon vos besoins</p>
+      </div>
+      <div class="options-grid">
+        <div class="option-card">
+          <h3>🏨 Logement provisoire</h3>
+          <p>Un toit dès votre arrivée le temps de trouver le logement idéal</p>
+          <span class="option-price">dès 250 000 XPF/mois</span>
+        </div>
+        <div class="option-card">
+          <h3>🚗 Location véhicule</h3>
+          <p>Longue durée auprès des meilleurs loueurs de Nouméa</p>
+          <span class="option-price">dès 130 000 XPF/mois</span>
+        </div>
+        <div class="option-card">
+          <h3>✈️ Navette aéroport</h3>
+          <p>Transfert Tontouta ↔ Nouméa, partagé ou privé</p>
+          <span class="option-price">dès 3 500 XPF/trajet</span>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:20px;color:var(--text-light);font-size:0.9rem">Tarifs indicatifs avec service inclus. Confirmés sur devis.</p>
     </div>
-    <div class="form-card">
-      <form id="contactForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nom">Nom complet *</label>
-            <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
+  </section>
+
+  <section id="contact" class="form-section">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Demandez votre forfait</h2>
+        <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
+      </div>
+      <div class="form-card">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom">Nom complet *</label>
+              <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" required placeholder="jean@exemple.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tel">Téléphone *</label>
+              <input type="tel" id="tel" name="tel" required placeholder="+687 12 34 56">
+            </div>
+            <div class="form-group">
+              <label for="arrivee">Date d'arrivée *</label>
+              <input type="date" id="arrivee" name="arrivee" required>
+            </div>
           </div>
           <div class="form-group">
-            <label for="email">E-mail *</label>
-            <input type="email" id="email" name="email" required placeholder="jean@exemple.com">
+            <label>Options souhaitées (en plus du forfait) :</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_logement"> 🏨 Logement provisoire</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule"> 🚗 Location de véhicule</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Navette aéroport</label>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="foyer">Nombre de personnes</label>
+              <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
+            </div>
+            <div class="form-group">
+              <label for="budget">Budget logement / mois (XPF)</label>
+              <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="notes">Précisions (école, animaux, quartier...)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
+          </div>
+          <label class="checkbox-item">
+            <input type="checkbox" required>
+            J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires.
+          </label>
+          <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== BACK OFFICE ========== -->
+<div id="admin" class="wrap">
+  <div class="admin-header">
+    <h2>📋 Mes dossiers</h2>
+    <button class="btn btn-outline" id="btn-back">← Retour au site</button>
+  </div>
+
+  <!-- Filtres par mois -->
+  <div class="month-tabs" id="monthTabs"></div>
+
+  <!-- Liste des dossiers du mois sélectionné -->
+  <div id="dossiersList"></div>
+
+  <details class="admin-section">
+    <summary>👥 Mes partenaires (professionnels)</summary>
+    <div class="section-content">
+      <div id="partnersList" style="margin-bottom:16px"></div>
+      <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+        <div class="form-group" style="margin:0">
+          <label>Nom</label>
+          <input name="nom" required placeholder="Ex: Agence Magenta">
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="tel">Téléphone *</label>
-            <input type="tel" id="tel" name="tel" required placeholder="+687 12 34 56">
-          </div>
-          <div class="form-group">
-            <label for="arrivee">Date d'arrivée *</label>
-            <input type="date" id="arrivee" name="arrivee" required>
-          </div>
+        <div class="form-group" style="margin:0">
+          <label>E-mail</label>
+          <input name="email" type="email" required placeholder="contact@agence.nc">
         </div>
-        <div class="form-group">
-          <label>Options souhaitées (en plus du forfait) :</label>
-          <label class="checkbox-item"><input type="checkbox" name="opt_logement"> 🏨 Logement provisoire</label>
-          <label class="checkbox-item"><input type="checkbox" name="opt_vehicule"> 🚗 Location de véhicule</label>
-          <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Navette aéroport</label>
+        <div class="form-group" style="margin:0">
+          <label>Type</label>
+          <select name="type">
+            <option value="logement">Logement</option>
+            <option value="vehicule">Véhicule</option>
+            <option value="navette">Navette</option>
+            <option value="banque">Banque</option>
+          </select>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="foyer">Nombre de personnes</label>
-            <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
-          </div>
-          <div class="form-group">
-            <label for="budget">Budget logement / mois (XPF)</label>
-            <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="notes">Précisions (école, animaux, quartier...)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
-        </div>
-        <label class="checkbox-item">
-          <input type="checkbox" required>
-          J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires.
-        </label>
-        <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+        <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Ajouter le partenaire</button>
       </form>
     </div>
-  </div>
-</section>
+  </details>
+
+  <details class="admin-section">
+    <summary>⚙️ Réglages</summary>
+    <div class="section-content">
+      <div class="settings-row">
+        <label>Mon e-mail (reçoit les demandes clients)</label>
+        <input type="email" id="monEmail" placeholder="votre@email.nc">
+      </div>
+      <div class="settings-row">
+        <label>Exporter mes données (JSON)</label>
+        <button class="btn btn-outline btn-sm" id="btnExport">Exporter</button>
+        <button class="btn btn-outline btn-sm" id="btnImport">Importer</button>
+        <input type="file" id="fileInput" accept=".json" class="hidden">
+      </div>
+    </div>
+  </details>
+</div>
 
 <footer>
   <div class="wrap">
@@ -316,29 +493,202 @@ footer {
 </footer>
 
 <script>
-document.getElementById('contactForm').addEventListener('submit', function(e) {
+"use strict";
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const KEY = "accueil_noumea_v2";
+
+const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const fr = d => d ? d.split("-").reverse().join("/") : "?";
+const moisLabel = (ym) => {
+  const [y, m] = ym.split("-");
+  const noms = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  return noms[parseInt(m)-1] + " " + y;
+};
+const moisDe = (dateStr) => dateStr ? dateStr.slice(0,7) : jour().slice(0,7);
+
+// ========== DONNÉES ==========
+let db = { dossiers: [], partenaires: [], email: "" };
+try {
+  const saved = localStorage.getItem(KEY);
+  if (saved) db = JSON.parse(saved);
+} catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { alert("Sauvegarde impossible."); } };
+
+// ========== NAVIGATION ==========
+$("#btn-admin").onclick = () => {
+  $("#client").classList.add("hidden");
+  $("#admin").classList.add("active");
+  $("#nav-contact").classList.add("hidden");
+  $("#btn-admin").textContent = "← Retour au site";
+  $("#btn-admin").onclick = () => {
+    $("#client").classList.remove("hidden");
+    $("#admin").classList.remove("active");
+    $("#nav-contact").classList.remove("hidden");
+    $("#btn-admin").textContent = "Mon espace";
+    $("#btn-admin").onclick = arguments.callee;
+  };
+  renderAdmin();
+  window.scrollTo(0,0);
+};
+$("#btn-back").onclick = () => $("#btn-admin").click();
+
+// ========== FORMULAIRE CLIENT ==========
+$("#contactForm").onsubmit = function(e) {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(this));
-  const opts = [];
-  if (data.opt_logement) opts.push('Logement provisoire');
-  if (data.opt_vehicule) opts.push('Location véhicule');
-  if (data.opt_navette) opts.push('Navette aéroport');
-  
-  const subject = encodeURIComponent('Demande Forfait Arrivée - ' + data.nom);
-  const body = encodeURIComponent(
-    'Nom : ' + data.nom + '\n' +
-    'Email : ' + data.email + '\n' +
-    'Téléphone : ' + data.tel + '\n' +
-    'Date d\'arrivée : ' + data.arrivee + '\n' +
-    'Personnes : ' + data.foyer + '\n' +
-    'Options : ' + (opts.join(', ') || 'Aucune') + '\n' +
-    'Budget logement : ' + (data.budget || 'Non précisé') + ' XPF/mois\n' +
-    'Notes : ' + (data.notes || 'Aucune')
-  );
-  
-  window.location.href = 'mailto:contact@accueil-noumea.nc?subject=' + subject + '&body=' + body;
-  alert('Votre client email va s\'ouvrir avec les informations de votre demande.');
-});
+  const v = Object.fromEntries(new FormData(this));
+  const dossier = {
+    id: uid(),
+    nom: v.nom, email: v.email, tel: v.tel,
+    arrivee: v.arrivee, foyer: v.foyer || "1",
+    budget: v.budget || "", notes: v.notes || "",
+    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette,
+    statut: "nouveau",
+    createdAt: jour()
+  };
+  db.dossiers.push(dossier);
+  save();
+  this.reset();
+  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h.");
+};
+
+// ========== BACK OFFICE : RENDU ==========
+let currentMonth = moisDe(jour());
+
+function renderMonthTabs() {
+  const months = [...new Set(db.dossiers.map(d => moisDe(d.arrivee)))].sort().reverse();
+  if (!months.includes(currentMonth)) currentMonth = months[0] || moisDe(jour());
+  if (!months.length) months.push(currentMonth);
+  $("#monthTabs").innerHTML = months.map(m =>
+    `<button class="month-tab ${m === currentMonth ? "active" : ""}" data-month="${m}">${moisLabel(m)}</button>`
+  ).join("");
+  $$(".month-tab").forEach(tab => tab.onclick = () => { currentMonth = tab.dataset.month; renderAdmin(); });
+}
+
+function renderDossiers() {
+  const list = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth);
+  if (!list.length) {
+    $("#dossiersList").innerHTML = `<p class="admin-card muted" style="text-align:center;padding:32px">Aucune demande pour ${moisLabel(currentMonth)}.</p>`;
+    return;
+  }
+  $("#dossiersList").innerHTML = list.map(d => {
+    const opts = [];
+    if (d.opt_logement) opts.push("🏨 Logement");
+    if (d.opt_vehicule) opts.push("🚗 Véhicule");
+    if (d.opt_navette) opts.push("✈️ Navette");
+    const statutLabels = { nouveau: "Nouveau", contacte: "Contacté", termine: "Terminé" };
+    return `<div class="dossier-card">
+      <div class="dossier-header">
+        <div>
+          <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${statutLabels[d.statut] || d.statut}</span></h4>
+          <div class="dossier-meta">Arrivée le ${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${esc(d.email)}</div>
+        </div>
+      </div>
+      ${d.notes ? `<p style="font-size:0.9rem;margin-bottom:8px"><b>Notes :</b> ${esc(d.notes)}</p>` : ""}
+      ${opts.length ? `<p style="font-size:0.85rem;color:var(--text-light)">Options : ${opts.join(" · ")}</p>` : ""}
+      ${d.budget ? `<p style="font-size:0.85rem;color:var(--text-light)">Budget logement : ${esc(d.budget)} XPF/mois</p>` : ""}
+      <div class="dossier-actions">
+        <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
+          <option value="nouveau" ${d.statut==="nouveau"?"selected":""}>Nouveau</option>
+          <option value="contacte" ${d.statut==="contacte"?"selected":""}>Contacté</option>
+          <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
+        </select>
+        <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️ Contacter le client</button>
+        ${d.opt_logement ? `<button class="btn btn-outline btn-sm" data-partner="logement" data-id="${d.id}">🏨 Proposer agences</button>` : ""}
+        ${d.opt_vehicule ? `<button class="btn btn-outline btn-sm" data-partner="vehicule" data-id="${d.id}">🚗 Proposer loueurs</button>` : ""}
+        ${d.opt_navette ? `<button class="btn btn-outline btn-sm" data-partner="navette" data-id="${d.id}">✈️ Proposer navette</button>` : ""}
+        <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#b3372f">Supprimer</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  // Événements
+  $$("[data-status]").forEach(sel => sel.onchange = () => {
+    const d = db.dossiers.find(x => x.id === sel.dataset.status);
+    if (d) { d.statut = sel.value; save(); renderAdmin(); }
+  });
+  $$("[data-mail]").forEach(btn => btn.onclick = () => {
+    const d = db.dossiers.find(x => x.id === btn.dataset.mail);
+    if (!d) return;
+    const subject = encodeURIComponent("Votre demande d'arrivée en Nouvelle-Calédonie");
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour préparer votre installation ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
+    window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+  });
+  $$("[data-partner]").forEach(btn => btn.onclick = () => {
+    const d = db.dossiers.find(x => x.id === btn.dataset.id);
+    const type = btn.dataset.partner;
+    const pros = db.partenaires.filter(p => p.type === type);
+    if (!pros.length) { alert(`Ajoutez d'abord des partenaires de type "${type}" dans la section Partenaires.`); return; }
+    const emails = pros.map(p => p.email).join(",");
+    const subject = encodeURIComponent(`Mise en relation - Arrivée le ${fr(d.arrivee)}`);
+    const body = encodeURIComponent(
+      `Bonjour,\n\nUn nouveau client (${d.nom}) recherche un ${type === "logement" ? "logement" : type === "vehicule" ? "véhicule" : "transport"}.\n\n` +
+      `Arrivée : ${fr(d.arrivee)}\nPersonnes : ${d.foyer}\n` +
+      (d.budget ? `Budget : ${d.budget} XPF/mois\n` : "") +
+      (d.notes ? `Précisions : ${d.notes}\n` : "") +
+      `\nPouvez-vous me proposer vos disponibilités ?\n\nMerci`
+    );
+    window.location.href = `mailto:${db.email || ""}?subject=${subject}&body=${body}&bcc=${encodeURIComponent(emails)}`;
+  });
+  $$("[data-del]").forEach(btn => btn.onclick = () => {
+    if (!confirm("Supprimer ce dossier ?")) return;
+    db.dossiers = db.dossiers.filter(x => x.id !== btn.dataset.del);
+    save(); renderAdmin();
+  });
+}
+
+function renderPartners() {
+  $("#partnersList").innerHTML = db.partenaires.length ? db.partenaires.map(p => `
+    <div class="partner-item">
+      <div class="partner-info">
+        <div class="partner-name">${esc(p.nom)}</div>
+        <div class="partner-type">${p.type} · ${esc(p.email)}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#b3372f">Retirer</button>
+    </div>
+  `).join("") : `<p class="muted">Aucun partenaire. Ajoutez vos agences, loueurs, transporteurs et banques.</p>`;
+  $$("[data-out]").forEach(btn => btn.onclick = () => {
+    db.partenaires = db.partenaires.filter(p => p.id !== btn.dataset.out);
+    save(); renderAdmin();
+  });
+}
+
+function renderAdmin() {
+  renderMonthTabs();
+  renderDossiers();
+  renderPartners();
+  $("#monEmail").value = db.email || "";
+}
+
+// ========== ÉVÉNEMENTS ADMIN ==========
+$("#partnerForm").onsubmit = function(e) {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(this));
+  db.partenaires.push({ id: uid(), ...v });
+  save(); this.reset(); renderAdmin();
+};
+$("#monEmail").onchange = function() { db.email = this.value.trim(); save(); };
+
+$("#btnExport").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], {type: "application/json"}));
+  a.download = `accueil-noumea-${jour()}.json`;
+  a.click();
+};
+$("#btnImport").onclick = () => $("#fileInput").click();
+$("#fileInput").onchange = async function() {
+  try {
+    const data = JSON.parse(await this.files[0].text());
+    if (!Array.isArray(data.dossiers)) throw 0;
+    if (confirm("Remplacer les données actuelles ?")) { db = data; save(); renderAdmin(); }
+  } catch(e) { alert("Fichier invalide."); }
+  this.value = "";
+};
+
+renderAdmin();
 </script>
 
 </body>
