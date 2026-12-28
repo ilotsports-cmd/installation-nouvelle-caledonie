@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil Nouméa | Votre installation en Nouvelle-Calédonie</title>
+<meta name="description" content="Service d'accompagnement premium pour votre arrivée en Nouvelle-Calédonie. De l'anticipation à l'installation, nous simplifions votre transition.">
+<style>
+:root {
+  --primary: #0a2e4a;
+  --primary-light: #1a4a6a;
+  --accent: #e86a33;
+  --accent-light: #f08a5d;
+  --success: #0d9488;
+  --bg: #faf9f6;
+  --card: #ffffff;
+  --text: #1a2e3a;
+  --text-light: #5a6a76;
+  --border: #e2e8f0;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Navigation */
+nav {
+  background: var(--primary);
+  color: white;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+nav .logo { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+nav .logo svg { width: 28px; height: 28px; }
+nav ul { display: flex; list-style: none; gap: 32px; }
+nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: white; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(232, 106, 51, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  position: relative;
+}
+.hero p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.hero .cta {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(232, 106, 51, 0.4);
+}
+.hero .cta:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232, 106, 51, 0.5);
+}
+
+/* Sections */
+section { padding: 80px 0; }
+.section-title {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.section-title p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  border: 1px solid var(--border);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.card-icon svg { width: 28px; height: 28px; stroke: white; }
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.card p { color: var(--text-light); }
+
+/* Pricing */
+.pricing {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+.price-card {
+  background: white;
+  border-radius: 24px;
+  padding: 48px;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.price-card::before {
+  content: 'Populaire';
+  position: absolute;
+  top: 20px;
+  right: -40px;
+  background: var(--accent);
+  color: white;
+  padding: 6px 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transform: rotate(45deg);
+}
+.price-card h3 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.price {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 16px 0;
+  line-height: 1;
+}
+.price small {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+.price-features {
+  list-style: none;
+  margin: 24px 0;
+}
+.price-features li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.price-features li:last-child { border-bottom: none; }
+.price-features li svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--success);
+  flex-shrink: 0;
+}
+.price-features li span { color: var(--text); }
+.price-note {
+  background: #fef3c7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: #92400e;
+  margin-top: 24px;
+}
+
+/* Guide */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.guide-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.guide-card h4 {
+  color: var(--primary);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+.guide-card ul {
+  list-style: none;
+  padding: 0;
+}
+.guide-card li {
+  padding: 6px 0;
+  color: var(--text-light);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.guide-card li::before {
+  content: '→';
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Form */
+.form-section {
+  background: var(--primary);
+  color: white;
+}
+.form-section .section-title h2 { color: white; }
+.form-section .section-title p { color: rgba(255,255,255,0.8); }
+.form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.checkbox-item input { width: auto; }
+.btn-submit {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-submit:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.7);
+  padding: 40px 0;
+  text-align: center;
+}
+footer a { color: var(--accent-light); text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  nav ul { display: none; }
+  .section-title h2 { font-size: 1.8rem; }
+  .price { font-size: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
+      </svg>
+      Accueil Nouméa
+    </div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#guide">Guide</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Votre arrivée en Nouvelle-Calédonie,<br>en toute sérénité</h1>
+    <p>De l'anticipation de votre départ à votre installation complète, nous vous accompagnons à chaque étape de votre nouveau départ.</p>
+    <a href="#contact" class="cta">Demander mon accompagnement →</a>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Un service complet</h2>
+      <p>Tout ce dont vous avez besoin pour une installation réussie</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <h3>Appel de préparation</h3>
+        <p>Un échange personnalisé avant votre départ pour répondre à toutes vos questions et vous préparer.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <h3>Accueil & installation</h3>
+        <p>Votre arrivée à l'aéroport et les premiers jours pour vous installer dans les meilleures conditions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </div>
+        <h3>Démarches administratives</h3>
+        <p>Assistance pour téléphone, banque, école, contrats et toutes les formalités locales.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Mise en relation</h3>
+        <p>Connexion avec nos partenaires de confiance : agences immobilières, loueurs, transporteurs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" class="pricing">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Notre forfait Arrivée</h2>
+      <p>Une offre tout-en-un pour une transition en toute tranquillité</p>
+    </div>
+    <div class="price-card">
+      <h3>Forfait Arrivée Premium</h3>
+      <div class="price">80 000 <small>XPF</small></div>
+      <ul class="price-features">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Appel de préparation avant le départ</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Guide d'arrivée personnalisé</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Accueil et installation les premiers jours</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Aide aux démarches (une demi-journée) : téléphone, banque, école, contrats</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Mise en relation avec des agences et loueurs partenaires</span>
+        </li>
+      </ul>
+      <div class="price-note">
+        ℹ️ Transport et logement non compris. Nous vous mettons en relation avec nos partenaires locaux.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Guide d'arrivée</h2>
+      <p>Les essentiels pour préparer votre installation</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h4>📋 Avant le départ</h4>
+        <ul>
+          <li>Originaux et copies : identité, arrêté ou contrat, livret de famille, permis, carnets de santé</li>
+          <li>École : année de mi-février à mi-décembre, contactez tôt</li>
+          <li>Animaux : permis d'importation, plusieurs mois à l'avance</li>
+          <li>Déménagement : inventaire et conditions douanières</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>✈️ À l'arrivée</h4>
+        <ul>
+          <li>Aéroport de Tontouta à ~50 km de Nouméa (~45 min)</li>
+          <li>Réservez votre transfert avant le vol</li>
+          <li>Monnaie locale : franc Pacifique (XPF)</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>🏠 Les premiers jours</h4>
+        <ul>
+          <li>Numéro local, compte bancaire</li>
+          <li>Eau, électricité, internet, assurances</li>
+          <li>Santé : confirmez votre couverture</li>
+          <li>Permis : vérifiez sa validité auprès de la DITTT</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="form-section">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Parlons de votre projet</h2>
+      <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
+    </div>
+    <div class="form-card">
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nom">Nom complet *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="jean@exemple.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tel">Téléphone *</label>
+            <input type="tel" id="tel" name="tel" required placeholder="+687 12 34 56">
+          </div>
+          <div class="form-group">
+            <label for="arrivee">Date d'arrivée *</label>
+            <input type="date" id="arrivee" name="arrivee" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vol">Vol & heure</label>
+            <input type="text" id="vol" name="vol" placeholder="Air Calédonie A22, 14h30">
+          </div>
+          <div class="form-group">
+            <label for="foyer">Nombre de personnes</label>
+            <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Vos besoins</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" name="logement" checked> Recherche de logement</label>
+            <label class="checkbox-item"><input type="checkbox" name="vehicule"> Location de véhicule</label>
+            <label class="checkbox-item"><input type="checkbox" name="transfert"> Transfert aéroport</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="budget">Budget logement / mois (XPF)</label>
+            <input type="number" id="budget" name="budget" step="5000" placeholder="150000">
+          </div>
+          <div class="form-group">
+            <label for="quartier">Quartier souhaité</label>
+            <input type="text" id="quartier" name="quartier" placeholder="Magenta, Anse Vata...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notes">Précisions (école, animaux, travail...)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-item">
+            <input type="checkbox" required>
+            J'accepte que mes informations soient transmises à nos partenaires locaux.
+          </label>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2024 Accueil Nouméa — Votre installation en Nouvelle-Calédonie</p>
+    <p style="margin-top: 8px; font-size: 0.9rem;">Une question ? <a href="mailto:contact@accueil-noumea.nc">contact@accueil-noumea.nc</a></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+  const data = Object.fromEntries(formData);
+  
+  // Construire l'email
+  const subject = encodeURIComponent('Nouvelle demande - ' + data.nom);
+  const body = encodeURIComponent(
+    'Nom : ' + data.nom + '\n' +
+    'Email : ' + data.email + '\n' +
+    'Téléphone : ' + data.tel + '\n' +
+    'Date d\'arrivée : ' + data.arrivee + '\n' +
+    'Vol : ' + (data.vol || 'Non précisé') + '\n' +
+    'Personnes : ' + data.foyer + '\n' +
+    'Logement : ' + (data.logement ? 'Oui' : 'Non') + '\n' +
+    'Véhicule : ' + (data.vehicule ? 'Oui' : 'Non') + '\n' +
+    'Transfert : ' + (data.transfert ? 'Oui' : 'Non') + '\n' +
+    'Budget : ' + (data.budget || 'Non précisé') + ' XPF/mois\n' +
+    'Quartier : ' + (data.quartier || 'Indifférent') + '\n' +
+    'Notes : ' + (data.notes || 'Aucune')
+  );
+  
+  window.location.href = 'mailto:contact@accueil-noumea.nc?subject=' + subject + '&body=' + body;
+  alert('Votre client email va s\'ouvrir avec les informations de votre demande.');
+});
+</script>
+
+</body>
+</html>
