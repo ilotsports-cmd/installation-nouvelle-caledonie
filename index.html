@@ -1053,11 +1053,35 @@ $("#btnChangeCode").onclick = function() {
 };
 
 // ========== DONNÉES ==========
+const DEFAULT_PARTNERS = [
+  // Loueurs de voitures
+  { id: "p-hertz", nom: "Hertz Nouméa", email: "reservation@hertz.nc", type: "vehicule", tel: "+687", agre: true },
+  { id: "p-europcar", nom: "Europcar Nouméa", email: "reservation@europcar.nc", type: "vehicule", tel: "+687 28 48 00", agre: true },
+  { id: "p-pointrouge", nom: "Point Rouge Location", email: "contact@pointrouge.com", type: "vehicule", tel: "", agre: true },
+  // Logements temporaires
+  { id: "p-marinabeach", nom: "Marina Beach Hôtel", email: "reservation@marinabeach.nc", type: "logement", tel: "+687 78 19 19", agre: true },
+  { id: "p-ramada", nom: "Ramada Nouméa Anse Vata", email: "info@ramadanoumea.com", type: "logement", tel: "+687 23 90 90", agre: true },
+  { id: "p-hilton", nom: "Hilton Nouméa La Promenade", email: "noulp.res@hilton.com", type: "logement", tel: "+687 24 46 00", agre: true },
+  // Transporteurs
+  { id: "p-arcenciel", nom: "Arc en Ciel Navettes", email: "reservation@arcenciel.nc", type: "navette", tel: "+687 27 19 80", agre: true },
+  { id: "p-mouettes", nom: "Navette les Mouettes", email: "contact@navette-lesmouettes.nc", type: "navette", tel: "", agre: true }
+];
+
 let db = { dossiers: [], partenaires: [], email: "" };
 try {
   const saved = localStorage.getItem(KEY);
-  if (saved) db = JSON.parse(saved);
-} catch(e) {}
+  if (saved) {
+    db = JSON.parse(saved);
+    // Ajouter les partenaires par défaut s'ils ne sont pas là
+    DEFAULT_PARTNERS.forEach(p => {
+      if (!db.partenaires.some(ex => ex.id === p.id)) db.partenaires.push(p);
+    });
+  } else {
+    db.partenaires = [...DEFAULT_PARTNERS];
+  }
+} catch(e) {
+  db.partenaires = [...DEFAULT_PARTNERS];
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) { alert("Sauvegarde impossible."); } };
 
 $("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
@@ -1216,7 +1240,7 @@ function renderPartners() {
     <div class="partner-item">
       <div class="partner-info">
         <div class="partner-name">${esc(p.nom)}</div>
-        <div class="partner-type">${p.type} · ${esc(p.email)}</div>
+        <div class="partner-type">${p.type} · ${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
         <div class="partner-agre">✓ Professionnel agréé</div>
       </div>
       <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">Retirer</button>
