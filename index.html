@@ -381,8 +381,32 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           </div>
           <div class="form-group">
             <label>Vos besoins</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_logement"> 🏨 Logement</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule"> 🚗 Véhicule</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Logement</label>
+            <div id="logement_opts" class="hidden" style="margin-left:32px;margin-bottom:12px">
+              <select name="logement_type" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:10px">
+                <option value="">Type de logement...</option>
+                <option value="1_chambre">1 chambre</option>
+                <option value="2_chambres">2 chambres</option>
+                <option value="3_chambres">3 chambres</option>
+                <option value="4_chambres+">4 chambres et +</option>
+              </select>
+              <label class="checkbox-item" style="padding:10px 14px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Avec cuisine équipée</label>
+              <label class="checkbox-item" style="padding:10px 14px;margin-bottom:6px"><input type="checkbox" name="logement_meuble"> 🛋️ Meublé</label>
+              <label class="checkbox-item" style="padding:10px 14px"><input type="checkbox" name="logement_2mois"> 📅 Réserver aussi le 2e mois</label>
+            </div>
+            <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
+            <div id="vehicule_opts" class="hidden" style="margin-left:32px;margin-bottom:12px">
+              <select name="vehicule_type" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:10px">
+                <option value="">Type de véhicule...</option>
+                <option value="citadine">Citadine</option>
+                <option value="compacte">Compacte</option>
+                <option value="berline">Berline</option>
+                <option value="suv">SUV / 4x4</option>
+                <option value="van">Van / Minibus</option>
+                <option value="pick-up">Pick-up / Utilitaire</option>
+              </select>
+              <label class="checkbox-item" style="padding:10px 14px"><input type="checkbox" name="vehicule_2mois"> 📅 Réserver aussi le 2e mois</label>
+            </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Transfert aéroport</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Banque + CAFAT</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Carte SIM téléphone</label>
@@ -622,6 +646,9 @@ function undo() {
   alert("Action annulée : " + last.action);
 }
 
+$("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
+$("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
+
 $("#contactForm").onsubmit = function(e) {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(this));
@@ -631,6 +658,8 @@ $("#contactForm").onsubmit = function(e) {
     quartier: v.quartier || "",
     pack: v.pack || "confort",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
+    logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble, logement_2mois: !!v.logement_2mois,
+    vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour()
   };
   db.dossiers.push(dossier);
@@ -692,11 +721,23 @@ function renderDossiers() {
     const si = STATUTS[d.statut] || STATUTS.nouveau;
     const pi = PACKS[d.pack] || PACKS.confort;
     const opts = [];
-    if (d.opt_logement) opts.push("🏨");
-    if (d.opt_vehicule) opts.push("🚗");
-    if (d.opt_navette) opts.push("✈️");
-    if (d.opt_banque) opts.push("🏦");
-    if (d.opt_sim) opts.push("📱");
+    if (d.opt_logement) {
+      let l = "🏨 Logement";
+      if (d.logement_type) l += ` (${d.logement_type.replace("_"," ")})`;
+      if (d.logement_cuisine) l += " +cuisine";
+      if (d.logement_meuble) l += " +meublé";
+      if (d.logement_2mois) l += " +2e mois";
+      opts.push(l);
+    }
+    if (d.opt_vehicule) {
+      let v = "🚗 Véhicule";
+      if (d.vehicule_type) v += ` (${d.vehicule_type})`;
+      if (d.vehicule_2mois) v += " +2e mois";
+      opts.push(v);
+    }
+    if (d.opt_navette) opts.push("✈️ Transfert");
+    if (d.opt_banque) opts.push("🏦 Banque+CAFAT");
+    if (d.opt_sim) opts.push("📱 SIM");
     return `<div class="dossier-card status-${d.statut}">
       <div class="dossier-header">
         <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span><span class="pack-badge">${pi.nom}</span></h4>
