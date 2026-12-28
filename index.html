@@ -583,7 +583,7 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const KEY = "accueil_noumea_v10";
 const CODE_KEY = "accueil_noumea_code";
-const DEFAULT_CODE = "nicolas2024";
+const DEFAULT_CODE = "nicolas2025";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => {
