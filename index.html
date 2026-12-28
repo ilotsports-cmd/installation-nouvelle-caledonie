@@ -7,17 +7,13 @@
 <style>
 :root {
   --primary: #0a2e4a;
-  --primary-light: #1a4a6a;
   --accent: #e86a33;
-  --accent-light: #f08a5d;
   --success: #0d9488;
   --bg: #f8fafc;
   --card: #ffffff;
   --text: #1e293b;
   --text-light: #64748b;
   --border: #e2e8f0;
-  --shadow: 0 1px 3px rgba(0,0,0,0.1);
-  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -27,9 +23,8 @@ body {
   color: var(--text);
   line-height: 1.6;
 }
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
 
-/* Nav */
 nav {
   background: var(--primary);
   color: white;
@@ -37,119 +32,91 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: var(--shadow);
 }
 nav .wrap { display: flex; justify-content: space-between; align-items: center; }
 nav .logo { font-size: 1.3rem; font-weight: 700; }
-nav ul { display: flex; list-style: none; gap: 24px; }
 nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; }
-nav a:hover { color: white; }
 
-/* Hero */
 .hero {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #1a4a6a 100%);
   color: white;
-  padding: 60px 0;
+  padding: 50px 0;
   text-align: center;
 }
-.hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
-.hero p { font-size: 1.15rem; opacity: 0.9; max-width: 550px; margin: 0 auto 24px; }
-.hero .cta {
-  display: inline-block;
-  background: var(--accent);
-  color: white;
-  padding: 14px 28px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-.hero .cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+.hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+.hero p { font-size: 1.1rem; opacity: 0.9; max-width: 500px; margin: 0 auto; }
 
-/* Sections */
-section { padding: 56px 0; }
-.section-title { text-align: center; margin-bottom: 36px; }
-.section-title h2 { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-.section-title p { color: var(--text-light); max-width: 500px; margin: 0 auto; }
+section { padding: 48px 0; }
+.section-title { text-align: center; margin-bottom: 32px; }
+.section-title h2 { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.section-title p { color: var(--text-light); }
 
-/* Services avec checkboxes */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-.service-card {
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-}
-.service-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
-.service-card.selected { border-color: var(--accent); background: #fff7ed; }
-.service-card .check {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-.service-card.selected .check {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.service-card.selected .check::after {
-  content: '✓';
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
-}
-.service-card h3 { color: var(--primary); margin-bottom: 8px; padding-right: 32px; }
-.service-card p { color: var(--text-light); font-size: 0.95rem; }
-.service-card .price-tag {
-  display: inline-block;
-  margin-top: 12px;
-  background: var(--primary);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-/* Pricing */
-.pricing-section { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
-.price-card {
+/* Offer principale */
+.main-offer {
   background: white;
   border-radius: 20px;
   padding: 36px;
-  max-width: 480px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border: 3px solid var(--accent);
+  max-width: 600px;
   margin: 0 auto;
-  box-shadow: var(--shadow-lg);
-  border: 2px solid var(--accent);
   text-align: center;
 }
-.price-card h3 { color: var(--primary); font-size: 1.4rem; margin-bottom: 8px; }
-.price { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 12px 0; }
-.price small { font-size: 1.1rem; color: var(--text-light); font-weight: 500; }
-.price-features { list-style: none; text-align: left; margin: 20px 0; }
-.price-features li {
-  padding: 10px 0;
+.main-offer .badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.main-offer h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 8px; }
+.main-offer .price { font-size: 3.5rem; font-weight: 800; color: var(--accent); margin: 16px 0; }
+.main-offer .price small { font-size: 1.2rem; color: var(--text-light); font-weight: 500; }
+.main-offer ul { list-style: none; text-align: left; margin: 24px 0; }
+.main-offer li {
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  font-size: 1rem;
 }
-.price-features li:last-child { border-bottom: none; }
-.price-features li::before { content: '✓'; color: var(--success); font-weight: bold; }
+.main-offer li:last-child { border-bottom: none; }
+.main-offer li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
+
+/* Options */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.option-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.option-card h4 { color: var(--primary); margin-bottom: 8px; }
+.option-card p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 12px; }
+.option-card .option-price {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.options-note {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
 
 /* Form */
 .form-section { background: var(--primary); color: white; }
@@ -158,28 +125,23 @@ section { padding: 56px 0; }
 .form-card {
   background: white;
   border-radius: 16px;
-  padding: 32px;
-  max-width: 560px;
+  padding: 28px;
+  max-width: 500px;
   margin: 0 auto;
   color: var(--text);
 }
-.form-group { margin-bottom: 18px; }
+.form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--primary); font-size: 0.95rem; }
-.form-group input, .form-group select, .form-group textarea {
+.form-group input, .form-group textarea {
   width: 100%;
   padding: 12px 14px;
   border: 2px solid var(--border);
   border-radius: 8px;
   font-size: 1rem;
   font-family: inherit;
-  transition: border-color 0.2s;
 }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.checkbox-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .checkbox-item {
   display: flex;
   align-items: center;
@@ -188,9 +150,8 @@ section { padding: 56px 0; }
   background: var(--bg);
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s;
+  margin-bottom: 8px;
 }
-.checkbox-item:hover { background: #e2e8f0; }
 .checkbox-item input { width: 18px; height: 18px; accent-color: var(--accent); }
 .btn-submit {
   width: 100%;
@@ -202,27 +163,22 @@ section { padding: 56px 0; }
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
   margin-top: 8px;
 }
-.btn-submit:hover { background: var(--accent-light); }
+.btn-submit:hover { opacity: 0.9; }
 
-/* Footer */
 footer {
   background: var(--primary);
   color: rgba(255,255,255,0.7);
-  padding: 32px 0;
+  padding: 28px 0;
   text-align: center;
   font-size: 0.9rem;
 }
-footer p { margin-bottom: 8px; }
 
 @media (max-width: 768px) {
-  .hero h1 { font-size: 1.8rem; }
-  nav ul { display: none; }
-  .section-title h2 { font-size: 1.5rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .main-offer .price { font-size: 2.5rem; }
   .form-row { grid-template-columns: 1fr; }
-  .price { font-size: 2.2rem; }
 }
 </style>
 </head>
@@ -231,89 +187,71 @@ footer p { margin-bottom: 8px; }
 <nav>
   <div class="wrap">
     <div class="logo">🌊 Accueil Nouméa</div>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#tarifs">Tarifs</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a href="#contact" style="background:var(--accent);padding:8px 16px;border-radius:8px;color:white;text-decoration:none;font-weight:600;font-size:0.9rem">Demander</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <h1>Votre installation en Nouvelle-Calédonie,<br>en toute sérénité</h1>
-    <p>Sélectionnez vos besoins, nous nous occupons du reste. Des offres reçues avant votre arrivée.</p>
-    <a href="#contact" class="cta">Faire ma demande →</a>
+    <h1>Installez-vous en Nouvelle-Calédonie<br>en toute sérénité</h1>
+    <p>Nous préparons tout avant votre arrivée : offres de logement, dossier bancaire, transport. Vous arrivez, vous choisissez, nous nous occupons du reste.</p>
   </div>
 </header>
 
-<section id="services">
+<section>
   <div class="wrap">
     <div class="section-title">
-      <h2>Vos besoins, vos services</h2>
-      <p>Cochez les services dont vous avez besoin. Tout est préparé avant votre arrivée.</p>
+      <h2>Notre offre</h2>
+      <p>Une offre simple et complète pour votre installation</p>
     </div>
-    <div class="services-grid" id="servicesGrid">
-      <div class="service-card selected" data-service="forfait" style="border-color:var(--accent);background:#fff7ed;grid-column:1/-1;max-width:100%">
-        <div class="check"></div>
-        <h3 style="font-size:1.3rem">🌟 Forfait Arrivée Complet — NOTRE OFFRE CENTRALE</h3>
-        <p style="font-size:1rem">L'accompagnement complet : préparation, offres avant votre arrivée, dossier bancaire, accueil sur place. <b>Tout ce qu'il vous faut pour une installation sans stress.</b></p>
-        <span class="price-tag" style="font-size:1.1rem;padding:6px 16px;background:var(--accent)">80 000 XPF — tout inclus</span>
-      </div>
-      <div class="service-card" data-service="logement">
-        <div class="check"></div>
-        <h3>🏨 Logement provisoire</h3>
-        <p>Solutions dès votre arrivée le temps de trouver le logement idéal. Offres reçues avant votre vol.</p>
-        <span class="price-tag">dès 250 000 XPF/mois</span>
-      </div>
-      <div class="service-card" data-service="vehicule">
-        <div class="check"></div>
-        <h3>🚗 Location véhicule</h3>
-        <p>Longue durée auprès des meilleurs loueurs. Tarifs avantageux, choix sur place à votre arrivée.</p>
-        <span class="price-tag">dès 130 000 XPF/mois</span>
-      </div>
-      <div class="service-card" data-service="navette">
-        <div class="check"></div>
-        <h3>✈️ Navette aéroport</h3>
-        <p>Transfert Tontouta ↔ Nouméa. Navette partagée ou premium privé, disponible 24h/24.</p>
-        <span class="price-tag">dès 3 500 XPF/trajet</span>
-      </div>
-      <div class="service-card" data-service="banque">
-        <div class="check"></div>
-        <h3>🏦 Dossier bancaire</h3>
-        <p>Votre dossier complet préparé avant l'arrivée pour BCI, BNC, BNP ou Société Générale.</p>
-        <span class="price-tag">Inclus au forfait</span>
-      </div>
+    <div class="main-offer">
+      <span class="badge">⭐ Offre complète</span>
+      <h3>Forfait Arrivée</h3>
+      <div class="price">80 000 <small>XPF</small></div>
+      <ul>
+        <li>Appel de préparation avant votre départ</li>
+        <li><b>Offres de logement reçues avant votre arrivée</b> — vous choisissez sur place</li>
+        <li><b>Dossier bancaire complet</b> préparé pour BCI, BNC, BNP ou Société Générale</li>
+        <li>Guide d'arrivée personnalisé</li>
+        <li>Accueil et installation les premiers jours</li>
+        <li>Accompagnement aux démarches (téléphone, école, contrats)</li>
+      </ul>
+      <p style="color:var(--text-light);font-size:0.9rem">Transport, logement et véhicule en option ci-dessous.</p>
     </div>
   </div>
 </section>
 
-<section id="tarifs" class="pricing-section">
+<section style="background:#f0f9ff">
   <div class="wrap">
     <div class="section-title">
-      <h2>Forfait Arrivée</h2>
-      <p>Une seule offre, tous les services essentiels inclus</p>
+      <h2>Options (en plus du forfait)</h2>
+      <p>Ajoutez ces services selon vos besoins</p>
     </div>
-    <div class="price-card">
-      <h3>Forfait Arrivée Complet</h3>
-      <div class="price">80 000 <small>XPF</small></div>
-      <ul class="price-features">
-        <li>Appel de préparation avant le départ</li>
-        <li>Guide d'arrivée personnalisé</li>
-        <li>Offres de logement et véhicules avant votre arrivée</li>
-        <li>Dossier bancaire complet préparé</li>
-        <li>Accueil et installation les premiers jours</li>
-        <li>Accompagnement aux démarches (une demi-journée)</li>
-      </ul>
-      <p style="font-size:0.85rem;color:var(--text-light);margin-top:16px">Transport, logement et véhicule non inclus dans le forfait. Tarifs séparés ci-dessus.</p>
+    <div class="options-grid">
+      <div class="option-card">
+        <h3>🏨 Logement provisoire</h3>
+        <p>Un toit dès votre arrivée le temps de trouver le logement idéal</p>
+        <span class="option-price">dès 250 000 XPF/mois</span>
+      </div>
+      <div class="option-card">
+        <h3>🚗 Location véhicule</h3>
+        <p>Longue durée auprès des meilleurs loueurs de Nouméa</p>
+        <span class="option-price">dès 130 000 XPF/mois</span>
+      </div>
+      <div class="option-card">
+        <h3>✈️ Navette aéroport</h3>
+        <p>Transfert Tontouta ↔ Nouméa, partagé ou privé</p>
+        <span class="option-price">dès 3 500 XPF/trajet</span>
+      </div>
     </div>
+    <p class="options-note">Tarifs indicatifs avec service inclus. Confirmés sur devis.</p>
   </div>
 </section>
 
 <section id="contact" class="form-section">
   <div class="wrap">
     <div class="section-title">
-      <h2>Parlons de votre projet</h2>
+      <h2>Demandez votre forfait</h2>
       <p>Remplissez ce formulaire, nous vous recontactons sous 24h</p>
     </div>
     <div class="form-card">
@@ -339,14 +277,10 @@ footer p { margin-bottom: 8px; }
           </div>
         </div>
         <div class="form-group">
-          <label>Vos besoins (cochez) :</label>
-          <div class="checkbox-list">
-            <label class="checkbox-item" style="background:#fff7ed;border:1px solid var(--accent)"><input type="checkbox" name="service_forfait" checked> 🌟 Forfait Arrivée Complet (80 000 XPF)</label>
-            <label class="checkbox-item"><input type="checkbox" name="service_logement"> Logement provisoire</label>
-            <label class="checkbox-item"><input type="checkbox" name="service_vehicule"> Location de véhicule</label>
-            <label class="checkbox-item"><input type="checkbox" name="service_navette"> Navette aéroport</label>
-            <label class="checkbox-item"><input type="checkbox" name="service_banque" checked> Dossier bancaire</label>
-          </div>
+          <label>Options souhaitées (en plus du forfait) :</label>
+          <label class="checkbox-item"><input type="checkbox" name="opt_logement"> 🏨 Logement provisoire</label>
+          <label class="checkbox-item"><input type="checkbox" name="opt_vehicule"> 🚗 Location de véhicule</label>
+          <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Navette aéroport</label>
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -359,15 +293,13 @@ footer p { margin-bottom: 8px; }
           </div>
         </div>
         <div class="form-group">
-          <label for="notes">Précisions (école, animaux, quartier souhaité...)</label>
+          <label for="notes">Précisions (école, animaux, quartier...)</label>
           <textarea id="notes" name="notes" rows="3" placeholder="Décrivez votre situation..."></textarea>
         </div>
-        <div class="form-group">
-          <label class="checkbox-item">
-            <input type="checkbox" required>
-            J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires.
-          </label>
-        </div>
+        <label class="checkbox-item">
+          <input type="checkbox" required>
+          J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires.
+        </label>
         <button type="submit" class="btn-submit">Envoyer ma demande →</button>
       </form>
     </div>
@@ -384,35 +316,22 @@ footer p { margin-bottom: 8px; }
 </footer>
 
 <script>
-// Gestion des cards services avec checkbox
-document.querySelectorAll('.service-card').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('selected');
-    const service = card.dataset.service;
-    const checkbox = document.querySelector(`input[name="service_${service}"]`);
-    if (checkbox) checkbox.checked = card.classList.contains('selected');
-  });
-});
-
-// Soumission du formulaire
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(this));
-  const services = [];
-  if (data.service_forfait) services.push('Forfait Arrivée Complet (80 000 XPF)');
-  if (data.service_logement) services.push('Logement provisoire');
-  if (data.service_vehicule) services.push('Location véhicule');
-  if (data.service_navette) services.push('Navette aéroport');
-  if (data.service_banque) services.push('Dossier bancaire');
+  const opts = [];
+  if (data.opt_logement) opts.push('Logement provisoire');
+  if (data.opt_vehicule) opts.push('Location véhicule');
+  if (data.opt_navette) opts.push('Navette aéroport');
   
-  const subject = encodeURIComponent('Nouvelle demande - ' + data.nom);
+  const subject = encodeURIComponent('Demande Forfait Arrivée - ' + data.nom);
   const body = encodeURIComponent(
     'Nom : ' + data.nom + '\n' +
     'Email : ' + data.email + '\n' +
     'Téléphone : ' + data.tel + '\n' +
     'Date d\'arrivée : ' + data.arrivee + '\n' +
     'Personnes : ' + data.foyer + '\n' +
-    'Services demandés : ' + (services.join(', ') || 'Aucun') + '\n' +
+    'Options : ' + (opts.join(', ') || 'Aucune') + '\n' +
     'Budget logement : ' + (data.budget || 'Non précisé') + ' XPF/mois\n' +
     'Notes : ' + (data.notes || 'Aucune')
   );
