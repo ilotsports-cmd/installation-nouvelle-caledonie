@@ -267,7 +267,6 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div class="logo"><span class="wave">🌊</span> Accueil Nouméa</div>
     <div class="nav-actions">
       <a href="#contact" id="nav-contact">Demander</a>
-      <button class="btn-admin" id="btn-admin">Mon espace</button>
     </div>
   </div>
 </nav>
@@ -429,6 +428,10 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <input type="checkbox" required>
             J'accepte d'être recontacté.
           </label>
+          <div id="recapitulatif" style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:12px;padding:16px;margin:16px 0">
+            <h4 style="color:var(--primary);margin-bottom:8px;font-size:0.95rem">📋 Récapitulatif de votre demande</h4>
+            <div id="recapContent" style="font-size:0.85rem;color:var(--text-light)"></div>
+          </div>
           <button type="submit" class="btn-submit">Envoyer ma demande →</button>
         </form>
       </div>
@@ -572,6 +575,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <p>Un seul contact, tout est organisé</p>
     <p style="margin-top:8px">Nouméa, Nouvelle-Calédonie</p>
     <p style="margin-top:16px;font-size:0.8rem;opacity:0.5">© 2024 Accueil Nouméa</p>
+    <p style="margin-top:8px"><a href="#" id="btn-admin-footer" style="color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.75rem">Espace pro</a></p>
   </div>
 </footer>
 
@@ -646,6 +650,7 @@ $("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); 
 $("#btn-admin").onclick = function() { isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btn-back").onclick = showSite;
 $("#btnUndo").onclick = undo;
+$("#btn-admin-footer").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
 
 let db = { dossiers: [], partenaires: [], email: "" };
@@ -912,6 +917,54 @@ $("#btnImport").onclick = () => $("#fileInput").click();
 $("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 if (isLoggedIn()) showAdmin();
+
+// ========== RÉCAPITULATIF DYNAMIQUE ==========
+function updateRecap() {
+  const form = $("#contactForm");
+  if (!form) return;
+  const v = Object.fromEntries(new FormData(form));
+  const lines = [];
+  
+  lines.push(`<b>Pack :</b> ${(PACKS[v.pack]||PACKS.confort).nom} — ${(PACKS[v.pack]||PACKS.confort).prix}`);
+  if (v.arrivee) lines.push(`<b>Arrivée :</b> ${fr(v.arrivee)}`);
+  if (v.quartier) lines.push(`<b>Quartier :</b> ${esc(v.quartier)}`);
+  if (v.foyer) lines.push(`<b>Personnes :</b> ${v.foyer}`);
+  
+  const opts = [];
+  if (v.opt_logement) {
+    let l = "🏨 Logement";
+    if (v.logement_type) l += ` (${v.logement_type.replace("_"," ")})`;
+    if (v.logement_cuisine) l += " +cuisine";
+    if (v.logement_meuble) l += " +meublé";
+    if (v.logement_2mois) l += " +2e mois";
+    opts.push(l);
+  }
+  if (v.opt_vehicule) {
+    let o = "🚗 Véhicule";
+    if (v.vehicule_type) o += ` (${v.vehicule_type})`;
+    if (v.vehicule_2mois) o += " +2e mois";
+    opts.push(o);
+  }
+  if (v.opt_navette) opts.push("✈️ Transfert aéroport");
+  if (v.opt_banque) opts.push("🏦 Banque + CAFAT");
+  if (v.opt_sim) opts.push("📱 Carte SIM");
+  
+  if (opts.length) lines.push(`<b>Besoins :</b> ${opts.join(" · ")}`);
+  if (v.budget) lines.push(`<b>Budget :</b> ${v.budget} XPF/mois`);
+  
+  $("#recapContent").innerHTML = lines.join("<br>");
+}
+
+// Écouter les changements sur le formulaire
+document.addEventListener("change", function(e) {
+  if (e.target.closest("#contactForm")) updateRecap();
+});
+document.addEventListener("input", function(e) {
+  if (e.target.closest("#contactForm")) updateRecap();
+});
+
+// Mise à jour initiale
+updateRecap();
 
 // ========== CARTE NOUMÉA ==========
 let map, marker;
