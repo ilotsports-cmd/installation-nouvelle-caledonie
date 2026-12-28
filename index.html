@@ -71,11 +71,13 @@ nav a, nav button { color: rgba(255,255,255,0.85); text-decoration: none; font-s
 
 /* ========== HERO ASYMÉTRIQUE ========== */
 .hero {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, #0d2a4a 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
+  background: linear-gradient(135deg, rgba(10, 31, 58, 0.92) 0%, rgba(26, 58, 92, 0.92) 50%, rgba(13, 42, 74, 0.92) 100%),
+              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: white;
-  padding: 80px 0;
+  padding: 100px 0;
   position: relative;
   overflow: hidden;
 }
@@ -516,6 +518,27 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <li>Un seul interlocuteur : nous</li>
           </ul>
           <a href="#" id="btnPartnerContact">Devenir partenaire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:56px 0;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%)">
+    <div class="wrap">
+      <div class="section-header animate-fade-up" style="text-align:center">
+        <span class="eyebrow">Votre destination</span>
+        <h2>La Nouvelle-Calédonie vous attend</h2>
+        <p>Des lagons turquoise, des plages de sable blanc, un cadre de vie exceptionnel.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+        <div class="animate-fade-up delay-1" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
+          <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lagon de Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div class="animate-fade-up delay-2" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plage de Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div class="animate-fade-up delay-3" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
+          <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coucher de soleil Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
         </div>
       </div>
     </div>
