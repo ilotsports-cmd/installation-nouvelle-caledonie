@@ -514,7 +514,39 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   </details>
 
   <details class="admin-section">
-    <summary>⚙️ Réglages</summary>
+    <summary>✉️ Email type — Présenter le concept aux prestataires</summary>
+    <div class="section-content">
+      <p style="color:var(--text-light);margin-bottom:16px;font-size:0.9rem">Copiez ce modèle d'email pour contacter de nouveaux prestataires.</p>
+      <div style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:12px;padding:20px;margin-bottom:16px">
+        <div style="font-size:0.9rem;line-height:1.7;color:var(--text)">
+          <b>Objet :</b> Proposition de partenariat — Accueil Nouméa<br><br>
+          Bonjour,<br><br>
+          Je m'appelle Nicolas Richitte et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.<br><br>
+          <b>Le concept :</b><br>
+          • Un client me contacte une seule fois avec ses besoins (logement, véhicule, transport, banque)<br>
+          • Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous<br>
+          • Le client paie directement les prestations aux prestataires<br>
+          • Je perçois un forfait de service pour mon organisation et accompagnement<br><br>
+          <b>Ce que je vous propose :</b><br>
+          1. <b>Vos tarifs</b> : pourriez-vous me communiquer vos grilles tarifaires (location longue durée, tarifs mensuels...) ?<br>
+          2. <b>Commission 2e mois</b> : si le client renouvelle pour un second mois, seriez-vous disposé à me reverse une commission (par ex. 10-15% du montant du 2e mois) ? C'est un accord que nous pourrions formaliser.<br>
+          3. <b>Mise en relation</b> : je vous transmets les demandes de clients qualifiés avec leurs besoins précis.<br><br>
+          <b>Avantages pour vous :</b><br>
+          • Des clients qualifiés et préparés<br>
+          • Une relation simple et transparente<br>
+          • Un revenu récurrent via la commission du 2e mois<br><br>
+          Seriez-vous disponible pour en discuter ?<br><br>
+          Cordialement,<br>
+          Nicolas Richitte<br>
+          Accueil Nouméa — Nouméa, Nouvelle-Calédonie<br>
+          [votre@email.nc] — [votre numéro]
+        </div>
+      </div>
+      <button class="btn btn-accent" id="btnCopyEmail" style="margin-bottom:12px">📋 Copier l'email</button>
+      <button class="btn btn-outline" id="btnNewPartnerEmail">✉️ Nouveau prestataire</button>
+      <input type="email" id="newPartnerEmail" placeholder="Email du prestataire" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-top:12px;">
+    </div>
+  </details>
     <div class="section-content">
       <input type="email" id="monEmail" placeholder="Votre email" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:12px;">
       <input type="password" id="newCode" placeholder="Nouveau code" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:12px;">
@@ -652,6 +684,19 @@ $("#btn-back").onclick = showSite;
 $("#btnUndo").onclick = undo;
 $("#btn-admin-footer").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
+
+$("#btnCopyEmail").onclick = function() {
+  const emailText = $("#btnCopyEmail").closest(".section-content").querySelector("div[style*='f0f9ff']").innerText;
+  navigator.clipboard.writeText(emailText).then(() => alert("✅ Email copié dans le presse-papier !"));
+};
+
+$("#btnNewPartnerEmail").onclick = function() {
+  const email = $("#newPartnerEmail").value.trim();
+  if (!email) { alert("Entrez l'email du prestataire."); return; }
+  const s = encodeURIComponent("Proposition de partenariat — Accueil Nouméa");
+  const body = encodeURIComponent(`Bonjour,\n\nJe m'appelle Nicolas Richitte et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.\n\nLe concept :\n• Un client me contacte une seule fois avec ses besoins\n• Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous\n• Le client paie directement les prestations aux prestataires\n• Je perçois un forfait de service pour mon organisation\n\nCe que je vous propose :\n1. Vos tarifs : pourriez-vous me communiquer vos grilles tarifaires ?\n2. Commission 2e mois : si le client renouvelle, seriez-vous disposé à me reverse une commission (10-15% du montant du 2e mois) ?\n3. Mise en relation : je vous transmets les demandes de clients qualifiés.\n\nAvantages pour vous :\n• Des clients qualifiés et préparés\n• Une relation simple et transparente\n• Un revenu récurrent via la commission du 2e mois\n\nSeriez-vous disponible pour en discuter ?\n\nCordialement,\nNicolas Richitte\nAccueil Nouméa\nNouméa, Nouvelle-Calédonie`);
+  window.location.href = `mailto:${email}?subject=${s}&body=${body}`;
+};
 
 let db = { dossiers: [], partenaires: [], email: "" };
 try {
