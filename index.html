@@ -783,7 +783,8 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         </div>
       </div>
       <p class="pack-note animate-fade-up delay-4">
-        ℹ️ Vous avez <b>un seul contact</b> : nous. Nous nous occupons de contacter les agences immobilières agréées, les loueurs et les transporteurs pour vous.
+        ℹ️ Vous avez <b>un seul contact</b> : nous. Nous nous occupons de contacter les agences immobilières agréées, les loueurs et les transporteurs pour vous.<br>
+        <b>Transparence totale :</b> les tarifs du logement, du véhicule et du transport sont ceux des prestataires, sans marge supplémentaire de notre part.
       </p>
     </div>
   </section>
@@ -824,6 +825,11 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <label for="arrivee">Date d'arrivée *</label>
               <input type="date" id="arrivee" name="arrivee" required>
             </div>
+          </div>
+          <div class="form-group">
+            <label for="reserv_mois">Réserver pour le mois de *</label>
+            <input type="month" id="reserv_mois" name="reserv_mois" required>
+            <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">Vous pouvez réserver dès maintenant pour un mois futur. Les tarifs sont ceux des prestataires, sans marge supplémentaire.</p>
           </div>
           <div class="form-group">
             <label>De quoi avez-vous besoin ?</label>
@@ -1097,6 +1103,7 @@ $("#contactForm").onsubmit = function(e) {
     duree: v.duree || "2",
     budget: v.budget || "", notes: v.notes || "",
     pack: v.pack || "confort",
+    reserv_mois: v.reserv_mois || moisDe(v.arrivee),
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque,
     logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble,
     vehicule_type: v.vehicule_type || "",
@@ -1167,7 +1174,7 @@ function renderDossiers() {
       <div class="dossier-header">
         <div>
           <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${statutInfo.label}</span><span class="pack-badge">${packInfo.nom} — ${packInfo.prix}</span></h4>
-          <div class="dossier-meta">Arrivée le ${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${esc(d.email)}</div>
+          <div class="dossier-meta">Arrivée le ${fr(d.arrivee)} · Réservation : ${d.reserv_mois ? moisLabel(d.reserv_mois) : moisLabel(moisDe(d.arrivee))} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${esc(d.email)}</div>
         </div>
       </div>
       <div class="next-step">➡️ <b>Prochaine étape :</b> ${statutInfo.next}</div>
