@@ -451,6 +451,37 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 
   <div class="dashboard-stats" id="dashboardStats"></div>
 
+  <!-- Suivi CA -->
+  <details class="admin-section" open>
+    <summary>💰 Suivi du chiffre d'affaires</summary>
+    <div class="section-content">
+      <div id="caStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px"></div>
+      <div id="caList"></div>
+    </div>
+  </details>
+
+  <!-- Gestion prestataires -->
+  <details class="admin-section" open>
+    <summary>👥 Prestataires & réservations</summary>
+    <div class="section-content">
+      <p style="color:var(--text-light);margin-bottom:16px;font-size:0.9rem">Contacts, documents et statut de réservation de vos partenaires.</p>
+      <div id="partnersList" style="margin-bottom:20px"></div>
+      <form id="partnerForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end">
+        <input name="nom" required placeholder="Nom du prestataire">
+        <input name="email" type="email" required placeholder="Email">
+        <select name="type">
+          <option value="logement">Logement</option>
+          <option value="vehicule">Véhicule</option>
+          <option value="navette">Transport</option>
+          <option value="banque">Banque</option>
+          <option value="cafat">CAFAT</option>
+          <option value="sim">Carte SIM</option>
+        </select>
+        <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Ajouter</button>
+      </form>
+    </div>
+  </details>
+
   <details class="admin-section" open>
     <summary>🔄 Renouvellements</summary>
     <div class="section-content">
@@ -791,13 +822,86 @@ function renderDossiers() {
   $$("[data-del]").forEach(b => b.onclick = () => { if (confirm("Supprimer ?")) { db.dossiers = db.dossiers.filter(x => x.id !== b.dataset.del); save(); renderAdmin(); } });
 }
 
+function renderCA() {
+  const totalCA = db.dossiers.reduce((sum, d) => {
+    const p = PACKS[d.pack] || PACKS.confort;
+    const prix = parseInt(p.prix.replace(/[^0-9]/g, "")) || 0;
+    return sum + prix;
+  }, 0);
+  const caMois = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth)
+    .reduce((sum, d) => {
+      const p = PACKS[d.pack] || PACKS.confort;
+      return sum + (parseInt(p.prix.replace(/[^0-9]/g, "")) || 0);
+    }, 0);
+  const nbResa = db.dossiers.filter(d => d.statut !== "nouveau").length;
+  const nbTermine = db.dossiers.filter(d => d.statut === "termine").length;
+  
+  $("#caStats").innerHTML = `
+    <div class="stat-card stat-total"><div class="stat-number">${(totalCA/1000).toFixed(0)}k</div><div class="stat-label">CA total (XPF)</div></div>
+    <div class="stat-card stat-contacte"><div class="stat-number">${(caMois/1000).toFixed(0)}k</div><div class="stat-label">CA ce mois (XPF)</div></div>
+    <div class="stat-card stat-en-cours"><div class="stat-number">${nbResa}</div><div class="stat-label">Réservations actives</div></div>
+    <div class="stat-card stat-termine"><div class="stat-number">${nbTermine}</div><div class="stat-label">Clients installés</div></div>
+  `;
+  
+  // Détail par prestataire
+  const parType = {};
+  db.dossiers.forEach(d => {
+    if (d.opt_logement) parType.logement = (parType.logement || 0) + 1;
+    if (d.opt_vehicule) parType.vehicule = (parType.vehicule || 0) + 1;
+    if (d.opt_navette) parType.navette = (parType.navette || 0) + 1;
+    if (d.opt_banque) parType.banque = (parType.banque || 0) + 1;
+    if (d.opt_sim) parType.sim = (parType.sim || 0) + 1;
+  });
+  
+  $("#caList").innerHTML = Object.entries(parType).map(([type, count]) =>
+    `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:0.9rem">${type === "logement" ? "🏨 Logement" : type === "vehicule" ? "🚗 Véhicule" : type === "navette" ? "✈️ Transport" : type === "banque" ? "🏦 Banque" : "📱 SIM"}</span>
+      <b>${count} réservation(s)</b>
+    </div>`
+  ).join("") || `<p style="color:var(--text-light);text-align:center;padding:12px">Aucune réservation.</p>`;
+}
+
 function renderPartners() {
-  $("#partnersList").innerHTML = db.partenaires.map(p => `<div class="partner-item"><div><div class="partner-name">${esc(p.nom)}</div><div class="partner-type">${p.type} · ${esc(p.email)}</div></div><button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button></div>`).join("");
+  $("#partnersList").innerHTML = db.partenaires.map(p => `
+    <div class="partner-item" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <div style="display:flex;justify-content:space-between;width:100%">
+        <div>
+          <div class="partner-name">${esc(p.nom)}</div>
+          <div class="partner-type">${p.type} · ${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
+        </div>
+        <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select class="btn btn-outline btn-sm" data-pstatus="${p.id}" style="width:auto">
+          <option value="disponible" ${!p.statut || p.statut==="disponible"?"selected":""}>✅ Disponible</option>
+          <option value="reserve" ${p.statut==="reserve"?"selected":""}>🔒 Réservé</option>
+          <option value="indisponible" ${p.statut==="indisponible"?"selected":""}>❌ Indisponible</option>
+        </select>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer">
+          📎 Fichier
+          <input type="file" data-pfile="${p.id}" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden">
+        </label>
+        ${p.fichier ? `<span style="font-size:0.75rem;color:var(--success)">✓ ${esc(p.fichier)}</span>` : ""}
+      </div>
+    </div>
+  `).join("") || `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun prestataire.</p>`;
+  
   $$("[data-out]").forEach(b => b.onclick = () => { db.partenaires = db.partenaires.filter(p => p.id !== b.dataset.out); save(); renderAdmin(); });
+  $$("[data-pstatus]").forEach(s => s.onchange = () => {
+    const p = db.partenaires.find(x => x.id === s.dataset.pstatus);
+    if (p) { p.statut = s.value; save(); renderAdmin(); }
+  });
+  $$("[data-pfile]").forEach(inp => inp.onchange = async function() {
+    const p = db.partenaires.find(x => x.id === inp.dataset.pfile);
+    if (!p || !this.files[0]) return;
+    p.fichier = this.files[0].name;
+    save(); renderAdmin();
+    alert("Fichier attaché : " + this.files[0].name);
+  });
 }
 
 function renderAdmin() {
-  renderStats(); renderRenewals(); renderDossiers(); renderPartners();
+  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners();
   $("#monEmail").value = db.email || "";
 }
 
