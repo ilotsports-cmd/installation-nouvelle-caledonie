@@ -254,6 +254,12 @@ footer p { margin-bottom: 8px; }
       <p>Cochez les services dont vous avez besoin. Tout est préparé avant votre arrivée.</p>
     </div>
     <div class="services-grid" id="servicesGrid">
+      <div class="service-card selected" data-service="forfait" style="border-color:var(--accent);background:#fff7ed;grid-column:1/-1;max-width:100%">
+        <div class="check"></div>
+        <h3 style="font-size:1.3rem">🌟 Forfait Arrivée Complet — NOTRE OFFRE CENTRALE</h3>
+        <p style="font-size:1rem">L'accompagnement complet : préparation, offres avant votre arrivée, dossier bancaire, accueil sur place. <b>Tout ce qu'il vous faut pour une installation sans stress.</b></p>
+        <span class="price-tag" style="font-size:1.1rem;padding:6px 16px;background:var(--accent)">80 000 XPF — tout inclus</span>
+      </div>
       <div class="service-card" data-service="logement">
         <div class="check"></div>
         <h3>🏨 Logement provisoire</h3>
@@ -335,6 +341,7 @@ footer p { margin-bottom: 8px; }
         <div class="form-group">
           <label>Vos besoins (cochez) :</label>
           <div class="checkbox-list">
+            <label class="checkbox-item" style="background:#fff7ed;border:1px solid var(--accent)"><input type="checkbox" name="service_forfait" checked> 🌟 Forfait Arrivée Complet (80 000 XPF)</label>
             <label class="checkbox-item"><input type="checkbox" name="service_logement"> Logement provisoire</label>
             <label class="checkbox-item"><input type="checkbox" name="service_vehicule"> Location de véhicule</label>
             <label class="checkbox-item"><input type="checkbox" name="service_navette"> Navette aéroport</label>
@@ -392,6 +399,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(this));
   const services = [];
+  if (data.service_forfait) services.push('Forfait Arrivée Complet (80 000 XPF)');
   if (data.service_logement) services.push('Logement provisoire');
   if (data.service_vehicule) services.push('Location véhicule');
   if (data.service_navette) services.push('Navette aéroport');
