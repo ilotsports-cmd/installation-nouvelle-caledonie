@@ -23,7 +23,7 @@ body {
   color: var(--text);
   line-height: 1.6;
 }
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 .hidden { display: none !important; }
 
 nav {
@@ -54,77 +54,84 @@ section { padding: 48px 0; }
 .section-title h2 { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
 .section-title p { color: var(--text-light); }
 
-/* Pack principal */
+/* Options packs */
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
 .pack-card {
   background: white;
-  border-radius: 20px;
-  padding: 36px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-  border: 3px solid var(--accent);
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
 }
-.pack-card .badge {
-  display: inline-block;
+.pack-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+.pack-card.featured { border-color: var(--accent); border-width: 3px; position: relative; }
+.pack-card.featured::before {
+  content: 'Le plus choisi';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
   background: var(--accent);
   color: white;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  padding: 4px 16px;
+  border-radius: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
-  margin-bottom: 16px;
+  white-space: nowrap;
 }
-.pack-card h3 { color: var(--primary); font-size: 1.6rem; margin-bottom: 8px; }
-.pack-card .price { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 16px 0; }
-.pack-card .price small { font-size: 1.1rem; color: var(--text-light); font-weight: 500; }
-.pack-card ul { list-style: none; text-align: left; margin: 24px 0; }
+.pack-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 4px; text-align: center; }
+.pack-card .pack-sub { text-align: center; color: var(--text-light); font-size: 0.85rem; margin-bottom: 16px; }
+.pack-card .price { font-size: 2.2rem; font-weight: 800; color: var(--accent); text-align: center; margin: 12px 0; }
+.pack-card .price small { font-size: 0.9rem; color: var(--text-light); font-weight: 500; display: block; }
+.pack-card ul { list-style: none; flex: 1; margin: 16px 0; }
 .pack-card li {
-  padding: 12px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border);
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1rem;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
 }
 .pack-card li:last-child { border-bottom: none; }
-.pack-card li::before { content: '✓'; color: var(--success); font-weight: bold; font-size: 1.2rem; }
-.pack-card .note {
-  background: #f0f9ff;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 0.9rem;
-  color: var(--text-light);
-  margin-top: 16px;
-}
-
-/* Étapes */
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-}
-.step-card {
-  background: white;
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
+.pack-card li::before { content: '✓'; color: var(--success); font-weight: bold; flex-shrink: 0; }
+.pack-card li.na { color: var(--text-light); text-decoration: line-through; }
+.pack-card li.na::before { content: '✕'; color: var(--text-light); }
+.pack-card .btn-pack {
+  display: block;
+  width: 100%;
   text-align: center;
-}
-.step-card .step-num {
-  display: inline-block;
-  width: 36px;
-  height: 36px;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 16px;
   background: var(--primary);
   color: white;
-  border-radius: 50%;
-  line-height: 36px;
-  font-weight: 700;
-  margin-bottom: 12px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
 }
-.step-card h4 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
-.step-card p { color: var(--text-light); font-size: 0.85rem; }
+.pack-card.featured .btn-pack { background: var(--accent); }
+.pack-card .btn-pack:hover { opacity: 0.9; }
+
+.pack-note {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 /* Form */
 .form-section { background: var(--primary); color: white; }
@@ -256,6 +263,16 @@ section { padding: 48px 0; }
 .status-nouveau { background: #fef3c7; color: #92400e; }
 .status-contacte { background: #dbeafe; color: #1e40af; }
 .status-termine { background: #d1fae5; color: #065f46; }
+.pack-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #ede9fe;
+  color: #5b21b6;
+  margin-left: 8px;
+}
 
 .partner-item {
   display: flex;
@@ -304,7 +321,7 @@ footer {
 
 @media (max-width: 768px) {
   .hero h1 { font-size: 1.6rem; }
-  .pack-card .price { font-size: 2.2rem; }
+  .packs-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .dossier-header { flex-direction: column; gap: 8px; }
 }
@@ -327,74 +344,81 @@ footer {
   <header class="hero">
     <div class="wrap">
       <h1>Votre Pack Sérénité<br>pour arriver en Nouvelle-Calédonie</h1>
-      <p>Vous avez une prime d'installation ? Nous organisons tout pour que vous arriviez et vous installiez sans stress : logement, véhicule, démarches.</p>
+      <p>Vous avez une prime d'installation ? Choisissez le pack qui vous correspond. Nous organisons tout avant votre arrivée.</p>
     </div>
   </header>
 
   <section>
     <div class="wrap">
       <div class="section-title">
-        <h2>Le Pack Sérénité</h2>
-        <p>Tout est organisé avant votre arrivée. Vous arrivez, vous installez, nous finalisons.</p>
+        <h2>Nos packs</h2>
+        <p>Trois niveaux d'accompagnement, du essentiel au complet</p>
       </div>
-      <div class="pack-card">
-        <span class="badge">⭐ Clé en main</span>
-        <h3>Pack Sérénité</h3>
-        <div class="price">Sur devis <small>selon vos besoins</small></div>
-        <ul>
-          <li><b>Appel de préparation</b> — planning, budget, vos besoins</li>
-          <li><b>Logement temporaire réservé</b> — un meublé dès votre jour d'arrivée</li>
-          <li><b>Véhicule réservé</b> — votre voiture vous attend sur place</li>
-          <li><b>Mise en relation gratuite</b> avec nos agences et loueurs agréés</li>
-          <li><b>Dossier bancaire préparé</b> — BCI, BNC, BNP ou Société Générale</li>
-          <li><b>Accompagnement sur place</b> — les premiers jours, sans stress</li>
-        </ul>
-        <div class="note">
-          ℹ️ Le logement, le véhicule et le transport sont payés directement aux professionnels agréés. Nous organisons et accompagnons — nous ne prenons aucune commission sur ces prestations.
+      <div class="packs-grid">
+        <div class="pack-card">
+          <h3>Essentiel</h3>
+          <p class="pack-sub">L'essentiel pour une arrivée préparé</p>
+          <div class="price">80 000 <small>XPF</small></div>
+          <ul>
+            <li>Appel de préparation avant le départ</li>
+            <li>Mise en relation avec agences et loueurs agréés</li>
+            <li>Dossier bancaire complet préparé</li>
+            <li>Guide d'arrivée personnalisé</li>
+            <li class="na">Réservation logement temporaire</li>
+            <li class="na">Accompagnement sur place</li>
+          </ul>
+          <button class="btn-pack" data-pack="essentiel" onclick="selectPack('essentiel')">Choisir Essentiel</button>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="background:#f0f9ff">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Comment ça se passe</h2>
-        <p>Simple, clair, sans surprise</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h4>Vous nous contactez</h4>
-          <p>Formulaire en 2 minutes avec vos besoins et votre date d'arrivée.</p>
+        <div class="pack-card featured">
+          <h3>Confort</h3>
+          <p class="pack-sub">Le pack le plus complet</p>
+          <div class="price">180 000 <small>XPF</small></div>
+          <ul>
+            <li>Tout l'Essentiel, plus :</li>
+            <li>Réservation logement temporaire (2 sem.)</li>
+            <li>Réservation de votre véhicule</li>
+            <li>Accompagnement sur place (2-3 jours)</li>
+            <li class="na">Accueil à l'aéroport</li>
+            <li class="na">Suivi hebdomadaire 1 mois</li>
+          </ul>
+          <button class="btn-pack" data-pack="confort" onclick="selectPack('confort')">Choisir Confort</button>
         </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h4>On prépare tout</h4>
-          <p>Appel, réservation du logement et du véhicule, dossiers préparés.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h4>Vous arrivez</h4>
-          <p>Votre logement et votre voiture vous attendent. Vous installez.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">4</div>
-          <h4>On finalise</h4>
-          <p>Nous vous accompagnons les premiers jours pour les démarches.</p>
+        <div class="pack-card">
+          <h3>Premium</h3>
+          <p class="pack-sub">La sérénité totale</p>
+          <div class="price">300 000 <small>XPF</small></div>
+          <ul>
+            <li>Tout le Confort, plus :</li>
+            <li>Accueil à l'aéroport avec transfert</li>
+            <li>Accompagnement renforcé (1 semaine)</li>
+            <li>Suivi hebdomadaire pendant 1 mois</li>
+            <li>Point de suivi avec vous à J+7, J+15, J+30</li>
+          </ul>
+          <button class="btn-pack" data-pack="premium" onclick="selectPack('premium')">Choisir Premium</button>
         </div>
       </div>
+      <p class="pack-note">
+        ℹ️ Le logement, le véhicule et le transport sont payés directement aux professionnels agréés. Vos packs couvrent uniquement notre organisation et accompagnement. Devis personnalisé selon vos besoins.
+      </p>
     </div>
   </section>
 
   <section id="contact" class="form-section">
     <div class="wrap">
       <div class="section-title">
-        <h2>Demandez votre Pack Sérénité</h2>
-        <p>Remplissez ce formulaire, nous vous recontactons sous 24h pour établir votre devis</p>
+        <h2>Demandez votre pack</h2>
+        <p>Remplissez ce formulaire, nous vous recontactons sous 24h pour confirmer</p>
       </div>
       <div class="form-card">
         <form id="contactForm">
+          <div class="form-group">
+            <label for="pack">Pack souhaité *</label>
+            <select id="pack" name="pack" required>
+              <option value="essentiel">Essentiel — 80 000 XPF</option>
+              <option value="confort" selected>Confort — 180 000 XPF</option>
+              <option value="premium">Premium — 300 000 XPF</option>
+            </select>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label for="nom">Nom complet *</label>
@@ -450,8 +474,8 @@ footer {
               <input type="number" id="foyer" name="foyer" min="1" max="15" value="1">
             </div>
             <div class="form-group">
-              <label for="duree">Durée du logement temporaire (semaines)</label>
-              <input type="number" id="duree" name="duree" min="1" max="52" value="2" placeholder="2">
+              <label for="duree">Durée logement temporaire (semaines)</label>
+              <input type="number" id="duree" name="duree" min="1" max="52" value="2">
             </div>
           </div>
           <div class="form-group">
@@ -466,7 +490,7 @@ footer {
             <input type="checkbox" required>
             J'accepte d'être recontacté et que mes informations soient transmises à nos partenaires agréés.
           </label>
-          <button type="submit" class="btn-submit">Demander mon devis →</button>
+          <button type="submit" class="btn-submit">Envoyer ma demande →</button>
         </form>
       </div>
     </div>
@@ -544,7 +568,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v4";
+const KEY = "accueil_noumea_v5";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => d ? d.split("-").reverse().join("/") : "?";
@@ -554,6 +578,17 @@ const moisLabel = (ym) => {
   return noms[parseInt(m)-1] + " " + y;
 };
 const moisDe = (dateStr) => dateStr ? dateStr.slice(0,7) : jour().slice(0,7);
+
+const PACKS = {
+  essentiel: { nom: "Essentiel", prix: "80 000 XPF" },
+  confort: { nom: "Confort", prix: "180 000 XPF" },
+  premium: { nom: "Premium", prix: "300 000 XPF" }
+};
+
+window.selectPack = function(pack) {
+  $("#pack").value = pack;
+  $("#contact").scrollIntoView({ behavior: "smooth" });
+};
 
 let db = { dossiers: [], partenaires: [], email: "" };
 try {
@@ -589,6 +624,7 @@ $("#contactForm").onsubmit = function(e) {
     arrivee: v.arrivee, foyer: v.foyer || "1",
     duree: v.duree || "2",
     budget: v.budget || "", notes: v.notes || "",
+    pack: v.pack || "confort",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque,
     logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble,
     vehicule_type: v.vehicule_type || "",
@@ -600,7 +636,7 @@ $("#contactForm").onsubmit = function(e) {
   this.reset();
   $("#logement_opts").classList.add("hidden");
   $("#vehicule_opts").classList.add("hidden");
-  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h pour votre devis.");
+  alert("✅ Demande enregistrée ! Nous vous recontactons sous 24h.");
 };
 
 let currentMonth = moisDe(jour());
@@ -638,10 +674,11 @@ function renderDossiers() {
     if (d.opt_navette) opts.push("✈️ Transfert");
     if (d.opt_banque) opts.push("🏦 Banque");
     const statutLabels = { nouveau: "Nouveau", contacte: "Contacté", termine: "Terminé" };
+    const packInfo = PACKS[d.pack] || PACKS.confort;
     return `<div class="dossier-card">
       <div class="dossier-header">
         <div>
-          <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${statutLabels[d.statut] || d.statut}</span></h4>
+          <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${statutLabels[d.statut] || d.statut}</span><span class="pack-badge">${packInfo.nom} — ${packInfo.prix}</span></h4>
           <div class="dossier-meta">Arrivée le ${fr(d.arrivee)} · ${esc(d.foyer)} pers. · ${esc(d.tel)} · ${esc(d.email)}</div>
         </div>
       </div>
@@ -670,8 +707,9 @@ function renderDossiers() {
   $$("[data-mail]").forEach(btn => btn.onclick = () => {
     const d = db.dossiers.find(x => x.id === btn.dataset.mail);
     if (!d) return;
-    const subject = encodeURIComponent("Votre Pack Sérénité — Arrivée en Nouvelle-Calédonie");
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande de Pack Sérénité pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour établir votre devis personnalisé ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
+    const packInfo = PACKS[d.pack] || PACKS.confort;
+    const subject = encodeURIComponent(`Votre Pack ${packInfo.nom} — Arrivée le ${fr(d.arrivee)}`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande de Pack ${packInfo.nom} (${packInfo.prix}) pour une arrivée le ${fr(d.arrivee)}.\n\nPouvons-nous convenir d'un appel pour confirmer les détails ?\n\nÀ très vite,\nL'équipe Accueil Nouméa`);
     window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
   });
   $$("[data-partner]").forEach(btn => btn.onclick = () => {
@@ -692,7 +730,7 @@ function renderDossiers() {
       detail = `Type de véhicule : ${d.vehicule_type || "Non précisé"}\n`;
     }
     const body = encodeURIComponent(
-      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous pour son Pack Sérénité.\n\n` +
+      `Bonjour,\n\nUn client (${d.nom}) souhaite être mis en relation avec vous.\n\n` +
       `Arrivée : ${fr(d.arrivee)}\nPersonnes : ${d.foyer}\n` +
       detail +
       (d.notes ? `Précisions : ${d.notes}\n` : "") +
