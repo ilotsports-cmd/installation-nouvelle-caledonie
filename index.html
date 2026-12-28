@@ -789,6 +789,43 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
+  <section style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%)">
+    <div class="wrap">
+      <div class="section-title animate-fade-up">
+        <span class="eyebrow">Nos engagements</span>
+        <h2>Pourquoi nous faire confiance ?</h2>
+        <p>Des garanties claires pour une installation sereine</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div class="pack-card animate-fade-up delay-1" style="text-align:center;padding:24px">
+          <div style="font-size:2.5rem;margin-bottom:12px">✅</div>
+          <h3 style="font-size:1.1rem">Professionnels agréés</h3>
+          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Tous nos partenaires sont agréés par l'État (agents immobiliers, transporteurs autorisés).</p>
+        </div>
+        <div class="pack-card animate-fade-up delay-2" style="text-align:center;padding:24px">
+          <div style="font-size:2.5rem;margin-bottom:12px">👁️</div>
+          <h3 style="font-size:1.1rem">Transparence totale</h3>
+          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Vous savez exactement ce que vous payez, à qui, et pourquoi. Aucune commission cachée.</p>
+        </div>
+        <div class="pack-card animate-fade-up delay-3" style="text-align:center;padding:24px">
+          <div style="font-size:2.5rem;margin-bottom:12px">🤝</div>
+          <h3 style="font-size:1.1rem">Un seul contact</h3>
+          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Vous ne devez contacter qu'une personne : nous. Nous gérons tout pour vous.</p>
+        </div>
+        <div class="pack-card animate-fade-up delay-4" style="text-align:center;padding:24px">
+          <div style="font-size:2.5rem;margin-bottom:12px">🛡️</div>
+          <h3 style="font-size:1.1rem">Accompagnement garanti</h3>
+          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Nous sommes là avant, pendant et après votre arrivée. En cas de problème, nous trouvons une solution.</p>
+        </div>
+        <div class="pack-card animate-fade-up delay-5" style="text-align:center;padding:24px">
+          <div style="font-size:2.5rem;margin-bottom:12px">🌴</div>
+          <h3 style="font-size:1.1rem">Experts locaux</h3>
+          <p style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Nous vivons en Nouvelle-Calédonie. Nous connaissons le territoire, ses subtilités et ses bonnes adresses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="form-section">
     <div class="wrap">
       <div class="section-title">
@@ -903,6 +940,15 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   </div>
 
   <div class="dashboard-stats" id="dashboardStats"></div>
+
+  <!-- Section Renouvellements -->
+  <details class="admin-section" id="renewalsSection" open>
+    <summary>🔄 Renouvellements à traiter</summary>
+    <div class="section-content">
+      <p style="color:var(--text-light);margin-bottom:16px;font-size:0.9rem">Clients dont le 1er mois se termine prochainement. Pensez à proposer le renouvellement au tarif préférentiel.</p>
+      <div id="renewalsList"></div>
+    </div>
+  </details>
 
   <div class="month-tabs" id="monthTabs"></div>
   <div id="dossiersList"></div>
@@ -1259,8 +1305,56 @@ function renderPartners() {
   });
 }
 
+function renderRenewals() {
+  const today = new Date();
+  const renewals = db.dossiers.filter(d => {
+    if (d.statut === "termine") return false;
+    if (!d.arrivee) return false;
+    const arrivee = new Date(d.arrivee);
+    const finMois1 = new Date(arrivee);
+    finMois1.setMonth(finMois1.getMonth() + 1);
+    const joursRestants = Math.ceil((finMois1 - today) / (1000 * 60 * 60 * 24));
+    return joursRestants <= 30 && joursRestants >= 0;
+  });
+  
+  if (!renewals.length) {
+    $("#renewalsList").innerHTML = `<p style="color:var(--text-light);text-align:center;padding:16px">Aucun renouvellement à traiter pour le moment.</p>`;
+    return;
+  }
+  
+  $("#renewalsList").innerHTML = renewals.map(d => {
+    const arrivee = new Date(d.arrivee);
+    const finMois1 = new Date(arrivee);
+    finMois1.setMonth(finMois1.getMonth() + 1);
+    const joursRestants = Math.ceil((finMois1 - new Date()) / (1000 * 60 * 60 * 24));
+    const packInfo = PACKS[d.pack] || PACKS.confort;
+    return `<div class="dossier-card" style="border-left-color:var(--accent);margin-bottom:12px">
+      <div class="dossier-header">
+        <div>
+          <h4>${esc(d.nom)} <span class="pack-badge">${packInfo.nom}</span></h4>
+          <div class="dossier-meta">1er mois se termine le ${fr(finMois1.toISOString().slice(0,10))} · ${joursRestants} jour(s) restants</div>
+        </div>
+      </div>
+      <div class="dossier-actions">
+        <button class="btn btn-accent btn-sm" data-renew="${d.id}">🔄 Proposer le renouvellement</button>
+        <button class="btn btn-outline btn-sm" data-mail="${d.id}">✉️ Contacter</button>
+      </div>
+    </div>`;
+  }).join("");
+  
+  $$("[data-renew]").forEach(btn => btn.onclick = () => {
+    const d = db.dossiers.find(x => x.id === btn.dataset.renew);
+    if (!d) return;
+    const packInfo = PACKS[d.pack] || PACKS.confort;
+    const subject = encodeURIComponent(`Votre installation continue — Pack ${packInfo.nom}`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre premier mois en Nouvelle-Calédonie se termine bientôt. Comment se passe votre installation ?\n\nNous vous proposons de renouveler votre accompagnement pour le second mois avec un tarif préférentiel réservé à nos clients satisfaits.\n\nSouhaitez-vous que nous organisions la suite ?\n\nÀ très vite,\nNicolas Richitte\nAccueil Nouméa`);
+    window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+  });
+}
+
 function renderAdmin() {
   renderStats();
+  renderRenewals();
   renderMonthTabs();
   renderDossiers();
   renderPartners();
