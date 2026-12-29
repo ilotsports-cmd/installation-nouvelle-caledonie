@@ -97,7 +97,7 @@ nav .wrap { display: flex; justify-content: space-between; align-items: center; 
 nav .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 nav .logo .wave { font-size: 1.8rem; animation: float 3s ease-in-out infinite; }
 nav .logo .brand-logo { width: 42px; height: 42px; object-fit: contain; background: white; border-radius: 10px; padding: 3px; }
-nav .nav-actions { display: flex; gap: 16px; align-items: center; }
+nav .nav-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 nav a, nav button { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; font-weight: 500; background: none; border: none; cursor: pointer; font-family: inherit; }
 
 /* ========== HERO ASYMÉTRIQUE ========== */
@@ -177,6 +177,14 @@ section { padding: 72px 0; }
 .section-header .eyebrow { display: inline-block; color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
 .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
 .section-header p { color: var(--text-light); font-size: 1.05rem; max-width: 500px; }
+.faq-section { background: var(--bg); }
+.faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+.faq-item { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 0 20px; box-shadow: var(--shadow-2); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 18px 0; color: var(--primary); font-weight: 700; display: flex; justify-content: space-between; gap: 16px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { color: var(--text-light); padding: 0 0 18px; }
 
 /* ========== PACKS ASYMÉTRIQUES ========== */
 .packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch; }
@@ -432,6 +440,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
     <div class="nav-actions">
       <a href="#forfait">Forfait</a>
       <a href="#comment">Comment</a>
+      <a href="#faq">FAQ</a>
       <a href="#professionals">Professionnels</a>
       <a href="#boite-outils">Boîte à outils</a>
       <a href="#contact" id="nav-contact" style="background:var(--accent);padding:8px 16px;border-radius:50px;color:white;font-weight:600;">Demander</a>
@@ -528,6 +537,54 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             <p>Nous vous accompagnons les premiers jours pour les démarches.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="wrap">
+      <div class="section-header animate-fade-up" style="text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Vos questions avant de partir</h2>
+        <p>Partir à l’autre bout du monde, ce n’est pas seulement changer de pays : c’est réorganiser sa vie. Nous sommes sur le territoire depuis 15 ans, nous connaissons très bien le fonctionnement des institutions et nous comprenons les difficultés des nouveaux arrivants. Voici ce que vous pouvez attendre de notre accompagnement.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Pourquoi faire confiance à Cap Nouméa ?</summary>
+          <p>Parce que nous sommes sur le territoire depuis 15 ans, que nous connaissons très bien le fonctionnement des institutions et que nous comprenons les difficultés des arrivants. Nous vous guidons étape par étape, avec un seul interlocuteur.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Que faites-vous concrètement pour moi ?</summary>
+          <p>Nous clarifions vos besoins, vous orientons vers les prestataires adaptés, préparons les documents et coordonnons le logement, le véhicule, le transport et les démarches. Vous savez qui fait quoi et quand.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Je ne connais pas les institutions calédoniennes. Est-ce un problème ?</summary>
+          <p>Non. Nous vous expliquons les démarches simplement et nous vous indiquons les justificatifs à préparer. Les organismes officiels restent la référence pour valider votre situation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quand dois-je vous contacter ?</summary>
+          <p>Idéalement au moins 1 mois avant votre date d’arrivée. Ce délai nous permet de préparer les réservations et les démarches dans de meilleures conditions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quels documents dois-je préparer ?</summary>
+          <p>Cela dépend de vos options : pièce d’identité ou passeport, permis si vous conduisez, justificatifs pour la banque et la CAFAT. Nous vous remettons une checklist et un lien sécurisé pour déposer vos pièces.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Comment se passent les paiements ?</summary>
+          <p>Notre forfait de service est payable par virement bancaire. Les prestations des prestataires — logement, véhicule, transport — sont réglées directement à eux, selon leurs conditions. Votre devis détaille chaque montant.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Les prix sont-ils transparents ?</summary>
+          <p>Oui. Le prix de base et les options sont affichés dans votre récapitulatif et votre devis avant confirmation. Vous savez ce qui est inclus et ce qui est en option.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Et si j’ai un imprévu ou une question après mon arrivée ?</summary>
+          <p>Contactez-nous à <a href="mailto:capnoumea@gmail.com" style="color:var(--accent);text-decoration:none;">capnoumea@gmail.com</a>. Nous restons votre interlocuteur pour vous aider à identifier la bonne démarche ou le bon professionnel.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Que faire si mon projet change ?</summary>
+          <p>Prévenez-nous rapidement. Nous faisons le point avec vous sur les réservations et les frais éventuellement engagés, conformément à nos conditions de vente.</p>
+        </details>
       </div>
     </div>
   </section>
