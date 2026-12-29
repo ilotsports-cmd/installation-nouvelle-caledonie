@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import shutil
 import sys
 
 url = os.environ.get("SUPABASE_URL", "").strip()
@@ -20,3 +21,7 @@ for name in ("index.html", "collect.html"):
         sys.exit(1)
     source = source.replace("__SUPABASE_URL__", url).replace("__SUPABASE_ANON_KEY__", key)
     (dist / name).write_text(source, encoding="utf-8")
+
+assets = Path("assets")
+if assets.exists():
+    shutil.copytree(assets, dist / "assets", dirs_exist_ok=True)
