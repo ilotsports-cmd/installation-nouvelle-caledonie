@@ -490,7 +490,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             🏨 Apparthotel : dès 270 000 XPF/mois<br>
             🚕 Taxi aparthotel → agence de location : dès 2 500 XPF/course<br>
             🚗 Citadine : dès 140 000 XPF · SUV : dès 290 000 XPF<br>
-            ✈️ Navette aéroport : dès 6 000 XPF · 📱 SIM : dès 12 000 XPF<br>
+            ✈️ Navette aéroport : dès 6 000 XPF · 📱 Téléphone / carte SIM : dès 12 000 XPF<br>🌐 Internet : étude sur devis<br>
             🏦 Banque : accompagnement · 🏥 CAFAT : démarches d’inscription<br>
             🤝 Mutuelle des Fonctionnaires (MDF) : mise en relation
           </div>
@@ -623,12 +623,12 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
       <div class="section-header animate-fade-up" style="text-align:center">
         <span class="eyebrow">Boîte à outils Sérénité</span>
         <h2>Vos ressources, réservées à nos clients Sérénité</h2>
-        <p>Checklist personnalisée, documents à préparer et liens officiels : votre boîte à outils vous est envoyée par e-mail après confirmation de votre forfait Sérénité.</p>
+        <p>Dossiers bancaires, CAFAT, mutuelle, véhicule, aparthotel, téléphone et internet, checklist personnalisée et liens officiels : votre boîte à outils vous est envoyée par e-mail après confirmation de votre forfait Sérénité.</p>
       </div>
       <div style="max-width:720px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow-2);text-align:center">
         <div style="font-size:2rem;margin-bottom:12px">🔒</div>
         <h3 style="color:var(--primary);margin-bottom:12px">Accès réservé au forfait Sérénité</h3>
-        <p style="color:var(--text-light);margin-bottom:16px">Si vous avez souscrit au forfait Sérénité, nous vous envoyons un e-mail clair avec vos documents précis et vos prochaines étapes. Nous vous transmettrons prochainement des informations plus précises directement liées à votre dossier. Vous gardez un seul contact pour toute question.</p>
+        <p style="color:var(--text-light);margin-bottom:16px">Si vous avez souscrit au forfait Sérénité, nous vous envoyons un e-mail clair avec vos documents précis et vos prochaines étapes. Nous vous aidons à ouvrir un compte bancaire, à ouvrir vos droits CAFAT, à choisir une mutuelle, à être mis en relation avec des loueurs de voitures et des aparthotels, ainsi que pour le téléphone et l’internet. Nous vous transmettrons prochainement des informations plus précises directement liées à votre dossier. Vous gardez un seul contact pour toute question.</p>
         <p style="margin-bottom:16px"><a href="mailto:capnoumea@gmail.com" style="color:var(--accent);font-weight:600;text-decoration:none;">capnoumea@gmail.com</a><br><a href="tel:+687906153" style="color:var(--accent);font-weight:600;text-decoration:none;">90 61 53</a></p>
         <a href="#contact" style="display:inline-block;padding:12px 24px;border-radius:10px;background:var(--accent);color:white;font-weight:700;text-decoration:none;">Faire ma demande →</a>
       </div>
@@ -699,7 +699,8 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Ouverture de compte bancaire — Accompagnement</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_cafat"> 🏥 CAFAT — Démarches d’inscription</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_mutuelle"> 🤝 Mutuelle des Fonctionnaires (MDF) — Mise en relation</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Carte SIM (1 mois) — dès 12 000 XPF</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Téléphone / carte SIM (1 mois) — dès 12 000 XPF</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_internet"> 🌐 Internet — étude selon votre logement (sur devis)</label>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -1068,7 +1069,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
   <details class="admin-section">
     <summary>🧰 Boîte à outils Sérénité</summary>
     <div class="section-content">
-      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Réservée aux dossiers avec le forfait Sérénité confirmé. L’e-mail contient la checklist personnalisée, les prochaines étapes et les liens officiels.</p>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Réservée aux dossiers avec le forfait Sérénité confirmé. L’e-mail contient les dossiers bancaires, CAFAT, mutuelle, véhicule, aparthotel, téléphone et internet, la checklist personnalisée, les prochaines étapes et les liens officiels.</p>
       <div id="sereniteToolboxList"></div>
     </div>
   </details>
@@ -1173,7 +1174,8 @@ const DOCUMENT_LINKS = {
   identite: "https://service-public.nc/particuliers/jarrive-ou-je-quitte-la-nouvelle-caledonie",
   permis: "https://dittt.gouv.nc/permis-de-conduire/demande-de-permis-de-conduire/echange-de-permis-de-conduire",
   banque: "https://www.bci.nc/produits-services/particuliers/nos-offres/comptes-cartes-et-services/ouvrir-un-compte",
-  cafat: "https://www.cafat.nc/demarches/"
+  cafat: "https://www.cafat.nc/demarches/",
+  mdf: "https://www.mdf.nc"
 };
 
 function defaultDocuments(d) {
@@ -1494,7 +1496,7 @@ $("#contactForm").onsubmit = async function(e) {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     quartier: v.quartier || "",
-    opt_logement: !!v.opt_logement, opt_taxi: !!v.opt_taxi, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim,
+    opt_logement: !!v.opt_logement, opt_taxi: !!v.opt_taxi, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim, opt_internet: !!v.opt_internet,
     logement_type: v.opt_logement ? "aparthotel" : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour(), serenite: false
@@ -1620,8 +1622,9 @@ function renderCA() {
     if (d.opt_cafat || (d.opt_banque && d.opt_cafat === undefined)) parType.cafat = (parType.cafat || 0) + 1;
     if (d.opt_mutuelle) parType.mutuelle = (parType.mutuelle || 0) + 1;
     if (d.opt_sim) parType.sim = (parType.sim || 0) + 1;
+    if (d.opt_internet) parType.internet = (parType.internet || 0) + 1;
   });
-  const typeLabels = { logement: "🏨 Logement", vehicule: "🚗 Véhicule", navette: "✈️ Transport", taxi: "🚕 Taxi", banque: "🏦 Banque", cafat: "🏥 CAFAT", mutuelle: "🤝 MDF", sim: "📱 SIM" };
+  const typeLabels = { logement: "🏨 Logement", vehicule: "🚗 Véhicule", navette: "✈️ Transport", taxi: "🚕 Taxi", banque: "🏦 Banque", cafat: "🏥 CAFAT", mutuelle: "🤝 MDF", sim: "📱 Téléphone / SIM", internet: "🌐 Internet" };
   $("#caList").innerHTML = Object.entries(parType).map(([type, count]) =>
     `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
       <span style="font-size:0.9rem">${typeLabels[type] || type}</span>
@@ -1688,7 +1691,8 @@ function renderDossiers() {
     if (d.opt_banque) besoins.push(d.opt_cafat === undefined ? "Banque + CAFAT" : "🏦 Banque");
     if (d.opt_cafat) besoins.push("🏥 CAFAT");
     if (d.opt_mutuelle) besoins.push("🤝 MDF");
-    if (d.opt_sim) besoins.push("Carte SIM");
+    if (d.opt_sim) besoins.push("Téléphone / carte SIM");
+    if (d.opt_internet) besoins.push("Internet");
     
     return `<div class="dossier-card status-${d.statut}">
       <div class="dossier-header">
@@ -1782,7 +1786,7 @@ function renderPartners() {
     banque: { label: "🏦 Banque", color: "#10b981" },
     cafat: { label: "🏥 CAFAT", color: "#ef4444" },
     mutuelle: { label: "🤝 MDF", color: "#14b8a6" },
-    sim: { label: "📱 Carte SIM", color: "#ec4899" }
+    sim: { label: "📱 Téléphone / SIM", color: "#ec4899" }
   };
   
   const grouped = {};
@@ -1870,7 +1874,8 @@ function generateDevis(d) {
     if (d.opt_cafat) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🏥 Démarches CAFAT</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Accompagnement</b></td></tr>`);
   }
   if (d.opt_mutuelle) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🤝 Mise en relation Mutuelle des Fonctionnaires (MDF)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Mise en relation</b></td></tr>`);
-  if (d.opt_sim) { total += PRIX_OPTIONS.sim; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">📱 Carte SIM téléphone (1 mois)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.sim.toLocaleString()} XPF</b></td></tr>`); }
+  if (d.opt_sim) { total += PRIX_OPTIONS.sim; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">📱 Téléphone / carte SIM (1 mois)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.sim.toLocaleString()} XPF</b></td></tr>`); }
+  if (d.opt_internet) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🌐 Internet — étude selon votre logement</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Sur devis</b></td></tr>`);
   
   const email = db.email || COMPANY.email;
   const telephone = db.telephone || COMPANY.telephone;
@@ -1979,7 +1984,8 @@ function renderFicheClient() {
   if (d.opt_banque) besoins.push(d.opt_cafat === undefined ? "🏦 Banque + CAFAT" : "🏦 Banque");
   if (d.opt_cafat) besoins.push("🏥 CAFAT");
   if (d.opt_mutuelle) besoins.push("🤝 MDF");
-  if (d.opt_sim) besoins.push("📱 Carte SIM");
+  if (d.opt_sim) besoins.push("📱 Téléphone / carte SIM");
+  if (d.opt_internet) besoins.push("🌐 Internet");
   
   $("#ficheContent").innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
@@ -2326,16 +2332,30 @@ function sendSereniteToolbox(d) {
   if (d.opt_banque) besoins.push(d.opt_cafat === undefined ? "Banque + CAFAT" : "Banque");
   if (d.opt_cafat) besoins.push("CAFAT");
   if (d.opt_mutuelle) besoins.push("Mise en relation MDF");
-  if (d.opt_sim) besoins.push("Carte SIM");
+  if (d.opt_sim) besoins.push("Téléphone / carte SIM");
+  if (d.opt_internet) besoins.push("Internet");
   const documents = ensureDocuments(d).filter(x => x.statut !== "non_concerne");
-  const documentLines = documents.length ? documents.map(x => `${x.statut === "recu" ? "✅" : "☐"} ${x.label}${x.detail ? ` — ${x.detail}` : ""}`).join("\n") : "☐ Pièce d’identité et justificatifs demandés selon vos options";
+  const documentLines = documents.length ? documents.map(x => {
+    const detail = x.id === "cafat" ? "Formulaire adapté à votre situation pour l’ouverture de vos droits, avec pièce d’identité." : x.detail;
+    return `${x.statut === "recu" ? "✅" : "☐"} ${x.label}${detail ? ` — ${detail}` : ""}`;
+  }).join("\n") : "☐ Pièce d’identité et justificatifs demandés selon vos options";
+  const informations = [];
+  if (d.opt_mutuelle) informations.push("• Mutuelle des fonctionnaires : pièce d’identité et justificatifs demandés selon votre situation professionnelle.");
+  if (d.opt_logement) informations.push("• Apparthotel : date d’arrivée, durée, nombre de personnes, quartier souhaité et besoins (cuisine, meublé).");
+  if (d.opt_vehicule) informations.push("• Véhicule : dates de location et type de véhicule souhaité.");
+  if (d.opt_sim) informations.push("• Téléphone : type de téléphone, carte SIM ou eSIM et numéro à transférer si applicable.");
+  if (d.opt_internet) informations.push("• Internet : adresse du logement, type de connexion souhaitée (fibre, 4G ou satellite) et nombre d’appareils.");
+  const informationBlock = informations.length ? `\nINFORMATIONS À NOUS TRANSMETTRE\n${informations.join("\n")}` : "";
   const links = [`• Identité / arrivée : ${DOCUMENT_LINKS.identite}`];
   if (d.opt_vehicule) links.push(`• Permis de conduire : ${DOCUMENT_LINKS.permis}`);
   if (d.opt_banque) links.push(`• Banque : ${DOCUMENT_LINKS.banque}`);
   if (d.opt_cafat || (d.opt_banque && d.opt_cafat === undefined)) links.push(`• CAFAT : ${DOCUMENT_LINKS.cafat}`);
+  if (d.opt_mutuelle) links.push(`• Mutuelle des fonctionnaires : ${DOCUMENT_LINKS.mdf}`);
   const body = `Bonjour ${d.nom.split(" ")[0]},
 
 Voici votre boîte à outils Sérénité, réservée à votre forfait.
+
+Nous vous aidons à préparer votre dossier bancaire, vos droits CAFAT et votre mutuelle, puis à être mis en relation avec des loueurs de voitures, des aparthotels et des fournisseurs de téléphone et d’internet.
 
 Nous vous transmettrons prochainement des informations plus précises directement liées à votre dossier.
 
@@ -2344,13 +2364,13 @@ VOTRE ARRIVÉE
 • Quartier : ${d.quartier || "à définir"}
 • Besoins : ${besoins.length ? besoins.join(" · ") : "accompagnement personnalisé"}
 
-VOS PIÈCES À PRÉPARER
-${documentLines}
+VOS DOSSIERS À PRÉPARER
+${documentLines}${informationBlock}
 
 VOS PROCHAINES ÉTAPES
 1. Vérifiez votre date d’arrivée et vos options.
 2. Déposez vos pièces via le lien sécurisé que je vous transmets séparément.
-3. Préparez vos justificatifs banque et CAFAT si vous en bénéficiez.
+3. Préparez vos dossiers et informations selon les options choisies.
 4. Contactez-moi pour toute question.
 
 LIENS OFFICIELS
@@ -2445,7 +2465,8 @@ function updateRecap() {
   if (v.opt_banque) opts.push("🏦 Ouverture de compte bancaire — Accompagnement");
   if (v.opt_cafat) opts.push("🏥 CAFAT — Démarches d’inscription");
   if (v.opt_mutuelle) opts.push("🤝 Mutuelle des Fonctionnaires (MDF) — Mise en relation");
-  if (v.opt_sim) { opts.push(`📱 Carte SIM — ${PRIX_OPTIONS.sim.toLocaleString()} XPF`); total += PRIX_OPTIONS.sim; }
+  if (v.opt_sim) { opts.push(`📱 Téléphone / carte SIM — ${PRIX_OPTIONS.sim.toLocaleString()} XPF`); total += PRIX_OPTIONS.sim; }
+  if (v.opt_internet) opts.push("🌐 Internet — étude selon votre logement (sur devis)");
   
   if (opts.length) lines.push(`<b>Options :</b><br>${opts.join("<br>")}`);
   if (v.budget) lines.push(`<b>Budget logement :</b> ${v.budget} XPF/mois`);
