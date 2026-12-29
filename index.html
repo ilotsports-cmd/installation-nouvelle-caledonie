@@ -806,6 +806,11 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <label for="po_details">Détails de l'offre *</label>
             <textarea id="po_details" name="po_details" rows="3" required placeholder="Description, prestations incluses, conditions..."></textarea>
           </div>
+          <div class="form-group">
+            <label for="po_photos">📸 Photos (URLs ou descriptions) *</label>
+            <textarea id="po_photos" name="po_photos" rows="2" required placeholder="Collez les URLs de vos photos ou décrivez les visuels disponibles..."></textarea>
+            <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">Ajoutez les liens vers vos photos (site web, réseaux sociaux...) ou décrivez les visuels disponibles.</p>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label for="po_periode_debut">Période de disponibilité (début) *</label>
@@ -1093,6 +1098,7 @@ $("#partnerOfferForm").onsubmit = function(e) {
     mois1: parseInt(v.po_mois1) || 0,
     mois2: parseInt(v.po_mois2) || 0,
     details: v.po_details,
+    photos: v.po_photos || "",
     periode_debut: v.po_periode_debut,
     periode_fin: v.po_periode_fin,
     commission: !!v.po_commission,
@@ -1342,6 +1348,7 @@ function renderPropositions() {
         ${p.commission ? '<span style="color:var(--success);font-weight:600"> · Commission 2e mois acceptée</span>' : ''}
       </div>
       <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">${esc(p.details)}</p>
+      ${p.photos ? `<p style="font-size:0.8rem;color:var(--accent);margin-bottom:8px">📸 ${esc(p.photos)}</p>` : ""}
       <p style="font-size:0.8rem;color:var(--text-light)">📅 ${fr(p.periode_debut)} → ${fr(p.periode_fin)}</p>
       <div class="dossier-actions">
         <select class="btn btn-outline btn-sm" data-pstatut="${p.id}" style="width:auto">
