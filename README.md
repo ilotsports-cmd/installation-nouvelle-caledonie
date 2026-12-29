@@ -21,4 +21,11 @@ Site vitrine et back-office de gestion des dossiers clients.
 
 Le formulaire client appelle la fonction Supabase `create_lead`. Le back-office appelle `list_dossiers`, `update_dossier` et `delete_dossier` avec le code administrateur. Supabase contient les dossiers ; le `localStorage` du navigateur sert uniquement de cache local.
 
+## Collecte des pièces par les clients
+
+1. Réexécutez le contenu de `supabase/schema.sql` dans le SQL Editor Supabase après avoir récupéré cette version. Cela crée les tables privées `client_collection_tokens` et `client_documents`, ainsi que les fonctions RPC nécessaires. Le déploiement GitHub Pages ne modifie pas la base Supabase : cette étape SQL est indispensable avant d’utiliser la collecte.
+2. Dans la fiche d’un client, cliquez sur **Lien de collecte client**. Le lien est copié et peut être envoyé par e-mail. Il est valable 7 jours ; générer un nouveau lien invalide les liens précédents du dossier.
+3. Le client ouvre `collect.html` avec son jeton, sélectionne les fichiers et les envoie. Formats acceptés : PDF, JPG et PNG, 3 Mo maximum par fichier.
+4. Les fichiers reçus apparaissent dans la fiche administrateur avec les boutons **Télécharger** et **Supprimer**. Ils sont stockés dans une table Supabase privée, avec RLS et sans accès direct aux tables depuis le navigateur. Aucun fichier n’est écrit dans le `localStorage`.
+
 Ne commitez jamais les clés Supabase ni le code administrateur.

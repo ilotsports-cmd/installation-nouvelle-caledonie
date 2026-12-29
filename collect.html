@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Collecte de vos pièces | Cap Nouméa</title>
+<style>
+:root{--primary:#0a1f3a;--accent:#f97316;--bg:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:24px 16px}.card{max-width:720px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:0 20px 45px rgba(15,23,42,.08)}.brand{color:var(--primary);font-size:1.35rem;font-weight:800;margin-bottom:20px}h1{color:var(--primary);font-size:1.8rem;margin-bottom:8px}.intro{color:var(--muted);margin-bottom:20px}.notice{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:12px;font-size:.88rem;margin-bottom:20px}.document{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}.document h2{font-size:1rem;color:var(--primary);margin-bottom:4px}.document p{font-size:.85rem;color:var(--muted);margin-bottom:10px}.document input{width:100%;padding:10px;background:white;border:2px solid var(--border);border-radius:8px}.document small{display:block;color:var(--muted);margin-top:6px}.files{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px;margin:16px 0;font-size:.88rem}.files h2{font-size:.95rem;color:#166534;margin-bottom:6px}.files li{margin-left:20px;margin-bottom:4px}button{width:100%;border:0;border-radius:10px;padding:14px;background:linear-gradient(135deg,var(--accent),#fb923c);color:white;font-size:1rem;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}#status{font-size:.9rem;margin:14px 0;white-space:pre-wrap}#status.error{color:#b91c1c}#status.success{color:#166534}.privacy{font-size:.78rem;color:var(--muted);margin-top:20px;text-align:center}.hidden{display:none!important}@media(max-width:600px){body{padding:12px}.card{padding:20px}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">🌊 Cap Nouméa</div>
+  <h1>Collecte de vos pièces</h1>
+  <p class="intro">Envoyez les documents demandés pour votre dossier. Vous pouvez sélectionner plusieurs fichiers pour une même pièce.</p>
+  <div class="notice">Formats acceptés : <b>PDF, JPG, PNG</b><br>Taille maximale : <b>3 Mo par fichier</b>.</div>
+  <p id="status">Vérification de votre lien…</p>
+  <div id="collection" class="hidden">
+    <p id="expiry" class="intro"></p>
+    <div id="documents"></div>
+    <div id="existingFiles" class="files hidden"></div>
+    <button id="uploadButton" type="button">Envoyer les fichiers</button>
+  </div>
+  <p class="privacy">Vos fichiers sont transmis de manière privée à Cap Nouméa et ne sont pas affichés publiquement.</p>
+</main>
+<script>
+"use strict";
+const SUPABASE_URL = "__SUPABASE_URL__";
+const SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+const SUPABASE_ENABLED = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("__") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("__");
+const MAX_FILE_SIZE = 3145728;
+const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params = new URLSearchParams(location.hash.replace(/^#/, ""));
+const token = params.get("token") || "";
+let collection = null;
+let uploading = false;
+
+async function rpc(fn, params) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: {apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json"},
+    body: JSON.stringify(params)
+  });
+  if (!response.ok) {
+    let message = "Service temporairement indisponible.";
+    try { const data = await response.json(); message = data.message || message; } catch(e) {}
+    throw new Error(message);
+  }
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
+}
+
+function setStatus(message, type = "") {
+  const status = $("#status");
+  status.textContent = message;
+  status.className = type;
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  return isNaN(date.getTime()) ? "" : date.toLocaleDateString("fr-FR");
+}
+
+function formatSize(bytes) {
+  return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} Mo` : `${Math.max(1, Math.round(bytes / 1024))} Ko`;
+}
+
+function fileType(file) {
+  if (file.type === "image/jpg") return "image/jpeg";
+  if (ALLOWED_TYPES.includes(file.type)) return file.type;
+  const extension = file.name.split(".").pop().toLowerCase();
+  if (extension === "pdf") return "application/pdf";
+  if (extension === "jpg" || extension === "jpeg") return "image/jpeg";
+  if (extension === "png") return "image/png";
+  return "";
+}
+
+async function hasValidSignature(file, type) {
+  const signatures = {
+    "application/pdf": [0x25, 0x50, 0x44, 0x46, 0x2d],
+    "image/jpeg": [0xff, 0xd8, 0xff],
+    "image/png": [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+  };
+  const signature = signatures[type];
+  if (!signature) return false;
+  const buffer = await file.slice(0, 8).arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  return signature.every((byte, index) => bytes[index] === byte);
+}
+
+function readAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+    reader.onerror = () => reject(new Error("Impossible de lire le fichier."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderCollection() {
+  const documents = Array.isArray(collection.documents) ? collection.documents : [];
+  const files = Array.isArray(collection.files) ? collection.files : [];
+  $("#expiry").textContent = collection.expires_at ? `Lien valable jusqu’au ${formatDate(collection.expires_at)}.` : "";
+  $("#documents").innerHTML = documents.length ? documents.map((doc, index) => `
+    <section class="document">
+      <h2>${esc(doc.label || "Pièce demandée")}</h2>
+      ${doc.detail ? `<p>${esc(doc.detail)}</p>` : ""}
+      <input id="file-${index}" type="file" data-document-id="${esc(doc.id)}" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple>
+      <small>PDF, JPG ou PNG — 3 Mo maximum par fichier.</small>
+    </section>
+  `).join("") : `<div class="document"><h2>Autre pièce ou justificatif</h2><p>Ajoutez le document demandé par Cap Nouméa.</p><input type="file" data-document-id="autre" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple><small>PDF, JPG ou PNG — 3 Mo maximum par fichier.</small></div>`;
+  const existing = $("#existingFiles");
+  if (files.length) {
+    existing.classList.remove("hidden");
+    existing.innerHTML = `<h2>✅ Fichiers déjà envoyés</h2><ul>${files.map(file => `<li>${esc(file.filename)} (${formatSize(file.size_bytes)}) — ${formatDate(file.created_at)}</li>`).join("")}</ul>`;
+  } else {
+    existing.classList.add("hidden");
+    existing.innerHTML = "";
+  }
+  $("#collection").classList.remove("hidden");
+}
+
+async function loadCollection() {
+  if (!SUPABASE_ENABLED) {
+    setStatus("La collecte en ligne n’est pas configurée. Contactez Cap Nouméa.", "error");
+    return;
+  }
+  if (!token) {
+    setStatus("Lien incomplet. Utilisez le lien complet envoyé par Cap Nouméa.", "error");
+    return;
+  }
+  setStatus("Vérification de votre lien…");
+  try {
+    collection = await rpc("get_client_collection", {p_token: token});
+    renderCollection();
+    setStatus("Sélectionnez vos fichiers ci-dessous.", "success");
+  } catch(e) {
+    $("#collection").classList.add("hidden");
+    setStatus("Lien invalide, expiré ou service temporairement indisponible. Contactez Cap Nouméa.", "error");
+  }
+}
+
+async function uploadFiles() {
+  if (!collection || uploading) return;
+  const jobs = [];
+  document.querySelectorAll("input[type=file][data-document-id]").forEach(input => {
+    Array.from(input.files).forEach(file => jobs.push({file, documentId: input.dataset.documentId}));
+  });
+  if (!jobs.length) {
+    setStatus("Sélectionnez au moins un fichier.", "error");
+    return;
+  }
+  for (const job of jobs) {
+    const type = fileType(job.file);
+    if (!type) {
+      setStatus(`${job.file.name} : format non autorisé. Utilisez PDF, JPG ou PNG.`, "error");
+      return;
+    }
+    if (job.file.size <= 0 || job.file.size > MAX_FILE_SIZE) {
+      setStatus(`${job.file.name} : fichier vide ou supérieur à 3 Mo.`, "error");
+      return;
+    }
+    if (!await hasValidSignature(job.file, type)) {
+      setStatus(`${job.file.name} : le contenu ne correspond pas au format déclaré.`, "error");
+      return;
+    }
+    job.type = type;
+  }
+  uploading = true;
+  $("#uploadButton").disabled = true;
+  let completed = 0;
+  try {
+    for (const job of jobs) {
+      setStatus(`Envoi de ${job.file.name} (${completed + 1}/${jobs.length})…`);
+      const content = await readAsBase64(job.file);
+      await rpc("upload_client_document", {
+        p_token: token,
+        p_document_id: job.documentId,
+        p_filename: job.file.name,
+        p_content_type: job.type,
+        p_content_base64: content
+      });
+      completed++;
+    }
+    document.querySelectorAll("input[type=file][data-document-id]").forEach(input => { input.value = ""; });
+    collection = await rpc("get_client_collection", {p_token: token});
+    renderCollection();
+    setStatus(`✅ ${completed} fichier(s) envoyé(s) avec succès.`, "success");
+  } catch(e) {
+    setStatus(`Envoi interrompu : ${e.message || "réessayez."}`, "error");
+    try {
+      collection = await rpc("get_client_collection", {p_token: token});
+      renderCollection();
+    } catch(refreshError) {}
+  } finally {
+    uploading = false;
+    $("#uploadButton").disabled = false;
+  }
+}
+
+$("#uploadButton").onclick = uploadFiles;
+loadCollection();
+</script>
+</body>
+</html>

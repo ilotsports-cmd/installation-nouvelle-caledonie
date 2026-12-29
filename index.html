@@ -1306,6 +1306,141 @@ async function deleteRemoteDossier(id) {
   await supabaseRpc("delete_dossier", { p_code: code, p_id: id });
 }
 
+const dossierFiles = {};
+const dossierFilesErrors = {};
+
+function fileSizeLabel(bytes) {
+  return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} Mo` : `${Math.max(1, Math.round(bytes / 1024))} Ko`;
+}
+
+function clientCollectionUrl(token) {
+  const base = new URL(window.location.href);
+  base.hash = "";
+  base.search = "";
+  if (base.pathname.endsWith(".html")) base.pathname = base.pathname.replace(/[^/]*$/, "");
+  else if (!base.pathname.endsWith("/")) base.pathname += "/";
+  const url = new URL("collect.html", base);
+  url.hash = `token=${encodeURIComponent(token)}`;
+  return url.toString();
+}
+
+async function loadDossierFiles(dossierId, showError = false) {
+  if (!SUPABASE_ENABLED || !isLoggedIn()) return;
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  try {
+    const result = await supabaseRpc("list_client_documents", { p_code: code, p_dossier_id: dossierId });
+    const previousFiles = dossierFiles[dossierId] || [];
+    const files = Array.isArray(result) ? result : [];
+    dossierFiles[dossierId] = files;
+    delete dossierFilesErrors[dossierId];
+    const dossier = db.dossiers.find(x => x.id === dossierId);
+    if (dossier) {
+      let changed = false;
+      const docs = ensureDocuments(dossier);
+      docs.forEach(item => {
+        if (item.statut === "non_concerne") return;
+        const hasFile = files.some(file => file.document_id === item.id);
+        const hadFile = previousFiles.some(file => file.document_id === item.id);
+        if (hasFile && item.statut !== "recu") {
+          item.statut = "recu";
+          changed = true;
+        } else if (!hasFile && hadFile && item.statut === "recu") {
+          item.statut = "a_preparer";
+          changed = true;
+        }
+      });
+      if (changed) save();
+    }
+  } catch(e) {
+    dossierFiles[dossierId] = [];
+    dossierFilesErrors[dossierId] = "Fichiers indisponibles.";
+    if (showError) alert("Impossible de charger les fichiers. Vérifiez que le schéma Supabase a été mis à jour.");
+  }
+  const list = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth);
+  const current = list[currentFicheIndex];
+  if (current && current.id === dossierId) renderFicheClient();
+}
+
+async function createClientCollectionLink(d) {
+  if (!SUPABASE_ENABLED) {
+    alert("La collecte en ligne n’est pas configurée.");
+    return;
+  }
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  try {
+    ensureDocuments(d);
+    await updateRemoteDossier(d);
+    const result = await supabaseRpc("create_client_collection", { p_code: code, p_dossier_id: d.id });
+    const data = Array.isArray(result) ? result[0] : result;
+    if (!data || !data.token) throw new Error("Réponse Supabase invalide.");
+    const link = clientCollectionUrl(data.token);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(link);
+      copied = true;
+    } catch(e) {}
+    if (!copied) window.prompt("Copiez le lien de collecte client :", link);
+    if (confirm("Lien de collecte créé. Voulez-vous l’envoyer par e-mail au client ?")) {
+      const s = encodeURIComponent("Vos pièces à envoyer — Cap Nouméa");
+      const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVous pouvez maintenant déposer vos pièces pour votre dossier via ce lien sécurisé :\n\n${link}\n\nLe lien est valable 7 jours. Formats acceptés : PDF, JPG, PNG — 3 Mo maximum par fichier.\n\nÀ très vite,\nNicolas Richette`);
+      window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
+    } else if (copied) {
+      alert("✅ Lien copié dans le presse-papiers.");
+    }
+  } catch(e) {
+    alert("Impossible de créer le lien de collecte. Vérifiez la configuration Supabase.");
+  }
+}
+
+async function downloadDossierFile(fileId) {
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  try {
+    const result = await supabaseRpc("download_client_document", { p_code: code, p_file_id: fileId });
+    const data = Array.isArray(result) ? result[0] : result;
+    if (!data || !data.content_base64) throw new Error("Fichier vide.");
+    const binary = atob(data.content_base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: data.content_type || "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = data.filename || "document";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch(e) {
+    alert("Téléchargement impossible. Réessayez.");
+  }
+}
+
+async function deleteDossierFile(fileId, dossierId) {
+  if (!confirm("Supprimer définitivement ce fichier ?")) return;
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  try {
+    await supabaseRpc("delete_client_document", { p_code: code, p_file_id: fileId });
+    const dossier = db.dossiers.find(x => x.id === dossierId);
+    const file = (dossierFiles[dossierId] || []).find(x => x.id === fileId);
+    if (dossier && file) {
+      const docs = ensureDocuments(dossier);
+      const item = docs.find(x => x.id === file.document_id);
+      const remaining = dossierFiles[dossierId].some(x => x.id !== fileId && x.document_id === file.document_id);
+      if (item && !remaining && item.statut === "recu") {
+        item.statut = "a_preparer";
+        save();
+      }
+    }
+    await loadDossierFiles(dossierId, true);
+  } catch(e) {
+    alert("Suppression impossible. Réessayez.");
+  }
+}
+
 $("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
 $("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
 
@@ -1774,6 +1909,7 @@ function showFicheClient(id) {
   currentFicheIndex = list.findIndex(d => d.id === id);
   if (currentFicheIndex === -1) return;
   renderFicheClient();
+  loadDossierFiles(id);
   $("#ficheClient").classList.remove("hidden");
   $("#ficheClient").scrollIntoView({ behavior: "smooth" });
 }
@@ -1785,6 +1921,7 @@ function renderFicheClient() {
   const si = STATUTS[d.statut] || STATUTS.nouveau;
   const documents = ensureDocuments(d);
   const documentsTraites = documents.filter(x => x.statut === "recu" || x.statut === "non_concerne").length;
+  const files = dossierFiles[d.id] || [];
   
   $("#ficheNom").innerHTML = `${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span>`;
   
@@ -1832,8 +1969,10 @@ function renderFicheClient() {
         <h4 style="color:var(--primary);margin:0">🗂️ Pièces & démarches</h4>
         <span style="font-size:0.8rem;color:var(--text-light)">${documentsTraites}/${documents.length} traitées</span>
       </div>
-      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px">Checklist standard — aucune copie de document n’est enregistrée.</p>
-      ${documents.map(item => `
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px">Les fichiers envoyés par le client sont stockés privément dans Supabase.</p>
+      ${documents.map(item => {
+        const itemFiles = files.filter(file => file.document_id === item.id);
+        return `
         <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <b style="font-size:0.9rem">${esc(item.label)}</b>
@@ -1843,12 +1982,24 @@ function renderFicheClient() {
           </div>
           ${item.detail ? `<p style="font-size:0.8rem;color:var(--text-light);margin:6px 0 0">${esc(item.detail)}</p>` : ""}
           ${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--accent);text-decoration:none;display:inline-block;margin-top:6px">Source officielle ↗</a>` : ""}
+          ${itemFiles.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${itemFiles.map(file => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;margin-top:4px">
+              <span>📎 ${esc(file.filename)} (${fileSizeLabel(file.size_bytes)})</span>
+              <span style="display:flex;gap:6px">
+                <button class="btn btn-outline btn-sm" data-download-file="${file.id}">Télécharger</button>
+                <button class="btn btn-outline btn-sm" data-delete-file="${file.id}" data-dossier="${d.id}" style="color:#dc2626">Supprimer</button>
+              </span>
+            </div>
+          `).join("")}</div>` : ""}
         </div>
-      `).join("")}
+      `;}).join("")}
       <div class="dossier-actions">
+        <button class="btn btn-accent btn-sm" data-collection-link="${d.id}">🔗 Lien de collecte client</button>
+        <button class="btn btn-outline btn-sm" data-refresh-files="${d.id}">🔄 Actualiser les fichiers</button>
         <button class="btn btn-accent btn-sm" data-fichedocs="${d.id}">📨 Envoyer la checklist</button>
         <button class="btn btn-outline btn-sm" data-docadd="${d.id}">+ Ajouter une pièce</button>
       </div>
+      ${dossierFilesErrors[d.id] ? `<p style="font-size:0.8rem;color:#b91c1c;margin-top:8px">${esc(dossierFilesErrors[d.id])}</p>` : ""}
     </div>
     <div class="dossier-actions">
       <select class="btn btn-outline btn-sm" data-fichestatus="${d.id}" style="width:auto">
@@ -1867,8 +2018,8 @@ function renderFicheClient() {
   $("#btnFichePrev").disabled = currentFicheIndex === 0;
   $("#btnFicheNext").disabled = currentFicheIndex === list.length - 1;
   
-  $("#btnFichePrev").onclick = () => { if (currentFicheIndex > 0) { currentFicheIndex--; renderFicheClient(); } };
-  $("#btnFicheNext").onclick = () => { if (currentFicheIndex < list.length - 1) { currentFicheIndex++; renderFicheClient(); } };
+  $("#btnFichePrev").onclick = () => { if (currentFicheIndex > 0) { currentFicheIndex--; renderFicheClient(); loadDossierFiles(list[currentFicheIndex].id); } };
+  $("#btnFicheNext").onclick = () => { if (currentFicheIndex < list.length - 1) { currentFicheIndex++; renderFicheClient(); loadDossierFiles(list[currentFicheIndex].id); } };
   $("#btnFicheClose").onclick = () => { $("#ficheClient").classList.add("hidden"); currentFicheIndex = -1; };
   
   $("[data-fichestatus]").onchange = async function() {
@@ -1901,6 +2052,12 @@ function renderFicheClient() {
     save(); renderAdmin(); renderFicheClient();
     try { await updateRemoteDossier(dossier); } catch(e) { alert("Pièce ajoutée localement, mais synchronisation impossible."); }
   };
+  const collectionButton = $("[data-collection-link]");
+  if (collectionButton) collectionButton.onclick = () => createClientCollectionLink(d);
+  const refreshFilesButton = $("[data-refresh-files]");
+  if (refreshFilesButton) refreshFilesButton.onclick = () => loadDossierFiles(d.id, true);
+  $$("[data-download-file]").forEach(b => b.onclick = () => downloadDossierFile(b.dataset.downloadFile));
+  $$("[data-delete-file]").forEach(b => b.onclick = () => deleteDossierFile(b.dataset.deleteFile, b.dataset.dossier));
   const docSendButton = $("[data-fichedocs]");
   if (docSendButton) docSendButton.onclick = () => {
     const docs = ensureDocuments(d).filter(x => x.statut !== "non_concerne");
