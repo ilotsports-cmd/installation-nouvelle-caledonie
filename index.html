@@ -650,6 +650,100 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
+  <section id="b2b-form-section" style="background:linear-gradient(135deg,#0a1f3a 0%,#1a3a5c 100%);color:white;padding:64px 0">
+    <div class="wrap">
+      <div class="section-header animate-fade-up" style="text-align:center">
+        <span class="eyebrow" style="color:var(--accent-2)">Espace entreprises & collectivités</span>
+        <h2 style="color:white">Demande B2B — Installation de vos équipes</h2>
+        <p style="color:rgba(255,255,255,0.7)">Entreprises, associations, collectivités : décrivez vos besoins pour une installation en groupe.</p>
+      </div>
+      <div style="max-width:700px;margin:0 auto;background:white;border-radius:24px;padding:32px;color:var(--text);box-shadow:var(--shadow-2xl)">
+        <form id="b2bForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b2b_organisation">Nom de l'organisation *</label>
+              <input type="text" id="b2b_organisation" name="b2b_organisation" required placeholder="Ex: Société ABC, Association XYZ, Mairie de...">
+            </div>
+            <div class="form-group">
+              <label for="b2b_type">Type d'organisation *</label>
+              <select id="b2b_type" name="b2b_type" required>
+                <option value="entreprise">🏢 Entreprise</option>
+                <option value="association">🤝 Association</option>
+                <option value="collectivite">🏛️ Collectivité</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b2b_contact">Nom du contact *</label>
+              <input type="text" id="b2b_contact" name="b2b_contact" required placeholder="Prénom Nom">
+            </div>
+            <div class="form-group">
+              <label for="b2b_email">Email professionnel *</label>
+              <input type="email" id="b2b_email" name="b2b_email" required placeholder="contact@entreprise.nc">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b2b_tel">Téléphone *</label>
+              <input type="tel" id="b2b_tel" name="b2b_tel" required placeholder="+687 12 34 56">
+            </div>
+            <div class="form-group">
+              <label for="b2b_nombre">Nombre de personnes à installer *</label>
+              <input type="number" id="b2b_nombre" name="b2b_nombre" required min="1" max="500" placeholder="Ex: 5">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="b2b_date">Date d'arrivée envisagée *</label>
+            <input type="date" id="b2b_date" name="b2b_date" required>
+          </div>
+          <div class="form-group">
+            <label>Besoins en logement *</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_logement_court"> 🏨 Logement temporaire (1-4 semaines)</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_logement_long"> 🏠 Logement long terme (plusieurs mois)</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_logement_groupe"> 👥 Logement en groupe (plusieurs personnes ensemble)</label>
+          </div>
+          <div class="form-group">
+            <label>Besoins en transport & véhicule *</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_transfert"> ✈️ Transfert aéroport (groupe)</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_vehicules"> 🚗 Location de véhicules (plusieurs)</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_navette"> 🚐 Navette régulière aéroport</label>
+          </div>
+          <div class="form-group">
+            <label>Besoins en services *</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_banque"> 🏦 Ouverture de comptes bancaires (groupe)</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_cafat"> 🏥 Démarches CAFAT</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_scolaire"> 🎓 Inscription scolaire des enfants</label>
+            <label class="checkbox-item"><input type="checkbox" name="b2b_accompagnement"> 🛟 Accompagnement sur place (plusieurs jours)</label>
+          </div>
+          <div class="form-group">
+            <label for="b2b_qui_paie">Qui prend en charge les coûts ? *</label>
+            <select id="b2b_qui_paie" name="b2b_qui_paie" required>
+              <option value="entreprise">🏢 L'entreprise / l'organisation</option>
+              <option value="salarie">👤 Le salarié / l'individu</option>
+              <option value="mixte">🤝 Mixte (entreprise + salarié)</option>
+              <option value="a_definir">❓ À définir ensemble</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="b2b_budget">Budget global envisagé (XPF)</label>
+            <input type="number" id="b2b_budget" name="b2b_budget" step="10000" placeholder="Ex: 500000">
+          </div>
+          <div class="form-group">
+            <label for="b2b_notes">Précisions (contexte, contraintes, attentes...)</label>
+            <textarea id="b2b_notes" name="b2b_notes" rows="3" placeholder="Décrivez votre contexte et vos attentes..."></textarea>
+          </div>
+          <label class="checkbox-item">
+            <input type="checkbox" required>
+            J'accepte d'être recontacté par un conseiller professionnel.
+          </label>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">Envoyer ma demande B2B →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section id="partner-form-section" style="background:linear-gradient(135deg,#1a3a5c 0%,#0a1f3a 100%);color:white;padding:64px 0">
     <div class="wrap">
       <div class="section-header animate-fade-up" style="text-align:center">
@@ -757,6 +851,13 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   </div>
 
   <div class="dashboard-stats" id="dashboardStats"></div>
+
+  <details class="admin-section" open>
+    <summary>🏢 Demandes B2B (entreprises & collectivités)</summary>
+    <div class="section-content">
+      <div id="b2bList"></div>
+    </div>
+  </details>
 
   <details class="admin-section" open>
     <summary>📨 Propositions reçues des prestataires</summary>
@@ -929,7 +1030,7 @@ function undo() {
   save(); renderAdmin(); alert("Action annulée.");
 }
 
-let db = { dossiers: [], partenaires: [], propositions: [], email: "" };
+let db = { dossiers: [], partenaires: [], propositions: [], b2b: [], email: "" };
 try {
   const saved = localStorage.getItem(KEY);
   if (saved) { db = JSON.parse(saved); DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
@@ -979,6 +1080,42 @@ $("#partnerOfferForm").onsubmit = function(e) {
   save();
   this.reset();
   alert("✅ Proposition envoyée ! Elle est maintenant visible dans votre back-office.");
+};
+
+$("#b2bForm").onsubmit = function(e) {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(this));
+  const demande = {
+    id: uid(),
+    organisation: v.b2b_organisation,
+    type: v.b2b_type,
+    contact: v.b2b_contact,
+    email: v.b2b_email,
+    tel: v.b2b_tel,
+    nombre: parseInt(v.b2b_nombre) || 1,
+    date: v.b2b_date,
+    besoins: {
+      logement_court: !!v.b2b_logement_court,
+      logement_long: !!v.b2b_logement_long,
+      logement_groupe: !!v.b2b_logement_groupe,
+      transfert: !!v.b2b_transfert,
+      vehicules: !!v.b2b_vehicules,
+      navette: !!v.b2b_navette,
+      banque: !!v.b2b_banque,
+      cafat: !!v.b2b_cafat,
+      scolaire: !!v.b2b_scolaire,
+      accompagnement: !!v.b2b_accompagnement
+    },
+    qui_paie: v.b2b_qui_paie,
+    budget: parseInt(v.b2b_budget) || 0,
+    notes: v.b2b_notes || "",
+    statut: "nouvelle",
+    createdAt: jour()
+  };
+  db.b2b.push(demande);
+  save();
+  this.reset();
+  alert("✅ Demande B2B envoyée ! Elle est maintenant visible dans votre back-office.");
 };
 
 let currentMonth = moisDe(jour());
@@ -1211,8 +1348,67 @@ function renderPropositions() {
   });
 }
 
+function renderB2B() {
+  const list = db.b2b || [];
+  $("#b2bList").innerHTML = list.length ? list.map(d => {
+    const typeLabels = { entreprise: "🏢 Entreprise", association: "🤝 Association", collectivite: "🏛️ Collectivité", autre: "Autre" };
+    const quiLabels = { entreprise: "L'entreprise paie", salarie: "Le salarié paie", mixte: "Mixte", a_definir: "À définir" };
+    const besoins = [];
+    if (d.besoins.logement_court) besoins.push("Logement court");
+    if (d.besoins.logement_long) besoins.push("Logement long");
+    if (d.besoins.logement_groupe) besoins.push("Logement groupe");
+    if (d.besoins.transfert) besoins.push("Transfert");
+    if (d.besoins.vehicules) besoins.push("Véhicules");
+    if (d.besoins.navette) besoins.push("Navette");
+    if (d.besoins.banque) besoins.push("Banque");
+    if (d.besoins.cafat) besoins.push("CAFAT");
+    if (d.besoins.scolaire) besoins.push("Scolaire");
+    if (d.besoins.accompagnement) besoins.push("Accompagnement");
+    return `<div class="dossier-card" style="border-left-color:var(--primary)">
+      <div class="dossier-header">
+        <h4>${esc(d.organisation)} <span class="pack-badge">${typeLabels[d.type] || d.type}</span></h4>
+        <div class="dossier-meta">${esc(d.contact)} · ${esc(d.email)} · ${esc(d.tel)} · ${d.nombre} personne(s) · ${fr(d.date)}</div>
+      </div>
+      <div style="font-size:0.85rem;margin-bottom:8px">
+        <b>Qui paie :</b> ${quiLabels[d.qui_paie] || d.qui_paie}
+        ${d.budget ? ` · <b>Budget :</b> ${d.budget.toLocaleString()} XPF` : ""}
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:8px"><b>Besoins :</b> ${besoins.join(" · ") || "Non précisé"}</p>
+      ${d.notes ? `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px"><b>Notes :</b> ${esc(d.notes)}</p>` : ""}
+      <div class="dossier-actions">
+        <select class="btn btn-outline btn-sm" data-b2bstatut="${d.id}" style="width:auto">
+          <option value="nouvelle" ${d.statut==="nouvelle"?"selected":""}>Nouvelle</option>
+          <option value="contactee" ${d.statut==="contactee"?"selected":""}>Contactée</option>
+          <option value="devis" ${d.statut==="devis"?"selected":""}>Devis envoyé</option>
+          <option value="terminee" ${d.statut==="terminee"?"selected":""}>Terminée</option>
+        </select>
+        <button class="btn btn-accent btn-sm" data-b2bcontact="${d.id}">✉️ Contacter</button>
+        <button class="btn btn-outline btn-sm" data-b2bdel="${d.id}" style="color:#dc2626">✕</button>
+      </div>
+    </div>`;
+  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:16px">Aucune demande B2B pour le moment.</p>`;
+  
+  $$("[data-b2bstatut]").forEach(s => s.onchange = () => {
+    const d = db.b2b.find(x => x.id === s.dataset.b2bstatut);
+    if (d) { d.statut = s.value; save(); renderAdmin(); }
+  });
+  $$("[data-b2bcontact]").forEach(b => b.onclick = () => {
+    const d = db.b2b.find(x => x.id === b.dataset.b2bcontact);
+    if (!d) return;
+    const s = encodeURIComponent(`Votre demande B2B — Accueil Nouméa`);
+    const body = encodeURIComponent(`Bonjour ${d.contact},\n\nNous avons bien reçu votre demande pour ${d.nombre} personne(s) avec une arrivée le ${fr(d.date)}.\n\nNous revenons vers vous sous 24h avec une proposition personnalisée.\n\nÀ très vite,\nNicolas Richette`);
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
+  });
+  $$("[data-b2bdel]").forEach(b => b.onclick = () => {
+    if (confirm("Supprimer cette demande B2B ?")) {
+      db.b2b = db.b2b.filter(x => x.id !== b.dataset.b2bdel);
+      save(); renderAdmin();
+    }
+  });
+}
+
 function renderAdmin() {
-  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions();
+  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderB2B();
   $("#monEmail").value = db.email || "";
 }
 
