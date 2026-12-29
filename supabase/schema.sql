@@ -1,4 +1,5 @@
-create extension if not exists pgcrypto;
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.app_secrets (
   id boolean primary key default true,
@@ -25,7 +26,7 @@ set search_path = public
 as $$
   select exists (
     select 1 from public.app_secrets
-    where id = true and code_hash = crypt(coalesce(p_code, ''), code_hash)
+    where id = true and code_hash = extensions.crypt(coalesce(p_code, ''), code_hash)
   );
 $$;
 
@@ -43,7 +44,7 @@ begin
     raise exception 'Le code administrateur est déjà configuré.';
   end if;
   insert into public.app_secrets(id, code_hash)
-  values (true, crypt(p_code, gen_salt('bf')));
+  values (true, extensions.crypt(p_code, extensions.gen_salt('bf')));
 end;
 $$;
 
@@ -136,7 +137,7 @@ begin
     raise exception 'Le nouveau code doit contenir au moins 8 caractères.';
   end if;
   update public.app_secrets
-  set code_hash = crypt(p_new_code, gen_salt('bf'))
+  set code_hash = extensions.crypt(p_new_code, extensions.gen_salt('bf'))
   where id = true;
 end;
 $$;
@@ -200,8 +201,8 @@ begin
   if not exists (select 1 from public.dossiers d where d.id = p_dossier_id) then
     raise exception 'Dossier introuvable.';
   end if;
-  v_token := encode(gen_random_bytes(32), 'hex');
-  v_hash := encode(digest(convert_to(v_token, 'UTF8'), 'sha256'), 'hex');
+  v_token := encode(extensions.gen_random_bytes(32), 'hex');
+  v_hash := encode(extensions.digest(convert_to(v_token, 'UTF8'), 'sha256'), 'hex');
   v_expires := now() + interval '7 days';
   delete from public.client_collection_tokens where dossier_id = p_dossier_id;
   insert into public.client_collection_tokens(token_hash, dossier_id, expires_at)
@@ -226,7 +227,7 @@ begin
   if p_token is null or length(p_token) < 32 then
     raise exception 'Lien invalide ou expiré.';
   end if;
-  v_hash := encode(digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
+  v_hash := encode(extensions.digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
   select c.dossier_id, c.expires_at
   into v_dossier_id, v_expires
   from public.client_collection_tokens c
@@ -288,7 +289,7 @@ begin
   if p_token is null or length(p_token) < 32 then
     raise exception 'Lien invalide ou expiré.';
   end if;
-  v_hash := encode(digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
+  v_hash := encode(extensions.digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
   select c.dossier_id into v_dossier_id
   from public.client_collection_tokens c
   where c.token_hash = v_hash and c.expires_at > now();
