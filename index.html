@@ -472,7 +472,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         <div style="background:#f0f9ff;border-radius:12px;padding:16px;margin-bottom:20px">
           <p style="font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:8px">📋 Tarifs options (1er mois) :</p>
           <div style="font-size:0.8rem;color:var(--text-light);line-height:1.6">
-            🏨 Studio : dès 150 000 XPF · T2 : dès 200 000 XPF · T3 : dès 275 000 XPF<br>
+            🏨 Studio : dès 150 000 XPF · T2 : dès 200 000 XPF · T3 : dès 275 000 XPF · T4+ : dès 350 000 XPF<br>
             🏨 Hôtel temporaire : dès 215 000 XPF<br>
             🚗 Citadine : dès 110 000 XPF · SUV : dès 230 000 XPF<br>
             ✈️ Navette aéroport : dès 5 000 XPF · 📱 SIM : dès 10 000 XPF<br>
@@ -600,8 +600,9 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <select name="logement_type" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
                 <option value="">Type de logement...</option>
                 <option value="studio">Studio / T1 — dès 150 000 XPF/mois</option>
-                <option value="t2">T2 (2 pièces) — dès 200 000 XPF/mois</option>
-                <option value="t3">T3 (3 pièces) — dès 275 000 XPF/mois</option>
+                <option value="t2">T2 (1 chambre) — dès 200 000 XPF/mois</option>
+                <option value="t3">T3 (2 chambres) — dès 275 000 XPF/mois</option>
+                <option value="t4">T4+ (3 chambres et +) — dès 350 000 XPF/mois</option>
                 <option value="hotel">Hôtel temporaire (1 mois) — dès 215 000 XPF</option>
               </select>
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+20 000 XPF/mois)</label>
@@ -1412,7 +1413,7 @@ function generateDevis(d) {
   if (d.opt_logement) {
     let desc = "🏨 Logement";
     let prix = 0;
-    const typesMap = { studio: "logement_studio", t2: "logement_t2", t3: "logement_t3", hotel: "logement_hotel" };
+    const typesMap = { studio: "logement_studio", t2: "logement_t2", t3: "logement_t3", t4: "logement_t4", hotel: "logement_hotel" };
     if (d.logement_type && typesMap[d.logement_type]) {
       prix = PRIX_OPTIONS[typesMap[d.logement_type]];
       desc += ` (${d.logement_type === "hotel" ? "Hôtel temporaire" : d.logement_type.toUpperCase()})`;
@@ -1763,6 +1764,7 @@ const PRIX_OPTIONS = {
   logement_studio: 150000,
   logement_t2: 200000,
   logement_t3: 275000,
+  logement_t4: 350000,
   logement_hotel: 215000,
   vehicule_citadine: 110000,
   vehicule_compacte: 130000,
@@ -1792,7 +1794,7 @@ function updateRecap() {
     let l = "🏨 Logement";
     let prixLogement = 0;
     if (v.logement_type) {
-      const types = { studio: "logement_studio", t2: "logement_t2", t3: "logement_t3", hotel: "logement_hotel" };
+      const types = { studio: "logement_studio", t2: "logement_t2", t3: "logement_t3", t4: "logement_t4", hotel: "logement_hotel" };
       const key = types[v.logement_type];
       if (key) {
         prixLogement = PRIX_OPTIONS[key];
