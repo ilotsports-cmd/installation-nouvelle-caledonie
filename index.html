@@ -679,13 +679,21 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="po_mois1">Tarif 1er mois (XPF) *</label>
+              <label for="po_mois1">Tarif premier mois (XPF) *</label>
               <input type="number" id="po_mois1" name="po_mois1" required step="1000" placeholder="150000">
+              <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">Montant facturé au client pour le premier mois.</p>
             </div>
             <div class="form-group">
-              <label for="po_mois2">Tarif 2e mois (XPF) *</label>
+              <label for="po_mois2">Tarif second mois (XPF) *</label>
               <input type="number" id="po_mois2" name="po_mois2" required step="1000" placeholder="140000">
+              <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">Tarif appliqué si le client renouvelle.</p>
             </div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="po_commission" checked>
+              <span>Partenariat préférentiel : je propose à mes clients un tarif avantageux sur le second mois en contrepartie d'une commission convenue.</span>
+            </label>
           </div>
           <div class="form-group">
             <label for="po_details">Détails de l'offre *</label>
@@ -700,12 +708,6 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <label for="po_periode_fin">Période de disponibilité (fin) *</label>
               <input type="date" id="po_periode_fin" name="po_periode_fin" required>
             </div>
-          </div>
-          <div class="form-group">
-            <label class="checkbox-item">
-              <input type="checkbox" name="po_commission" checked>
-              J'accepte de verser une commission de 10-15% sur le 2e mois de réservation.
-            </label>
           </div>
           <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">Envoyer ma proposition →</button>
         </form>
