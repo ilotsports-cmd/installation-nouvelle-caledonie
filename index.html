@@ -528,7 +528,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
-  <section id="b2b-form-section" style="background:linear-gradient(135deg,#0a1f3a 0%,#1a3a5c 100%);color:white;padding:64px 0">
+  <section id="contact" class="form-section" style="background:linear-gradient(135deg,#0a1f3a 0%,#1a3a5c 100%);color:white;padding:64px 0">
     <div class="wrap">
       <div class="form-info animate-fade-left">
         <span class="eyebrow" style="color:var(--accent-2);font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Contact</span>
@@ -1022,7 +1022,6 @@ $("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); 
 $("#btn-back").onclick = showSite;
 $("#btnUndo").onclick = undo;
 $("#btn-admin-footer").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
-$("#btnPartnerContact").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
 
 $("#btnCopyEmail").onclick = function() {
