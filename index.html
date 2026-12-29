@@ -901,11 +901,10 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 <div id="admin" class="wrap">
   <div class="admin-header">
     <div>
-      <h2>📊 Tableau de bord</h2>
+      <h2>📊 Mes clients</h2>
       <span class="user-badge">Nicolas Richette</span>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-outline btn-sm" id="btnUndo">↶ Annuler</button>
       <button class="btn btn-outline btn-sm" id="btnLogout">↪ Quitter</button>
       <button class="btn btn-outline btn-sm" id="btn-back">← Site</button>
     </div>
@@ -1076,7 +1075,6 @@ $("#loginCode").onkeypress = function(e) { if (e.key === "Enter") $("#btnLogin")
 $("#btnLoginBack").onclick = function(e) { e.preventDefault(); showSite(); };
 $("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); showSite(); };
 $("#btn-back").onclick = showSite;
-$("#btnUndo").onclick = undo;
 $("#btn-admin-footer").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
 $("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
 
@@ -1326,17 +1324,14 @@ function renderDossiers() {
       ${d.budget ? `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">💰 Budget logement : ${esc(d.budget)} XPF/mois</p>` : ""}
       ${d.notes ? `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">📝 ${esc(d.notes)}</p>` : ""}
       <div class="dossier-actions">
-        <button class="btn btn-primary btn-sm" data-fiche="${d.id}">📋 Fiche client</button>
+        <button class="btn btn-primary btn-sm" data-fiche="${d.id}">📋 Fiche</button>
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
           <option value="nouveau" ${d.statut==="nouveau"?"selected":""}>Nouveau</option>
           <option value="contacte" ${d.statut==="contacte"?"selected":""}>Contacté</option>
           <option value="en-cours" ${d.statut==="en-cours"?"selected":""}>En cours</option>
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
-        <button class="btn btn-outline btn-sm" data-edit="${d.id}">✏️</button>
         <button class="btn btn-accent btn-sm" data-devis="${d.id}">📄 Devis</button>
-        <button class="btn btn-accent btn-sm" data-propose="${d.id}">📨</button>
-        <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️</button>
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">✕</button>
       </div>
     </div>`;
