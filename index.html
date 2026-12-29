@@ -425,7 +425,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="wrap">
     <div class="logo"><span class="wave">🌊</span> Cap Nouméa</div>
     <div class="nav-actions">
-      <a href="#packs">Packs</a>
+      <a href="#forfait">Forfait</a>
       <a href="#comment">Comment</a>
       <a href="#professionals">Professionnels</a>
       <a href="#contact" id="nav-contact" style="background:var(--accent);padding:8px 16px;border-radius:50px;color:white;font-weight:600;">Demander</a>
@@ -448,56 +448,29 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </header>
 
-  <section id="packs">
+  <section id="forfait">
     <div class="wrap">
       <div class="section-header animate-fade-up">
-        <span class="eyebrow">Vos options</span>
-        <h2>Choisissez votre sérénité</h2>
-        <p>Le tarif s'adapte à vos besoins. Devis personnalisé gratuit.</p>
+        <span class="eyebrow">Votre offre</span>
+        <h2>Un service sur mesure</h2>
+        <p>Prix de base + options selon vos besoins. Le total s'affiche en direct.</p>
       </div>
-      <div class="packs-grid">
-        <div class="pack-card animate-fade-up delay-1">
-          <div class="pack-icon">📋</div>
-          <h3>Essentiel</h3>
-          <p class="pack-sub">Pour arriver préparé, sans stress</p>
-          <div class="price">dès 80 000<small>XPF</small></div>
-          <ul>
-            <li>Mise en relation logements & loueurs</li>
-            <li>Email de préparation personnalisé</li>
-            <li>Dossier bancaire + contacts CAFAT</li>
-            <li class="na">Logement réservé</li>
-            <li class="na">Accompagnement sur place</li>
-          </ul>
-          <button class="btn-pack" onclick="selectPack('essentiel')">Choisir</button>
+      <div style="max-width:600px;margin:0 auto;background:white;border-radius:24px;padding:32px;box-shadow:var(--shadow-lg);border:1px solid var(--border)">
+        <div style="text-align:center;margin-bottom:24px">
+          <div style="font-size:3rem;margin-bottom:12px">🌟</div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--primary);font-size:1.5rem;margin-bottom:8px">Pack Sérénité</h3>
+          <p style="color:var(--text-light);font-size:0.95rem">Accompagnement complet de A à Z</p>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--accent);margin:16px 0">dès 80 000<small style="font-size:1rem;color:var(--text-light);font-weight:500;display:block">XPF</small></div>
         </div>
-        <div class="pack-card featured animate-fade-up delay-2">
-          <div class="pack-icon">🏆</div>
-          <h3>Confort</h3>
-          <p class="pack-sub">Tout est organisé pour vous</p>
-          <div class="price">dès 180 000<small>XPF</small></div>
-          <ul>
-            <li><b>Tout l'Essentiel</b></li>
-            <li><b>Logement 1 mois réservé</b></li>
-            <li><b>Véhicule réservé</b></li>
-            <li><b>Accueil à l'aéroport</b></li>
-            <li><b>Suivi personnalisé</b></li>
-          </ul>
-          <button class="btn-pack" onclick="selectPack('confort')">Choisir</button>
-        </div>
-        <div class="pack-card animate-fade-up delay-3">
-          <div class="pack-icon">👑</div>
-          <h3>Premium</h3>
-          <p class="pack-sub">La sérénité totale</p>
-          <div class="price">dès 300 000<small>XPF</small></div>
-          <ul>
-            <li><b>Tout le Confort</b></li>
-            <li><b>Transfert premium aéroport</b></li>
-            <li><b>Accompagnement 1 semaine</b></li>
-            <li><b>Suivi hebdo 1 mois</b></li>
-            <li><b>Tarif sur mesure</b></li>
-          </ul>
-          <button class="btn-pack" onclick="selectPack('premium')">Choisir</button>
-        </div>
+        <ul style="list-style:none;margin-bottom:20px">
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Appel de préparation</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Mise en relation avec professionnels agréés</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Dossier bancaire + contacts CAFAT</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Email de préparation personnalisé</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Un seul contact pour tout</li>
+        </ul>
+        <p style="text-align:center;color:var(--text-light);font-size:0.85rem">Cochez vos options ci-dessous pour voir le prix total se calculer en direct.</p>
+        <a href="#contact" style="display:block;text-align:center;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700;text-decoration:none;margin-top:16px">Faire ma demande →</a>
       </div>
     </div>
   </section>
@@ -584,14 +557,6 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
       </div>
       <div class="form-card animate-fade-right">
         <form id="contactForm">
-          <div class="form-group">
-            <label for="pack">Pack souhaité</label>
-            <select id="pack" name="pack">
-              <option value="essentiel">Essentiel — dès 80 000 XPF</option>
-              <option value="confort" selected>Confort — dès 180 000 XPF</option>
-              <option value="premium">Premium — dès 300 000 XPF</option>
-            </select>
-          </div>
           <div class="form-row">
             <div class="form-group">
               <label for="nom">Nom *</label>
@@ -1049,11 +1014,6 @@ const parseDate = (d) => { if (!d) return null; try { const p = d.split("-").map
 const moisLabel = (ym) => { const [y,m] = ym.split("-"); const noms = ["jan","fév","mar","avr","mai","jui","jll","aoû","sep","oct","nov","déc"]; return noms[parseInt(m)-1] + " " + y; };
 const moisDe = (d) => d ? d.slice(0,7) : jour().slice(0,7);
 
-const PACKS = {
-  essentiel: { nom: "Essentiel", prix: "dès 80 000 XPF" },
-  confort: { nom: "Confort", prix: "dès 180 000 XPF" },
-  premium: { nom: "Premium", prix: "dès 300 000 XPF" }
-};
 const STATUTS = {
   nouveau: { label: "Nouveau", next: "Contacter le client" },
   contacte: { label: "Contacté", next: "Coordonner les partenaires" },
@@ -1069,8 +1029,6 @@ const DEFAULT_PARTNERS = [
   { id: "p5", nom: "Transporteur A", email: "transpo@exemple.nc", type: "navette", agre: true },
   { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true }
 ];
-
-window.selectPack = function(pack) { $("#pack").value = pack; $("#contact").scrollIntoView({ behavior: "smooth" }); };
 
 function getCode() { return localStorage.getItem(CODE_KEY) || DEFAULT_CODE; }
 function isLoggedIn() { return sessionStorage.getItem("admin_auth") === "true"; }
@@ -1139,7 +1097,7 @@ $("#contactForm").onsubmit = function(e) {
   const dossier = {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
-    quartier: v.quartier || "", pack: v.pack || "confort",
+    quartier: v.quartier || "",
     opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
     logement_type: v.logement_type || "", logement_cuisine: !!v.logement_cuisine, logement_meuble: !!v.logement_meuble, logement_2mois: !!v.logement_2mois,
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
@@ -1231,13 +1189,11 @@ function renderStats() {
 
 function renderCA() {
   const totalCA = db.dossiers.reduce((sum, d) => {
-    const p = PACKS[d.pack] || PACKS.confort;
-    return sum + (parseInt(p.prix.replace(/[^0-9]/g, "")) || 0);
+    return sum + PRIX_BASE;
   }, 0);
   const caMois = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth)
     .reduce((sum, d) => {
-      const p = PACKS[d.pack] || PACKS.confort;
-      return sum + (parseInt(p.prix.replace(/[^0-9]/g, "")) || 0);
+      return sum + PRIX_BASE;
     }, 0);
   const nbResa = db.dossiers.filter(d => d.statut !== "nouveau").length;
   const nbTermine = db.dossiers.filter(d => d.statut === "termine").length;
@@ -1279,16 +1235,15 @@ function renderRenewals() {
     a.setMonth(a.getMonth() + 1);
     const j = Math.ceil((a - new Date()) / 86400000);
     return `<div class="dossier-card" style="border-left-color:var(--accent)">
-      <h4>${esc(d.nom)} <span class="pack-badge">${(PACKS[d.pack]||PACKS.confort).nom}</span></h4>
+      <h4>${esc(d.nom)}</h4>
       <div class="dossier-meta">Fin 1er mois : ${fr(a.toISOString().slice(0,10))} · ${j} j restants</div>
       <div class="dossier-actions"><button class="btn btn-accent btn-sm" data-renew="${d.id}">🔄 Renouveler</button></div>
     </div>`;
   }).join("") : `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun renouvellement.</p>`;
   $$("[data-renew]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.renew);
-    const p = PACKS[d.pack] || PACKS.confort;
-    const s = encodeURIComponent(`Renouvellement — Pack ${p.nom}`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre 1er mois se termine bientôt. Souhaitez-vous renouveler pour le 2e mois au tarif préférentiel ?\n\nÀ très vite,\nNicolas`);
+    const s = encodeURIComponent(`Renouvellement — 2e mois`);
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre 1er mois se termine bientôt. Souhaitez-vous renouveler pour le 2e mois ?\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
 }
@@ -1299,7 +1254,6 @@ function renderDossiers() {
   list.sort((a, b) => (ordre[a.statut]||0) - (ordre[b.statut]||0));
   $("#dossiersList").innerHTML = list.length ? list.map(d => {
     const si = STATUTS[d.statut] || STATUTS.nouveau;
-    const pi = PACKS[d.pack] || PACKS.confort;
     
     // Construire la liste des besoins en texte clair
     const besoins = [];
@@ -1325,7 +1279,7 @@ function renderDossiers() {
       <div class="dossier-header">
         <div>
           <h4>${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span></h4>
-          <div class="dossier-meta">${pi.nom} · Arrivée ${fr(d.arrivee)} · ${esc(d.foyer)} pers. ${d.quartier ? "· 📍 " + esc(d.quartier) : ""}</div>
+          <div class="dossier-meta">Arrivée ${fr(d.arrivee)} · ${esc(d.foyer)} pers. ${d.quartier ? "· 📍 " + esc(d.quartier) : ""}</div>
         </div>
       </div>
       ${besoins.length ? `<div style="background:#f0f9ff;border-radius:8px;padding:12px;margin:12px 0">
@@ -1374,15 +1328,13 @@ function renderDossiers() {
     if (!type) return;
     const detail = prompt("Détails :", "");
     if (detail === null) return;
-    const p = PACKS[d.pack] || PACKS.confort;
-    const s = encodeURIComponent(`Proposition — Pack ${p.nom}`);
+    const s = encodeURIComponent(`Proposition — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter ? Répondez "OUI" ou "NON".\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
   $$("[data-mail]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.mail);
-    const p = PACKS[d.pack] || PACKS.confort;
-    const s = encodeURIComponent(`Votre Pack ${p.nom}`);
+    const s = encodeURIComponent(`Votre demande — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
@@ -1443,11 +1395,10 @@ function renderPartners() {
 }
 
 function generateDevis(d) {
-  const p = PACKS[d.pack] || PACKS.confort;
-  const prixBase = parseInt(p.prix.replace(/[^0-9]/g, "")) || 0;
+  const prixBase = PRIX_BASE;
   
   const lignes = [];
-  lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Forfait ${p.nom}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prixBase.toLocaleString()} XPF</b></td></tr>`);
+  lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Pack Sérénité (forfait de service)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prixBase.toLocaleString()} XPF</b></td></tr>`);
   
   if (d.opt_logement) {
     let desc = "Logement";
@@ -1484,7 +1435,7 @@ function generateDevis(d) {
   </style></head><body>
     <div class="header">
       <h1>🌊 Cap Nouméa</h1>
-      <p>Devis personnalisé — Pack Sérénité</p>
+      <p>Devis personnalisé</p>
     </div>
     <div class="client-info">
       <h3>Informations client</h3>
@@ -1521,8 +1472,8 @@ function generateDevis(d) {
   URL.revokeObjectURL(url);
   
   // Proposer aussi l'envoi par email
-  const s = encodeURIComponent(`Votre devis — Pack ${p.nom}`);
-  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre devis personnalisé pour le Pack ${p.nom}.\n\nTotal forfait : ${prixBase.toLocaleString()} XPF\n\nNous vous recontactons sous 24h pour confirmer.\n\nÀ très vite,\nNicolas Richette`);
+  const s = encodeURIComponent(`Votre devis — Cap Nouméa`);
+  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre devis personnalisé.\n\nTotal forfait : ${prixBase.toLocaleString()} XPF\n\nNous vous recontactons sous 24h pour confirmer.\n\nÀ très vite,\nNicolas Richette`);
   if (confirm("Devis généré ! Voulez-vous aussi envoyer un email au client ?")) {
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   }
@@ -1544,7 +1495,6 @@ function renderFicheClient() {
   if (currentFicheIndex < 0 || currentFicheIndex >= list.length) return;
   const d = list[currentFicheIndex];
   const si = STATUTS[d.statut] || STATUTS.nouveau;
-  const pi = PACKS[d.pack] || PACKS.confort;
   
   $("#ficheNom").innerHTML = `${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span>`;
   
@@ -1571,7 +1521,7 @@ function renderFicheClient() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
       <div>
         <h4 style="color:var(--primary);margin-bottom:8px">📋 Informations</h4>
-        <p style="font-size:0.9rem;margin:4px 0"><b>Pack :</b> ${pi.nom} (${pi.prix})</p>
+        <p style="font-size:0.9rem;margin:4px 0"><b>Forfait :</b> Pack Sérénité (${PRIX_BASE.toLocaleString()} XPF)</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Arrivée :</b> ${fr(d.arrivee)}</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Personnes :</b> ${esc(d.foyer)}</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Téléphone :</b> ${esc(d.tel)}</p>
@@ -1616,12 +1566,12 @@ function renderFicheClient() {
     if (!type) return;
     const detail = prompt("Détails :", "");
     if (detail === null) return;
-    const s = encodeURIComponent(`Proposition — Pack ${pi.nom}`);
+    const s = encodeURIComponent(`Proposition — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter ? Répondez "OUI" ou "NON".\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   };
   $("[data-fichemail]").onclick = () => {
-    const s = encodeURIComponent(`Votre Pack ${pi.nom}`);
+    const s = encodeURIComponent(`Votre demande — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   };
@@ -1788,6 +1738,7 @@ $("#btnImport").onclick = () => $("#fileInput").click();
 $("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 // ========== RÉCAPITULATIF DYNAMIQUE ==========
+const PRIX_BASE = 80000;
 const PRIX_OPTIONS = {
   logement_1sem: 50000,
   logement_2mois: 80000,
@@ -1795,7 +1746,7 @@ const PRIX_OPTIONS = {
   vehicule_2mois: 90000,
   navette: 15000,
   sim: 10000,
-  banque: 0 // Inclus
+  banque: 0
 };
 
 function updateRecap() {
@@ -1804,15 +1755,9 @@ function updateRecap() {
   const v = Object.fromEntries(new FormData(form));
   const lines = [];
   
-  // Prix de base du pack
-  const packPrix = {
-    essentiel: 80000,
-    confort: 180000,
-    premium: 300000
-  };
-  let total = packPrix[v.pack] || 180000;
+  let total = PRIX_BASE;
   
-  lines.push(`<b>Pack :</b> ${(PACKS[v.pack]||PACKS.confort).nom}`);
+  lines.push(`<b>Forfait de base :</b> ${PRIX_BASE.toLocaleString()} XPF`);
   if (v.arrivee) lines.push(`<b>Arrivée :</b> ${fr(v.arrivee)}`);
   if (v.quartier) lines.push(`<b>Quartier :</b> ${esc(v.quartier)}`);
   
@@ -1837,12 +1782,10 @@ function updateRecap() {
   if (v.opt_banque) opts.push("🏦 Banque + CAFAT");
   if (v.opt_sim) { opts.push("📱 Carte SIM"); total += PRIX_OPTIONS.sim; }
   
-  if (opts.length) lines.push(`<b>Besoins :</b> ${opts.join(" · ")}`);
+  if (opts.length) lines.push(`<b>Options :</b> ${opts.join(" · ")}`);
   if (v.budget) lines.push(`<b>Budget logement :</b> ${v.budget} XPF/mois`);
   
   $("#recapContent").innerHTML = lines.join("<br>");
-  
-  // Afficher le prix total
   $("#prixTotalMontant").textContent = total.toLocaleString() + " XPF";
 }
 document.addEventListener("change", function(e) { if (e.target.closest("#contactForm")) updateRecap(); });
