@@ -388,8 +388,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 </nav>
 
 <div id="client">
-  <header class="hero">
-    <div class="wrap">
+  <header class="hero">    <div class="wrap">
       <div class="hero-content animate-fade-left">
         <h1>De l'aéroport à votre<br><span class="accent">nouveau chez-vous</span></h1>
         <p>Logement, véhicule, banque, transport. Nous organisons tout. Vous n'avez qu'un seul contact.</p>
@@ -651,6 +650,69 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
+  <section id="partner-form-section" style="background:linear-gradient(135deg,#1a3a5c 0%,#0a1f3a 100%);color:white;padding:64px 0">
+    <div class="wrap">
+      <div class="section-header animate-fade-up" style="text-align:center">
+        <span class="eyebrow" style="color:var(--accent-2)">Espace prestataire</span>
+        <h2 style="color:white">Faites vos propositions</h2>
+        <p style="color:rgba(255,255,255,0.7)">Proposez vos offres de logement, véhicules ou transports. Elles seront directement intégrées à mon back-office.</p>
+      </div>
+      <div style="max-width:600px;margin:0 auto;background:white;border-radius:24px;padding:32px;color:var(--text);box-shadow:var(--shadow-2xl)">
+        <form id="partnerOfferForm">
+          <div class="form-group">
+            <label for="po_nom">Nom de votre établissement *</label>
+            <input type="text" id="po_nom" name="po_nom" required placeholder="Ex: Hôtel Le Lagon">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="po_type">Type de prestation *</label>
+              <select id="po_type" name="po_type" required>
+                <option value="logement">🏨 Logement</option>
+                <option value="vehicule">🚗 Véhicule</option>
+                <option value="navette">✈️ Transport</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="po_contact">Votre email *</label>
+              <input type="email" id="po_contact" name="po_contact" required placeholder="contact@exemple.nc">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="po_mois1">Tarif 1er mois (XPF) *</label>
+              <input type="number" id="po_mois1" name="po_mois1" required step="1000" placeholder="150000">
+            </div>
+            <div class="form-group">
+              <label for="po_mois2">Tarif 2e mois (XPF) *</label>
+              <input type="number" id="po_mois2" name="po_mois2" required step="1000" placeholder="140000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="po_details">Détails de l'offre *</label>
+            <textarea id="po_details" name="po_details" rows="3" required placeholder="Description, prestations incluses, conditions..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="po_periode_debut">Période de disponibilité (début) *</label>
+              <input type="date" id="po_periode_debut" name="po_periode_debut" required>
+            </div>
+            <div class="form-group">
+              <label for="po_periode_fin">Période de disponibilité (fin) *</label>
+              <input type="date" id="po_periode_fin" name="po_periode_fin" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="po_commission" checked>
+              J'accepte de verser une commission de 10-15% sur le 2e mois de réservation.
+            </label>
+          </div>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">Envoyer ma proposition →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="conditions-section">
     <div class="wrap">
       <div class="section-header animate-fade-up">
@@ -693,6 +755,13 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   </div>
 
   <div class="dashboard-stats" id="dashboardStats"></div>
+
+  <details class="admin-section" open>
+    <summary>📨 Propositions reçues des prestataires</summary>
+    <div class="section-content">
+      <div id="propositionsList"></div>
+    </div>
+  </details>
 
   <details class="admin-section" open>
     <summary>💰 Suivi du chiffre d'affaires</summary>
@@ -858,7 +927,7 @@ function undo() {
   save(); renderAdmin(); alert("Action annulée.");
 }
 
-let db = { dossiers: [], partenaires: [], email: "" };
+let db = { dossiers: [], partenaires: [], propositions: [], email: "" };
 try {
   const saved = localStorage.getItem(KEY);
   if (saved) { db = JSON.parse(saved); DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
@@ -885,6 +954,29 @@ $("#contactForm").onsubmit = function(e) {
   pushHistory("add", dossier);
   save(); this.reset();
   alert("✅ Demande envoyée ! Nous vous recontactons sous 24h.");
+};
+
+$("#partnerOfferForm").onsubmit = function(e) {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(this));
+  const proposition = {
+    id: uid(),
+    nom: v.po_nom,
+    type: v.po_type,
+    contact: v.po_contact,
+    mois1: parseInt(v.po_mois1) || 0,
+    mois2: parseInt(v.po_mois2) || 0,
+    details: v.po_details,
+    periode_debut: v.po_periode_debut,
+    periode_fin: v.po_periode_fin,
+    commission: !!v.po_commission,
+    statut: "nouvelle",
+    createdAt: jour()
+  };
+  db.propositions.push(proposition);
+  save();
+  this.reset();
+  alert("✅ Proposition envoyée ! Elle est maintenant visible dans votre back-office.");
 };
 
 let currentMonth = moisDe(jour());
@@ -1072,8 +1164,53 @@ function renderPartners() {
   });
 }
 
+function renderPropositions() {
+  const list = db.propositions || [];
+  $("#propositionsList").innerHTML = list.length ? list.map(p => `
+    <div class="dossier-card" style="border-left-color:var(--accent)">
+      <div class="dossier-header">
+        <h4>${esc(p.nom)} <span class="pack-badge">${p.type === "logement" ? "🏨 Logement" : p.type === "vehicule" ? "🚗 Véhicule" : "✈️ Transport"}</span></h4>
+        <div class="dossier-meta">${esc(p.contact)} · ${fr(p.createdAt)}</div>
+      </div>
+      <div style="font-size:0.9rem;margin-bottom:8px">
+        <b>💰 1er mois :</b> ${p.mois1.toLocaleString()} XPF &nbsp;·&nbsp; <b>2e mois :</b> ${p.mois2.toLocaleString()} XPF
+        ${p.commission ? '<span style="color:var(--success);font-weight:600"> · Commission 2e mois acceptée</span>' : ''}
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">${esc(p.details)}</p>
+      <p style="font-size:0.8rem;color:var(--text-light)">📅 ${fr(p.periode_debut)} → ${fr(p.periode_fin)}</p>
+      <div class="dossier-actions">
+        <select class="btn btn-outline btn-sm" data-pstatut="${p.id}" style="width:auto">
+          <option value="nouvelle" ${p.statut==="nouvelle"?"selected":""}>Nouvelle</option>
+          <option value="acceptee" ${p.statut==="acceptee"?"selected":""}>Acceptée</option>
+          <option value="refusee" ${p.statut==="refusee"?"selected":""}>Refusée</option>
+        </select>
+        <button class="btn btn-accent btn-sm" data-pcontact="${p.id}">✉️ Contacter</button>
+        <button class="btn btn-outline btn-sm" data-pdel="${p.id}" style="color:#dc2626">✕</button>
+      </div>
+    </div>
+  `).join("") : `<p style="color:var(--text-light);text-align:center;padding:16px">Aucune proposition reçue pour le moment.</p>`;
+  
+  $$("[data-pstatut]").forEach(s => s.onchange = () => {
+    const p = db.propositions.find(x => x.id === s.dataset.pstatut);
+    if (p) { p.statut = s.value; save(); renderAdmin(); }
+  });
+  $$("[data-pcontact]").forEach(b => b.onclick = () => {
+    const p = db.propositions.find(x => x.id === b.dataset.pcontact);
+    if (!p) return;
+    const s = encodeURIComponent(`Votre proposition — Accueil Nouméa`);
+    const body = encodeURIComponent(`Bonjour ${p.nom},\n\nNous avons bien reçu votre proposition pour ${p.type}.\n\n1er mois : ${p.mois1.toLocaleString()} XPF\n2e mois : ${p.mois2.toLocaleString()} XPF\n\nNous revenons vers vous rapidement.\n\nÀ très vite,\nNicolas Richette`);
+    window.location.href = `mailto:${p.contact}?subject=${s}&body=${body}`;
+  });
+  $$("[data-pdel]").forEach(b => b.onclick = () => {
+    if (confirm("Supprimer cette proposition ?")) {
+      db.propositions = db.propositions.filter(x => x.id !== b.dataset.pdel);
+      save(); renderAdmin();
+    }
+  });
+}
+
 function renderAdmin() {
-  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners();
+  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions();
   $("#monEmail").value = db.email || "";
 }
 
