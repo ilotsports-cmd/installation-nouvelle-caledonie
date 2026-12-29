@@ -956,36 +956,11 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div id="alertesList"></div>
   </div>
 
-  <details class="admin-section" open>
-    <summary>🏢 Demandes organisations (entreprises & collectivités)</summary>
-    <div class="section-content">
-      <div id="b2bList"></div>
-    </div>
-  </details>
-
-  <details class="admin-section" open>
-    <summary>📨 Propositions reçues des prestataires</summary>
-    <div class="section-content">
-      <div id="propositionsList"></div>
-    </div>
-  </details>
-
-  <details class="admin-section" open>
-    <summary>💰 Suivi du chiffre d'affaires</summary>
-    <div class="section-content">
-      <div id="caStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px"></div>
-      <div id="caList"></div>
-    </div>
-  </details>
-
-  <details class="admin-section" open>
-    <summary>🔄 Renouvellements</summary>
-    <div class="section-content">
-      <div id="renewalsList"></div>
-    </div>
-  </details>
-
-  <div id="dossiersList"></div>
+  <!-- Dossiers clients -->
+  <div style="margin-bottom:24px">
+    <h3 style="color:var(--primary);margin-bottom:16px;display:flex;align-items:center;gap:8px">📋 Dossiers clients</h3>
+    <div id="dossiersList"></div>
+  </div>
 
   <!-- Fiche client individuelle -->
   <div id="ficheClient" class="hidden" style="background:white;border-radius:16px;padding:24px;margin-top:24px;border:1px solid var(--border)">
@@ -1000,7 +975,33 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div id="ficheContent"></div>
   </div>
 
-  <details class="admin-section" open>
+  <!-- CA & Renouvellements -->
+  <details class="admin-section" open style="margin-top:24px">
+    <summary>💰 Chiffre d'affaires & Renouvellements</summary>
+    <div class="section-content">
+      <div id="caStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px"></div>
+      <div id="caList" style="margin-bottom:20px"></div>
+      <h4 style="color:var(--primary);margin:16px 0 8px">🔄 Renouvellements à venir</h4>
+      <div id="renewalsList"></div>
+    </div>
+  </details>
+
+  <!-- Sections secondaires -->
+  <details class="admin-section">
+    <summary>🏢 Demandes organisations (entreprises & collectivités)</summary>
+    <div class="section-content">
+      <div id="b2bList"></div>
+    </div>
+  </details>
+
+  <details class="admin-section">
+    <summary>📨 Propositions reçues des prestataires</summary>
+    <div class="section-content">
+      <div id="propositionsList"></div>
+    </div>
+  </details>
+
+  <details class="admin-section">
     <summary>👥 Prestataires & réservations</summary>
     <div class="section-content">
       <div id="partnersList" style="margin-bottom:20px"></div>
