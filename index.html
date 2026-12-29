@@ -1265,6 +1265,7 @@ function renderDossiers() {
           <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
         </select>
         <button class="btn btn-outline btn-sm" data-edit="${d.id}">✏️</button>
+        <button class="btn btn-accent btn-sm" data-devis="${d.id}">📄 Devis</button>
         <button class="btn btn-accent btn-sm" data-propose="${d.id}">📨</button>
         <button class="btn btn-accent btn-sm" data-mail="${d.id}">✉️</button>
         <button class="btn btn-outline btn-sm" data-del="${d.id}" style="color:#dc2626">✕</button>
@@ -1282,6 +1283,11 @@ function renderDossiers() {
     pushHistory("update", { id: d.id, previous: { ...d } });
     d.nom = nom; d.email = email; d.tel = tel; d.arrivee = arrivee;
     save(); renderAdmin(); alert("✅ Modifié.");
+  });
+  $$("[data-devis]").forEach(b => b.onclick = () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.devis);
+    if (!d) return;
+    generateDevis(d);
   });
   $$("[data-propose]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.propose);
@@ -1332,6 +1338,92 @@ function renderPartners() {
     p.fichier = this.files[0].name;
     save(); renderAdmin();
   });
+}
+
+function generateDevis(d) {
+  const p = PACKS[d.pack] || PACKS.confort;
+  const prixBase = parseInt(p.prix.replace(/[^0-9]/g, "")) || 0;
+  
+  const lignes = [];
+  lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Forfait ${p.nom}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prixBase.toLocaleString()} XPF</b></td></tr>`);
+  
+  if (d.opt_logement) {
+    let desc = "Logement";
+    if (d.logement_type) desc += ` (${d.logement_type.replace("_"," ")})`;
+    if (d.logement_cuisine) desc += " +cuisine";
+    if (d.logement_meuble) desc += " +meublé";
+    if (d.logement_2mois) desc += " +2e mois";
+    lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0">Sur devis prestataire</td></tr>`);
+  }
+  if (d.opt_vehicule) {
+    let desc = "Véhicule";
+    if (d.vehicule_type) desc += ` (${d.vehicule_type})`;
+    if (d.vehicule_2mois) desc += " +2e mois";
+    lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0">Sur devis prestataire</td></tr>`);
+  }
+  if (d.opt_navette) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Transfert aéroport</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0">Sur devis prestataire</td></tr>`);
+  if (d.opt_banque) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Ouverture compte bancaire + CAFAT</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"> Inclus</td></tr>`);
+  if (d.opt_sim) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">Carte SIM téléphone (1 mois)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0">Sur devis prestataire</td></tr>`);
+  
+  const devisHTML = `
+  <!DOCTYPE html>
+  <html><head><meta charset="utf-8"><style>
+    body { font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #0f172a; }
+    .header { text-align: center; margin-bottom: 32px; }
+    .header h1 { font-family: 'Playfair Display', serif; color: #0a1f3a; font-size: 2rem; margin-bottom: 8px; }
+    .header p { color: #64748b; }
+    .client-info { background: #f0f9ff; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .client-info h3 { color: #0a1f3a; margin-bottom: 12px; }
+    .client-info p { margin: 4px 0; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    .total { font-size: 1.2rem; font-weight: 800; color: #f97316; text-align: right; margin-top: 16px; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 2px solid #e2e8f0; font-size: 0.85rem; color: #64748b; }
+    .conditions { background: #fef3c7; border-radius: 8px; padding: 12px; margin-top: 16px; font-size: 0.85rem; }
+  </style></head><body>
+    <div class="header">
+      <h1>🌊 Cap Nouméa</h1>
+      <p>Devis personnalisé — Pack Sérénité</p>
+    </div>
+    <div class="client-info">
+      <h3>Informations client</h3>
+      <p><b>Nom :</b> ${esc(d.nom)}</p>
+      <p><b>Email :</b> ${esc(d.email)}</p>
+      <p><b>Téléphone :</b> ${esc(d.tel)}</p>
+      <p><b>Date d'arrivée :</b> ${fr(d.arrivee)}</p>
+      <p><b>Personnes :</b> ${esc(d.foyer)}</p>
+      ${d.quartier ? `<p><b>Quartier :</b> ${esc(d.quartier)}</p>` : ""}
+    </div>
+    <h3 style="color:#0a1f3a;margin-bottom:12px">Détail du devis</h3>
+    <table>
+      ${lignes.join("")}
+    </table>
+    <div class="total">Total forfait : ${prixBase.toLocaleString()} XPF</div>
+    <div class="conditions">
+      <b>Conditions :</b> Devis valable 30 jours. Paiement par virement bancaire à la confirmation.
+      Les prestations des prestataires (logement, véhicule, transport) sont facturées directement par eux.
+      Demande à faire au minimum 1 mois avant l'arrivée.
+    </div>
+    <div class="footer">
+      <p><b>Cap Nouméa</b> — Un seul contact, tout est organisé</p>
+      <p>Nouméa, Nouvelle-Calédonie — [votre@email.nc] — [votre numéro]</p>
+      <p style="margin-top:8px">Devis généré le ${jour()}</p>
+    </div>
+  </body></html>`;
+  
+  const blob = new Blob([devisHTML], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `devis-${d.nom.replace(/\s/g, "-")}-${jour()}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  // Proposer aussi l'envoi par email
+  const s = encodeURIComponent(`Votre devis — Pack ${p.nom}`);
+  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre devis personnalisé pour le Pack ${p.nom}.\n\nTotal forfait : ${prixBase.toLocaleString()} XPF\n\nNous vous recontactons sous 24h pour confirmer.\n\nÀ très vite,\nNicolas Richette`);
+  if (confirm("Devis généré ! Voulez-vous aussi envoyer un email au client ?")) {
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
+  }
 }
 
 function renderPropositions() {
