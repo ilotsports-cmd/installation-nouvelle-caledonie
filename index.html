@@ -920,7 +920,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
       <div class="conditions-card animate-fade-up">
         <div class="condition-block">
           <h3>📋 Réglementation</h3>
-          <p><b>Cap Nouméa</b> — entreprise individuelle de Nicolas Richette.<br>12 rue Bataille, Vallée des Colons, 98800 Nouméa — RIDET : 1 194 620.009.<br>Nous travaillons exclusivement avec des <b>professionnels agréés</b> (agents immobiliers avec carte pro, transporteurs autorisés). <b>Aucune commission</b> sur l'immobilier ou le transport. Notre forfait couvre uniquement l'organisation et l'accompagnement.</p>
+          <p><b>Cap Nouméa</b> — entreprise individuelle de Nicolas Richette — Activité : Service.<br>12 rue Bataille, Vallée des Colons, 98800 Nouméa — RIDET : 1 194 620.009.<br>Nous travaillons exclusivement avec des <b>professionnels agréés</b> (agents immobiliers avec carte pro, transporteurs autorisés). <b>Aucune commission</b> sur l'immobilier ou le transport. Notre forfait couvre uniquement l'organisation et l'accompagnement.</p>
         </div>
         <div class="condition-block">
           <h3>⏰ Délai de réservation</h3>
@@ -1052,6 +1052,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div class="section-content">
       <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.85rem">
         <b>Cap Nouméa — Nicolas Richette</b><br>
+        Activité : Service<br>
         12 rue Bataille, Vallée des Colons, 98800 Nouméa<br>
         RID : 1 194 620 · RIDET : 1 194 620.009
       </div>
@@ -1095,6 +1096,7 @@ const DEFAULT_CODE = "nicolas2025";
 const COMPANY = {
   nom: "Cap Nouméa",
   proprietaire: "Nicolas Richette",
+  activite: "Service",
   adresse: "12 rue Bataille, Vallée des Colons, 98800 Nouméa",
   rid: "1 194 620",
   ridet: "1 194 620.009"
@@ -1742,7 +1744,7 @@ function generateDevis(d) {
       Le 2e mois sera facturé au tarif prestataire. Demande à faire au minimum 1 mois avant l'arrivée.
     </div>
     <div class="footer">
-      <p><b>${COMPANY.nom}</b> — ${COMPANY.proprietaire}</p>
+      <p><b>${COMPANY.nom}</b> — ${COMPANY.proprietaire} — ${COMPANY.activite}</p>
       <p>${COMPANY.adresse} — RIDET : ${COMPANY.ridet}</p>
       ${contact ? `<p>${contact}</p>` : ""}
       <p style="margin-top:8px">Devis généré le ${jour()}</p>
