@@ -1076,6 +1076,9 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 const KEY = "cap_noumea_v12";
 const CODE_KEY = "cap_noumea_code";
 const DEFAULT_CODE = "nicolas2025";
+const SUPABASE_URL = "__SUPABASE_URL__";
+const SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+const SUPABASE_ENABLED = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("__") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("__");
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const fr = d => { if (!d) return "?"; try { const p = d.split("-"); if (p.length === 3) return p[2] + "/" + p[1] + "/" + p[0]; return d; } catch(e) { return d; } };
@@ -1100,21 +1103,57 @@ const DEFAULT_PARTNERS = [
 ];
 
 function getCode() { return localStorage.getItem(CODE_KEY) || DEFAULT_CODE; }
+function getAdminCode() { return sessionStorage.getItem("admin_code") || getCode(); }
 function isLoggedIn() { return sessionStorage.getItem("admin_auth") === "true"; }
 function showLogin() { $("#login").classList.add("active"); $("#mainNav").classList.add("hidden"); $("#client").classList.add("hidden"); $("#admin").classList.remove("active"); }
-function showAdmin() { $("#login").classList.remove("active"); $("#mainNav").classList.add("hidden"); $("#client").classList.add("hidden"); $("#admin").classList.add("active"); renderAdmin(); window.scrollTo(0,0); }
+function showAdmin() { $("#login").classList.remove("active"); $("#mainNav").classList.add("hidden"); $("#client").classList.add("hidden"); $("#admin").classList.add("active"); renderAdmin(); if (SUPABASE_ENABLED && isLoggedIn()) syncRemoteDossiers().catch(() => {}); window.scrollTo(0,0); }
 function showSite() { $("#login").classList.remove("active"); $("#mainNav").classList.remove("hidden"); $("#client").classList.remove("hidden"); $("#admin").classList.remove("active"); window.scrollTo(0,0); }
 
-$("#btnLogin").onclick = function() {
-  if ($("#loginCode").value.trim() === getCode()) { sessionStorage.setItem("admin_auth", "true"); $("#loginCode").value = ""; $("#loginError").style.display = "none"; showAdmin(); }
-  else { $("#loginError").style.display = "block"; $("#loginCode").value = ""; }
+$("#btnLogin").onclick = async function() {
+  const code = $("#loginCode").value.trim();
+  this.disabled = true;
+  try {
+    if (SUPABASE_ENABLED) {
+      await supabaseRpc("list_dossiers", { p_code: code });
+      sessionStorage.setItem("admin_code", code);
+    } else if (code !== getCode()) {
+      throw new Error("Code incorrect");
+    }
+    sessionStorage.setItem("admin_auth", "true");
+    $("#loginCode").value = "";
+    $("#loginError").style.display = "none";
+    showAdmin();
+  } catch(e) {
+    sessionStorage.removeItem("admin_auth");
+    sessionStorage.removeItem("admin_code");
+    $("#loginError").textContent = SUPABASE_ENABLED ? "Code incorrect ou service indisponible." : "Code incorrect.";
+    $("#loginError").style.display = "block";
+    $("#loginCode").value = "";
+  } finally {
+    this.disabled = false;
+  }
 };
 $("#loginCode").onkeypress = function(e) { if (e.key === "Enter") $("#btnLogin").click(); };
 $("#btnLoginBack").onclick = function(e) { e.preventDefault(); showSite(); };
-$("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); showSite(); };
+$("#btnLogout").onclick = function() { sessionStorage.removeItem("admin_auth"); sessionStorage.removeItem("admin_code"); showSite(); };
 $("#btn-back").onclick = showSite;
 $("#btn-admin-footer").onclick = function(e) { e.preventDefault(); isLoggedIn() ? showAdmin() : showLogin(); };
-$("#btnChangeCode").onclick = function() { const c = $("#newCode").value.trim(); if (c.length < 4) { alert("Min 4 caractères."); return; } localStorage.setItem(CODE_KEY, c); $("#newCode").value = ""; alert("Code modifié."); };
+$("#btnChangeCode").onclick = async function() {
+  const c = $("#newCode").value.trim();
+  const min = SUPABASE_ENABLED ? 8 : 4;
+  if (c.length < min) { alert(`Min ${min} caractères.`); return; }
+  try {
+    if (SUPABASE_ENABLED) {
+      await supabaseRpc("change_admin_code", { p_code: getAdminCode(), p_new_code: c });
+      sessionStorage.setItem("admin_code", c);
+    }
+    localStorage.setItem(CODE_KEY, c);
+    $("#newCode").value = "";
+    alert("Code modifié.");
+  } catch(e) {
+    alert("Impossible de modifier le code à distance.");
+  }
+};
 
 $("#btnCopyEmail").onclick = function() {
   const text = $("#btnCopyEmail").closest(".section-content").querySelector("div").innerText;
@@ -1147,6 +1186,57 @@ try {
 } catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
+async function supabaseRpc(fn, params) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(params)
+  });
+  if (!response.ok) {
+    let message = "Erreur Supabase";
+    try {
+      const data = await response.json();
+      message = data.message || message;
+    } catch(e) {}
+    throw new Error(message);
+  }
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
+}
+
+function mapRemoteDossier(row) {
+  const d = row.payload || {};
+  return { ...d, id: row.id || d.id, createdAt: d.createdAt || (row.created_at ? row.created_at.slice(0, 10) : jour()) };
+}
+
+async function syncRemoteDossiers() {
+  if (!SUPABASE_ENABLED || !isLoggedIn()) return;
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  const rows = await supabaseRpc("list_dossiers", { p_code: code });
+  db.dossiers = rows.map(mapRemoteDossier);
+  save();
+  renderAdmin();
+}
+
+async function updateRemoteDossier(d) {
+  if (!SUPABASE_ENABLED || !isLoggedIn()) return;
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  await supabaseRpc("update_dossier", { p_code: code, p_id: d.id, p_payload: d });
+}
+
+async function deleteRemoteDossier(id) {
+  if (!SUPABASE_ENABLED || !isLoggedIn()) return;
+  const code = sessionStorage.getItem("admin_code");
+  if (!code) return;
+  await supabaseRpc("delete_dossier", { p_code: code, p_id: id });
+}
+
 $("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
 $("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
 
@@ -1160,9 +1250,10 @@ document.addEventListener("change", function(e) {
   }
 });
 
-$("#contactForm").onsubmit = function(e) {
+$("#contactForm").onsubmit = async function(e) {
   e.preventDefault();
-  const v = Object.fromEntries(new FormData(this));
+  const form = this;
+  const v = Object.fromEntries(new FormData(form));
   const dossier = {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
@@ -1172,10 +1263,20 @@ $("#contactForm").onsubmit = function(e) {
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour()
   };
-  db.dossiers.push(dossier);
-  pushHistory("add", dossier);
-  save(); this.reset();
-  alert("✅ Demande envoyée ! Nous vous recontactons sous 24h.");
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.disabled = true;
+  try {
+    if (SUPABASE_ENABLED) await supabaseRpc("create_lead", { p_payload: dossier });
+    db.dossiers.push(dossier);
+    pushHistory("add", dossier);
+    save();
+    form.reset();
+    alert(SUPABASE_ENABLED ? "✅ Demande envoyée ! Nous vous recontactons sous 24h." : "✅ Demande enregistrée en local. Configuration en ligne incomplète.");
+  } catch(err) {
+    alert("❌ Envoi impossible. Vérifiez votre connexion et réessayez.");
+  } finally {
+    if (submit) submit.disabled = false;
+  }
 };
 
 $("#partnerOfferForm").onsubmit = function(e) {
@@ -1372,8 +1473,15 @@ function renderDossiers() {
   $$("[data-fiche]").forEach(b => b.onclick = () => {
     showFicheClient(b.dataset.fiche);
   });
-  $$("[data-status]").forEach(s => s.onchange = () => { const d = db.dossiers.find(x => x.id === s.dataset.status); if (d) { pushHistory("update", { id: d.id, previous: { ...d } }); d.statut = s.value; save(); renderAdmin(); } });
-  $$("[data-edit]").forEach(b => b.onclick = () => {
+  $$("[data-status]").forEach(s => s.onchange = async () => {
+    const d = db.dossiers.find(x => x.id === s.dataset.status);
+    if (!d) return;
+    pushHistory("update", { id: d.id, previous: { ...d } });
+    d.statut = s.value;
+    save(); renderAdmin();
+    try { await updateRemoteDossier(d); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
+  });
+  $$("[data-edit]").forEach(b => b.onclick = async () => {
     const d = db.dossiers.find(x => x.id === b.dataset.edit);
     if (!d) return;
     const nom = prompt("Nom :", d.nom); if (nom === null) return;
@@ -1382,7 +1490,8 @@ function renderDossiers() {
     const arrivee = prompt("Date (AAAA-MM-JJ) :", d.arrivee); if (arrivee === null) return;
     pushHistory("update", { id: d.id, previous: { ...d } });
     d.nom = nom; d.email = email; d.tel = tel; d.arrivee = arrivee;
-    save(); renderAdmin(); alert("✅ Modifié.");
+    save(); renderAdmin();
+    try { await updateRemoteDossier(d); alert("✅ Modifié."); } catch(e) { alert("Modification locale, mais synchronisation impossible."); }
   });
   $$("[data-devis]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.devis);
@@ -1406,7 +1515,15 @@ function renderDossiers() {
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
-  $$("[data-del]").forEach(b => b.onclick = () => { if (confirm("Supprimer ?")) { pushHistory("delete", db.dossiers.find(x => x.id === b.dataset.del)); db.dossiers = db.dossiers.filter(x => x.id !== b.dataset.del); save(); renderAdmin(); } });
+  $$("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm("Supprimer ?")) return;
+    const d = db.dossiers.find(x => x.id === b.dataset.del);
+    if (!d) return;
+    pushHistory("delete", d);
+    db.dossiers = db.dossiers.filter(x => x.id !== d.id);
+    save(); renderAdmin();
+    try { await deleteRemoteDossier(d.id); } catch(e) { alert("Suppression locale, mais synchronisation impossible."); }
+  });
 }
 
 function renderPartners() {
@@ -1636,9 +1753,13 @@ function renderFicheClient() {
   $("#btnFicheNext").onclick = () => { if (currentFicheIndex < list.length - 1) { currentFicheIndex++; renderFicheClient(); } };
   $("#btnFicheClose").onclick = () => { $("#ficheClient").classList.add("hidden"); currentFicheIndex = -1; };
   
-  $("[data-fichestatus]").onchange = function() {
+  $("[data-fichestatus]").onchange = async function() {
     const dossier = db.dossiers.find(x => x.id === d.id);
-    if (dossier) { pushHistory("update", { id: dossier.id, previous: { ...dossier } }); dossier.statut = this.value; save(); renderAdmin(); renderFicheClient(); }
+    if (!dossier) return;
+    pushHistory("update", { id: dossier.id, previous: { ...dossier } });
+    dossier.statut = this.value;
+    save(); renderAdmin(); renderFicheClient();
+    try { await updateRemoteDossier(dossier); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
   };
   $("[data-fichedevis]").onclick = () => generateDevis(d);
   $("[data-fichepropose]").onclick = () => {
