@@ -698,7 +698,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           </div>
           <div class="form-group">
             <label for="notes">Précisions</label>
-            <textarea id="notes" name="notes" rows="2" placeholder="École, animaux, quartier..."></textarea>
+            <textarea id="notes" name="notes" rows="2" placeholder="Précisions utiles (quartier, besoins...)"></textarea>
           </div>
           <div id="recapitulatif" style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:10px;padding:14px;margin:14px 0">
             <h4 style="color:var(--primary);margin-bottom:6px;font-size:0.85rem">📋 Récapitulatif</h4>
@@ -1108,6 +1108,46 @@ const DEFAULT_PARTNERS = [
   { id: "p7", nom: "Mutuelle des Fonctionnaires (MDF)", email: "", type: "mutuelle", tel: "27 28 21", agre: true }
 ];
 
+const DOCUMENT_STATUTS = {
+  a_preparer: "À préparer",
+  demande: "Demandé",
+  reserve: "Réservé / RDV pris",
+  recu: "Reçu",
+  non_concerne: "Non concerné"
+};
+
+const DOCUMENT_LINKS = {
+  identite: "https://service-public.nc/particuliers/jarrive-ou-je-quitte-la-nouvelle-caledonie",
+  permis: "https://dittt.gouv.nc/permis-de-conduire/demande-de-permis-de-conduire/echange-de-permis-de-conduire",
+  banque: "https://www.bci.nc/produits-services/particuliers/nos-offres/comptes-cartes-et-services/ouvrir-un-compte",
+  cafat: "https://www.cafat.nc/demarches/"
+};
+
+function defaultDocuments(d) {
+  const docs = [
+    { id: "identite", label: "Pièce d’identité ou passeport en cours de validité", detail: "CNI ou passeport valide ; à renouveler avant le départ si nécessaire.", statut: "a_preparer", source: DOCUMENT_LINKS.identite },
+    { id: "permis", label: "Permis de conduire original", detail: "Si le client conduit ; vérifier sa validité avant l’arrivée.", statut: d.opt_vehicule ? "a_preparer" : "non_concerne", source: DOCUMENT_LINKS.permis }
+  ];
+  if (d.opt_banque) {
+    docs.push(
+      { id: "domicile", label: "Justificatif de domicile de moins de 3 mois", detail: "Facture, quittance ou attestation d’assurance selon la banque.", statut: "a_preparer", source: DOCUMENT_LINKS.banque },
+      { id: "revenus", label: "Justificatif de revenus", detail: "Dernier bulletin de salaire ou avis d’imposition.", statut: "a_preparer", source: DOCUMENT_LINKS.banque }
+    );
+  }
+  if (d.opt_cafat || (d.opt_banque && d.opt_cafat === undefined)) {
+    docs.push({ id: "cafat", label: "Formulaire CAFAT et pièce d’identité", detail: "Formulaire adapté à la situation professionnelle ou de retraite.", statut: "a_preparer", source: DOCUMENT_LINKS.cafat });
+  }
+  return docs;
+}
+
+function ensureDocuments(d) {
+  if (!Array.isArray(d.documents)) {
+    d.documents = defaultDocuments(d);
+    save();
+  }
+  return d.documents;
+}
+
 function getCode() { return localStorage.getItem(CODE_KEY) || DEFAULT_CODE; }
 function getAdminCode() { return sessionStorage.getItem("admin_code") || getCode(); }
 function isLoggedIn() { return sessionStorage.getItem("admin_auth") === "true"; }
@@ -1269,6 +1309,7 @@ $("#contactForm").onsubmit = async function(e) {
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour()
   };
+  dossier.documents = defaultDocuments(dossier);
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
   try {
@@ -1434,6 +1475,8 @@ function renderDossiers() {
   list.sort((a, b) => (ordre[a.statut]||0) - (ordre[b.statut]||0));
   $("#dossiersList").innerHTML = list.length ? list.map(d => {
     const si = STATUTS[d.statut] || STATUTS.nouveau;
+    const documents = ensureDocuments(d);
+    const documentsTraites = documents.filter(x => x.statut === "recu" || x.statut === "non_concerne").length;
     
     // Construire la liste des besoins en texte clair
     const besoins = [];
@@ -1470,6 +1513,7 @@ function renderDossiers() {
       </div>` : ""}
       ${d.budget ? `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">💰 Budget logement : ${esc(d.budget)} XPF/mois</p>` : ""}
       ${d.notes ? `<p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">📝 ${esc(d.notes)}</p>` : ""}
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:8px">🗂️ Pièces : ${documentsTraites}/${documents.length} traitées</p>
       <div class="dossier-actions">
         <button class="btn btn-primary btn-sm" data-fiche="${d.id}">📋 Fiche</button>
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
@@ -1714,6 +1758,8 @@ function renderFicheClient() {
   if (currentFicheIndex < 0 || currentFicheIndex >= list.length) return;
   const d = list[currentFicheIndex];
   const si = STATUTS[d.statut] || STATUTS.nouveau;
+  const documents = ensureDocuments(d);
+  const documentsTraites = documents.filter(x => x.statut === "recu" || x.statut === "non_concerne").length;
   
   $("#ficheNom").innerHTML = `${esc(d.nom)} <span class="status-badge status-${d.statut}">${si.label}</span>`;
   
@@ -1756,6 +1802,29 @@ function renderFicheClient() {
       </div>
     </div>
     ${d.notes ? `<div style="background:#fef3c7;border-radius:8px;padding:12px;margin-bottom:16px"><b style="font-size:0.85rem">📝 Notes :</b><p style="font-size:0.9rem;margin-top:4px">${esc(d.notes)}</p></div>` : ""}
+    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h4 style="color:var(--primary);margin:0">🗂️ Pièces & démarches</h4>
+        <span style="font-size:0.8rem;color:var(--text-light)">${documentsTraites}/${documents.length} traitées</span>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px">Checklist standard — aucune copie de document n’est enregistrée.</p>
+      ${documents.map(item => `
+        <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <b style="font-size:0.9rem">${esc(item.label)}</b>
+            <select class="btn btn-outline btn-sm" data-doc-status="${d.id}" data-doc-item="${item.id}" style="width:auto">
+              ${Object.entries(DOCUMENT_STATUTS).map(([value, label]) => `<option value="${value}" ${item.statut === value ? "selected" : ""}>${label}</option>`).join("")}
+            </select>
+          </div>
+          ${item.detail ? `<p style="font-size:0.8rem;color:var(--text-light);margin:6px 0 0">${esc(item.detail)}</p>` : ""}
+          ${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--accent);text-decoration:none;display:inline-block;margin-top:6px">Source officielle ↗</a>` : ""}
+        </div>
+      `).join("")}
+      <div class="dossier-actions">
+        <button class="btn btn-accent btn-sm" data-fichedocs="${d.id}">📨 Envoyer la checklist</button>
+        <button class="btn btn-outline btn-sm" data-docadd="${d.id}">+ Ajouter une pièce</button>
+      </div>
+    </div>
     <div class="dossier-actions">
       <select class="btn btn-outline btn-sm" data-fichestatus="${d.id}" style="width:auto">
         <option value="nouveau" ${d.statut==="nouveau"?"selected":""}>Nouveau</option>
@@ -1784,6 +1853,36 @@ function renderFicheClient() {
     dossier.statut = this.value;
     save(); renderAdmin(); renderFicheClient();
     try { await updateRemoteDossier(dossier); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
+  };
+  $$("[data-doc-status]").forEach(s => s.onchange = async () => {
+    const dossier = db.dossiers.find(x => x.id === s.dataset.docStatus);
+    if (!dossier) return;
+    const item = ensureDocuments(dossier).find(x => x.id === s.dataset.docItem);
+    if (!item) return;
+    pushHistory("update", { id: dossier.id, previous: JSON.parse(JSON.stringify(dossier)) });
+    item.statut = s.value;
+    save(); renderAdmin(); renderFicheClient();
+    try { await updateRemoteDossier(dossier); } catch(e) { alert("Pièce mise à jour localement, mais synchronisation impossible."); }
+  });
+  const docAddButton = $("[data-docadd]");
+  if (docAddButton) docAddButton.onclick = async () => {
+    const dossier = db.dossiers.find(x => x.id === d.id);
+    if (!dossier) return;
+    const label = prompt("Nom de la pièce ou démarche :");
+    if (!label || !label.trim()) return;
+    const detail = prompt("Précisions (facultatif) :", "") || "";
+    pushHistory("update", { id: dossier.id, previous: JSON.parse(JSON.stringify(dossier)) });
+    ensureDocuments(dossier).push({ id: uid(), label: label.trim(), detail: detail.trim(), statut: "a_preparer", source: "" });
+    save(); renderAdmin(); renderFicheClient();
+    try { await updateRemoteDossier(dossier); } catch(e) { alert("Pièce ajoutée localement, mais synchronisation impossible."); }
+  };
+  const docSendButton = $("[data-fichedocs]");
+  if (docSendButton) docSendButton.onclick = () => {
+    const docs = ensureDocuments(d).filter(x => x.statut !== "non_concerne");
+    const lines = docs.map((x, i) => `${i + 1}. ${x.label}${x.detail ? " — " + x.detail : ""}${x.source ? "\n   " + x.source : ""}`).join("\n");
+    const s = encodeURIComponent("Vos pièces à préparer — Cap Nouméa");
+    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici la checklist des pièces à préparer pour votre installation en Nouvelle-Calédonie :\n\n${lines}\n\nCes informations sont indicatives ; les organismes officiels restent les références pour valider votre dossier.\n\nÀ très vite,\nNicolas Richette`);
+    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   };
   $("[data-fichedevis]").onclick = () => generateDevis(d);
   $("[data-fichepropose]").onclick = () => {
