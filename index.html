@@ -382,7 +382,10 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="wrap">
     <div class="logo"><span class="wave">🌊</span> Accueil Nouméa</div>
     <div class="nav-actions">
-      <a href="#contact" id="nav-contact">Demander</a>
+      <a href="#packs">Packs</a>
+      <a href="#comment">Comment</a>
+      <a href="#professionals">Professionnels</a>
+      <a href="#contact" id="nav-contact" style="background:var(--accent);padding:8px 16px;border-radius:50px;color:white;font-weight:600;">Demander</a>
     </div>
   </div>
 </nav>
@@ -402,7 +405,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </header>
 
-  <section>
+  <section id="packs">
     <div class="wrap">
       <div class="section-header animate-fade-up">
         <span class="eyebrow">Vos options</span>
@@ -456,7 +459,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
-  <section style="background:#f0f9ff">
+  <section id="comment" style="background:#f0f9ff">
     <div class="wrap">
       <div class="section-header animate-fade-up">
         <span class="eyebrow">Comment ça marche</span>
@@ -495,55 +498,37 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     </div>
   </section>
 
-  <section style="padding:48px 0">
-    <div class="wrap">
-      <div class="dual-cards">
-        <div class="dual-card animate-fade-left">
-          <h3>🏢 Pour les entreprises</h3>
-          <ul>
-            <li>Salarié opérationnel dès le jour 1</li>
-            <li>Moins de turnover, mieux fidélisé</li>
-            <li>Jusqu'à 441 500 XPF d'aide de l'État</li>
-            <li>Vous n'avez pas à gérer l'installation</li>
-          </ul>
-          <a href="#contact">En savoir plus →</a>
-        </div>
-        <div class="dual-card animate-fade-right">
-          <h3>🤝 Pour les prestataires</h3>
-          <ul>
-            <li>Clients qualifiés, prêts à réserver</li>
-            <li>Aucun coût d'acquisition</li>
-            <li>Commission sur le 2e mois</li>
-            <li>Un seul interlocuteur : nous</li>
-          </ul>
-          <a href="#" id="btnPartnerContact">Devenir partenaire →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding:56px 0;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%)">
+  <section id="professionals" style="padding:48px 0">
     <div class="wrap">
       <div class="section-header animate-fade-up" style="text-align:center">
-        <span class="eyebrow">Votre destination</span>
-        <h2>La Nouvelle-Calédonie vous attend</h2>
-        <p>Des lagons turquoise, des plages de sable blanc, un cadre de vie exceptionnel.</p>
+        <span class="eyebrow">Professionnels</span>
+        <h2>Vous êtes une entreprise, un prestataire ?</h2>
+        <p>Accédez aux formulaires dédiés selon votre profil.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-        <div class="animate-fade-up delay-1" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
-          <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lagon de Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      <div class="dual-cards">
+        <div class="dual-card animate-fade-left">
+          <h3>🏢 Entreprises, associations, collectivités</h3>
+          <ul>
+            <li>Demande d'installation en groupe</li>
+            <li>Précisez qui paie et vos besoins</li>
+            <li>Devis personnalisé sous 24h</li>
+          </ul>
+          <a href="#b2b-form-section">Accéder au formulaire B2B →</a>
         </div>
-        <div class="animate-fade-up delay-2" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
-          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plage de Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-        </div>
-        <div class="animate-fade-up delay-3" style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3">
-          <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coucher de soleil Nouvelle-Calédonie" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <div class="dual-card animate-fade-right">
+          <h3>🤝 Prestataires (logement, véhicule, transport)</h3>
+          <ul>
+            <li>Proposez vos offres et tarifs</li>
+            <li>1er mois, 2e mois, périodes</li>
+            <li>Intégrées directement à mon back-office</li>
+          </ul>
+          <a href="#partner-form-section">Accéder au formulaire prestataire →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="form-section">
+  <section id="b2b-form-section" style="background:linear-gradient(135deg,#0a1f3a 0%,#1a3a5c 100%);color:white;padding:64px 0">
     <div class="wrap">
       <div class="form-info animate-fade-left">
         <span class="eyebrow" style="color:var(--accent-2);font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Contact</span>
