@@ -513,7 +513,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <li>Précisez qui paie et vos besoins</li>
             <li>Devis personnalisé sous 24h</li>
           </ul>
-          <a href="#b2b-form-section">Accéder au formulaire B2B →</a>
+          <a href="#b2b-form-section">Accéder au formulaire organisations →</a>
         </div>
         <div class="dual-card animate-fade-right">
           <h3>🤝 Prestataires (logement, véhicule, transport)</h3>
@@ -639,7 +639,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <div class="wrap">
       <div class="section-header animate-fade-up" style="text-align:center">
         <span class="eyebrow" style="color:var(--accent-2)">Espace entreprises & collectivités</span>
-        <h2 style="color:white">Demande B2B — Installation de vos équipes</h2>
+        <h2 style="color:white">Demande organisations — Installation de vos équipes</h2>
         <p style="color:rgba(255,255,255,0.7)">Entreprises, associations, collectivités : décrivez vos besoins pour une installation en groupe.</p>
       </div>
       <div style="max-width:700px;margin:0 auto;background:white;border-radius:24px;padding:32px;color:var(--text);box-shadow:var(--shadow-2xl)">
@@ -751,7 +751,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <input type="checkbox" required>
             J'accepte d'être recontacté par un conseiller professionnel.
           </label>
-          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">Envoyer ma demande B2B →</button>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">Envoyer ma demande →</button>
         </form>
       </div>
     </div>
@@ -871,7 +871,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
   <div class="dashboard-stats" id="dashboardStats"></div>
 
   <details class="admin-section" open>
-    <summary>🏢 Demandes B2B (entreprises & collectivités)</summary>
+    <summary>🏢 Demandes organisations (entreprises & collectivités)</summary>
     <div class="section-content">
       <div id="b2bList"></div>
     </div>
@@ -1059,7 +1059,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catc
 $("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
 $("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
 
-// Afficher les détails logement B2B si une option logement est cochée
+// Afficher les détails logement organisations si une option logement est cochée
 document.addEventListener("change", function(e) {
   if (e.target.name && e.target.name.startsWith("b2b_logement")) {
     const form = e.target.closest("#b2bForm");
@@ -1147,7 +1147,7 @@ $("#b2bForm").onsubmit = function(e) {
   db.b2b.push(demande);
   save();
   this.reset();
-  alert("✅ Demande B2B envoyée ! Elle est maintenant visible dans votre back-office.");
+  alert("✅ Demande envoyée ! Elle est maintenant visible dans votre back-office.");
 };
 
 let currentMonth = moisDe(jour());
@@ -1381,7 +1381,7 @@ function renderPropositions() {
   });
 }
 
-function renderB2B() {
+function renderOrganisations() {
   const list = db.b2b || [];
   $("#b2bList").innerHTML = list.length ? list.map(d => {
     const typeLabels = { entreprise: "🏢 Entreprise", association: "🤝 Association", collectivite: "🏛️ Collectivité", autre: "Autre" };
@@ -1422,7 +1422,7 @@ function renderB2B() {
         <button class="btn btn-outline btn-sm" data-b2bdel="${d.id}" style="color:#dc2626">✕</button>
       </div>
     </div>`;
-  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:16px">Aucune demande B2B pour le moment.</p>`;
+  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:16px">Aucune demande pour le moment.</p>`;
   
   $$("[data-b2bstatut]").forEach(s => s.onchange = () => {
     const d = db.b2b.find(x => x.id === s.dataset.b2bstatut);
@@ -1431,12 +1431,12 @@ function renderB2B() {
   $$("[data-b2bcontact]").forEach(b => b.onclick = () => {
     const d = db.b2b.find(x => x.id === b.dataset.b2bcontact);
     if (!d) return;
-    const s = encodeURIComponent(`Votre demande B2B — Cap Nouméa`);
+    const s = encodeURIComponent(`Votre demande — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.contact},\n\nNous avons bien reçu votre demande pour ${d.nombre} personne(s) avec une arrivée le ${fr(d.date)}.\n\nNous revenons vers vous sous 24h avec une proposition personnalisée.\n\nÀ très vite,\nNicolas Richette`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
   $$("[data-b2bdel]").forEach(b => b.onclick = () => {
-    if (confirm("Supprimer cette demande B2B ?")) {
+    if (confirm("Supprimer cette demande ?")) {
       db.b2b = db.b2b.filter(x => x.id !== b.dataset.b2bdel);
       save(); renderAdmin();
     }
@@ -1444,7 +1444,7 @@ function renderB2B() {
 }
 
 function renderAdmin() {
-  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderB2B();
+  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations();
   $("#monEmail").value = db.email || "";
 }
 
