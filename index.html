@@ -629,7 +629,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
       <div style="max-width:720px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow-2);text-align:center">
         <div style="font-size:2rem;margin-bottom:12px">🔒</div>
         <h3 style="color:var(--primary);margin-bottom:12px">Accès réservé au forfait Sérénité</h3>
-        <p style="color:var(--text-light);margin-bottom:16px">Si vous avez souscrit au forfait Sérénité, nous vous envoyons un e-mail clair avec vos documents précis et vos prochaines étapes. Vous gardez un seul contact pour toute question.</p>
+        <p style="color:var(--text-light);margin-bottom:16px">Si vous avez souscrit au forfait Sérénité, nous vous envoyons un e-mail clair avec vos documents précis et vos prochaines étapes. Nous vous transmettrons prochainement des informations plus précises directement liées à votre dossier. Vous gardez un seul contact pour toute question.</p>
         <p style="margin-bottom:16px"><a href="mailto:capnoumea@gmail.com" style="color:var(--accent);font-weight:600;text-decoration:none;">capnoumea@gmail.com</a><br><a href="tel:+687906153" style="color:var(--accent);font-weight:600;text-decoration:none;">90 61 53</a></p>
         <a href="#contact" style="display:inline-block;padding:12px 24px;border-radius:10px;background:var(--accent);color:white;font-weight:700;text-decoration:none;">Faire ma demande →</a>
       </div>
@@ -2337,6 +2337,8 @@ function sendSereniteToolbox(d) {
   const body = `Bonjour ${d.nom.split(" ")[0]},
 
 Voici votre boîte à outils Sérénité, réservée à votre forfait.
+
+Nous vous transmettrons prochainement des informations plus précises directement liées à votre dossier.
 
 VOTRE ARRIVÉE
 • Date : ${fr(d.arrivee)}
