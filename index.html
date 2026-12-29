@@ -475,6 +475,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           <p style="font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:8px">📋 Tarifs options (1er mois) :</p>
           <div style="font-size:0.8rem;color:var(--text-light);line-height:1.6">
             🏨 Apparthotel : dès 270 000 XPF/mois<br>
+            🚕 Taxi Nouméa : dès 2 500 XPF/course<br>
             🚗 Citadine : dès 140 000 XPF · SUV : dès 290 000 XPF<br>
             ✈️ Navette aéroport : dès 6 000 XPF · 📱 SIM : dès 12 000 XPF<br>
             🏦 Banque : accompagnement · 🏥 CAFAT : démarches d’inscription<br>
@@ -665,6 +666,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+25 000 XPF/mois)</label>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois (tarif prestataire)</label>
             </div>
+            <label class="checkbox-item"><input type="checkbox" name="opt_taxi" id="chk_taxi"> 🚕 Taxi Nouméa — dès 2 500 XPF/course</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
             <div id="vehicule_opts" class="hidden" style="margin-left:28px;margin-bottom:10px">
               <select name="vehicule_type" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
@@ -1012,6 +1014,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         <select name="type">
           <option value="logement">Logement</option>
           <option value="vehicule">Véhicule</option>
+          <option value="taxi">Taxi</option>
           <option value="navette">Transport</option>
           <option value="banque">Banque</option>
           <option value="cafat">CAFAT</option>
@@ -1261,7 +1264,7 @@ $("#contactForm").onsubmit = async function(e) {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     quartier: v.quartier || "",
-    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim,
+    opt_logement: !!v.opt_logement, opt_taxi: !!v.opt_taxi, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim,
     logement_type: v.opt_logement ? "aparthotel" : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour()
@@ -1381,12 +1384,13 @@ function renderCA() {
     if (d.opt_logement) parType.logement = (parType.logement || 0) + 1;
     if (d.opt_vehicule) parType.vehicule = (parType.vehicule || 0) + 1;
     if (d.opt_navette) parType.navette = (parType.navette || 0) + 1;
+    if (d.opt_taxi) parType.taxi = (parType.taxi || 0) + 1;
     if (d.opt_banque) parType.banque = (parType.banque || 0) + 1;
     if (d.opt_cafat || (d.opt_banque && d.opt_cafat === undefined)) parType.cafat = (parType.cafat || 0) + 1;
     if (d.opt_mutuelle) parType.mutuelle = (parType.mutuelle || 0) + 1;
     if (d.opt_sim) parType.sim = (parType.sim || 0) + 1;
   });
-  const typeLabels = { logement: "🏨 Logement", vehicule: "🚗 Véhicule", navette: "✈️ Transport", banque: "🏦 Banque", cafat: "🏥 CAFAT", mutuelle: "🤝 MDF", sim: "📱 SIM" };
+  const typeLabels = { logement: "🏨 Logement", vehicule: "🚗 Véhicule", navette: "✈️ Transport", taxi: "🚕 Taxi", banque: "🏦 Banque", cafat: "🏥 CAFAT", mutuelle: "🤝 MDF", sim: "📱 SIM" };
   $("#caList").innerHTML = Object.entries(parType).map(([type, count]) =>
     `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
       <span style="font-size:0.9rem">${typeLabels[type] || type}</span>
@@ -1440,6 +1444,7 @@ function renderDossiers() {
       if (d.logement_2mois) l += ", 2e mois";
       besoins.push(l);
     }
+    if (d.opt_taxi) besoins.push("🚕 Taxi Nouméa");
     if (d.opt_vehicule) {
       let v = "Véhicule";
       if (d.vehicule_type) v += ` (${d.vehicule_type})`;
@@ -1539,6 +1544,7 @@ function renderPartners() {
     logement: { label: "🏨 Logement", color: "#f59e0b" },
     vehicule: { label: "🚗 Véhicule", color: "#3b82f6" },
     navette: { label: "✈️ Transport", color: "#8b5cf6" },
+    taxi: { label: "🚕 Taxi", color: "#f97316" },
     banque: { label: "🏦 Banque", color: "#10b981" },
     cafat: { label: "🏥 CAFAT", color: "#ef4444" },
     mutuelle: { label: "🤝 MDF", color: "#14b8a6" },
@@ -1609,6 +1615,7 @@ function generateDevis(d) {
     else desc += " — Sur devis";
     lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prix > 0 ? prix.toLocaleString() + " XPF" : "Sur devis"}</b></td></tr>`);
   }
+  if (d.opt_taxi) { total += PRIX_OPTIONS.taxi; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🚕 Taxi Nouméa</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course</b></td></tr>`); }
   if (d.opt_vehicule) {
     let desc = "🚗 Véhicule";
     let prix = 0;
@@ -1718,6 +1725,7 @@ function renderFicheClient() {
     if (d.logement_2mois) l += ", 2e mois";
     besoins.push(l);
   }
+  if (d.opt_taxi) besoins.push("🚕 Taxi Nouméa");
   if (d.opt_vehicule) {
     let v = "🚗 Véhicule";
     if (d.vehicule_type) v += ` (${d.vehicule_type})`;
@@ -1970,6 +1978,7 @@ const PRIX_OPTIONS = {
   vehicule_van: 350000,
   vehicule_pickup: 315000,
   navette: 6000,
+  taxi: 2500,
   sim: 12000,
   banque: 0
 };
@@ -1996,6 +2005,7 @@ function updateRecap() {
     l += ` — ${prixLogement.toLocaleString()} XPF`;
     opts.push(l);
   }
+  if (v.opt_taxi) { opts.push(`🚕 Taxi Nouméa — ${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course`); total += PRIX_OPTIONS.taxi; }
   if (v.opt_vehicule) {
     let o = "🚗 Véhicule";
     let prixVehicule = 0;
