@@ -912,6 +912,12 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 
   <div class="dashboard-stats" id="dashboardStats"></div>
 
+  <!-- Alertes -->
+  <div id="alertes" class="hidden" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-bottom:24px">
+    <h3 style="color:#92400e;margin-bottom:8px">⚠️ À ne pas oublier</h3>
+    <div id="alertesList"></div>
+  </div>
+
   <details class="admin-section" open>
     <summary>🏢 Demandes organisations (entreprises & collectivités)</summary>
     <div class="section-content">
@@ -1700,8 +1706,49 @@ function renderOrganisations() {
   });
 }
 
+function renderAlertes() {
+  const alertes = [];
+  const today = new Date();
+  
+  db.dossiers.forEach(d => {
+    if (d.statut === "termine") return;
+    
+    if (d.statut === "nouveau") {
+      const created = parseDate(d.createdAt);
+      if (created) {
+        const jours = Math.ceil((today - created) / 86400000);
+        if (jours >= 2) alertes.push(`⏰ ${d.nom} : dossier "nouveau" depuis ${jours} jours — à contacter`);
+      }
+    }
+    
+    if ((d.statut === "nouveau" || d.statut === "contacte") && d.arrivee) {
+      const arrivee = parseDate(d.arrivee);
+      if (arrivee) {
+        const jours = Math.ceil((arrivee - today) / 86400000);
+        if (jours >= 0 && jours <= 7) alertes.push(`✈️ ${d.nom} : arrivée dans ${jours} jour(s) — préparer l'installation`);
+      }
+    }
+    
+    if (d.arrivee) {
+      const a = parseDate(d.arrivee);
+      if (a) {
+        a.setMonth(a.getMonth() + 1);
+        const j = Math.ceil((a - today) / 86400000);
+        if (j <= 30 && j >= 0 && d.statut !== "termine") alertes.push(`🔄 ${d.nom} : proposer le renouvellement du 2e mois (${j} j restants)`);
+      }
+    }
+  });
+  
+  if (alertes.length) {
+    $("#alertes").classList.remove("hidden");
+    $("#alertesList").innerHTML = alertes.map(a => `<div style="padding:6px 0;font-size:0.9rem;color:#92400e">• ${a}</div>`).join("");
+  } else {
+    $("#alertes").classList.add("hidden");
+  }
+}
+
 function renderAdmin() {
-  renderStats(); renderCA(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations();
+  renderStats(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations();
   $("#monEmail").value = db.email || "";
 }
 
