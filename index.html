@@ -475,7 +475,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           <p style="font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:8px">📋 Tarifs options (1er mois) :</p>
           <div style="font-size:0.8rem;color:var(--text-light);line-height:1.6">
             🏨 Apparthotel : dès 270 000 XPF/mois<br>
-            🚕 Taxi Nouméa : dès 2 500 XPF/course<br>
+            🚕 Taxi aparthotel → agence de location : dès 2 500 XPF/course<br>
             🚗 Citadine : dès 140 000 XPF · SUV : dès 290 000 XPF<br>
             ✈️ Navette aéroport : dès 6 000 XPF · 📱 SIM : dès 12 000 XPF<br>
             🏦 Banque : accompagnement · 🏥 CAFAT : démarches d’inscription<br>
@@ -666,7 +666,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+25 000 XPF/mois)</label>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois (tarif prestataire)</label>
             </div>
-            <label class="checkbox-item"><input type="checkbox" name="opt_taxi" id="chk_taxi"> 🚕 Taxi Nouméa — dès 2 500 XPF/course</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_taxi" id="chk_taxi"> 🚕 Taxi aparthotel → agence de location — dès 2 500 XPF/course</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
             <div id="vehicule_opts" class="hidden" style="margin-left:28px;margin-bottom:10px">
               <select name="vehicule_type" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
@@ -1444,7 +1444,7 @@ function renderDossiers() {
       if (d.logement_2mois) l += ", 2e mois";
       besoins.push(l);
     }
-    if (d.opt_taxi) besoins.push("🚕 Taxi Nouméa");
+    if (d.opt_taxi) besoins.push("🚕 Taxi aparthotel → agence de location");
     if (d.opt_vehicule) {
       let v = "Véhicule";
       if (d.vehicule_type) v += ` (${d.vehicule_type})`;
@@ -1615,7 +1615,7 @@ function generateDevis(d) {
     else desc += " — Sur devis";
     lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prix > 0 ? prix.toLocaleString() + " XPF" : "Sur devis"}</b></td></tr>`);
   }
-  if (d.opt_taxi) { total += PRIX_OPTIONS.taxi; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🚕 Taxi Nouméa</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course</b></td></tr>`); }
+  if (d.opt_taxi) { total += PRIX_OPTIONS.taxi; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🚕 Taxi aparthotel → agence de location</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course</b></td></tr>`); }
   if (d.opt_vehicule) {
     let desc = "🚗 Véhicule";
     let prix = 0;
@@ -1725,7 +1725,7 @@ function renderFicheClient() {
     if (d.logement_2mois) l += ", 2e mois";
     besoins.push(l);
   }
-  if (d.opt_taxi) besoins.push("🚕 Taxi Nouméa");
+  if (d.opt_taxi) besoins.push("🚕 Taxi aparthotel → agence de location");
   if (d.opt_vehicule) {
     let v = "🚗 Véhicule";
     if (d.vehicule_type) v += ` (${d.vehicule_type})`;
@@ -2005,7 +2005,7 @@ function updateRecap() {
     l += ` — ${prixLogement.toLocaleString()} XPF`;
     opts.push(l);
   }
-  if (v.opt_taxi) { opts.push(`🚕 Taxi Nouméa — ${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course`); total += PRIX_OPTIONS.taxi; }
+  if (v.opt_taxi) { opts.push(`🚕 Taxi aparthotel → agence de location — ${PRIX_OPTIONS.taxi.toLocaleString()} XPF/course`); total += PRIX_OPTIONS.taxi; }
   if (v.opt_vehicule) {
     let o = "🚗 Véhicule";
     let prixVehicule = 0;
