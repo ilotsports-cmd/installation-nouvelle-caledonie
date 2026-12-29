@@ -1385,24 +1385,48 @@ function renderDossiers() {
 }
 
 function renderPartners() {
-  $("#partnersList").innerHTML = db.partenaires.map(p => `
-    <div class="partner-item">
-      <div>
-        <div class="partner-name">${esc(p.nom)}</div>
-        <div class="partner-type">${p.type} · ${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
+  const types = {
+    logement: { label: "🏨 Logement", color: "#f59e0b" },
+    vehicule: { label: "🚗 Véhicule", color: "#3b82f6" },
+    navette: { label: "✈️ Transport", color: "#8b5cf6" },
+    banque: { label: "🏦 Banque", color: "#10b981" },
+    cafat: { label: "🏥 CAFAT", color: "#ef4444" },
+    sim: { label: "📱 Carte SIM", color: "#ec4899" }
+  };
+  
+  const grouped = {};
+  db.partenaires.forEach(p => {
+    if (!grouped[p.type]) grouped[p.type] = [];
+    grouped[p.type].push(p);
+  });
+  
+  $("#partnersList").innerHTML = Object.entries(grouped).length ? Object.entries(grouped).map(([type, partners]) => {
+    const info = types[type] || { label: type, color: "#64748b" };
+    return `
+      <div style="margin-bottom:20px">
+        <h4 style="color:${info.color};font-size:1rem;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid ${info.color}">${info.label} (${partners.length})</h4>
+        ${partners.map(p => `
+          <div class="partner-item" style="padding:10px 0">
+            <div style="flex:1">
+              <div class="partner-name">${esc(p.nom)}</div>
+              <div class="partner-type">${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
+              ${p.fichier ? `<div style="font-size:0.75rem;color:var(--success)">📎 ${esc(p.fichier)}</div>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <select class="btn btn-outline btn-sm" data-pstatus="${p.id}" style="width:auto">
+                <option value="disponible" ${!p.statut || p.statut==="disponible"?"selected":""}>✅</option>
+                <option value="reserve" ${p.statut==="reserve"?"selected":""}>🔒</option>
+                <option value="indisponible" ${p.statut==="indisponible"?"selected":""}>❌</option>
+              </select>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer">📎<input type="file" data-pfile="${p.id}" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden"></label>
+              <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button>
+            </div>
+          </div>
+        `).join("")}
       </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <select class="btn btn-outline btn-sm" data-pstatus="${p.id}" style="width:auto">
-          <option value="disponible" ${!p.statut || p.statut==="disponible"?"selected":""}>✅</option>
-          <option value="reserve" ${p.statut==="reserve"?"selected":""}>🔒</option>
-          <option value="indisponible" ${p.statut==="indisponible"?"selected":""}>❌</option>
-        </select>
-        <label class="btn btn-outline btn-sm" style="cursor:pointer">📎<input type="file" data-pfile="${p.id}" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden"></label>
-        ${p.fichier ? `<span style="font-size:0.7rem;color:var(--success)">✓</span>` : ""}
-        <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button>
-      </div>
-    </div>
-  `).join("") || `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun prestataire.</p>`;
+    `;
+  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun prestataire.</p>`;
+  
   $$("[data-out]").forEach(b => b.onclick = () => { db.partenaires = db.partenaires.filter(p => p.id !== b.dataset.out); save(); renderAdmin(); });
   $$("[data-pstatus]").forEach(s => s.onchange = () => { const p = db.partenaires.find(x => x.id === s.dataset.pstatus); if (p) { p.statut = s.value; save(); renderAdmin(); } });
   $$("[data-pfile]").forEach(inp => inp.onchange = function() {
