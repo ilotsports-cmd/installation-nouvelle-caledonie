@@ -668,6 +668,11 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <h4 style="color:var(--primary);margin-bottom:6px;font-size:0.85rem">📋 Récapitulatif</h4>
             <div id="recapContent" style="font-size:0.8rem;color:var(--text-light)"></div>
           </div>
+          <div id="prixTotal" style="background:linear-gradient(135deg,#f97316,#fb923c);border-radius:12px;padding:16px;margin:14px 0;text-align:center;color:white">
+            <div style="font-size:0.85rem;opacity:0.9;margin-bottom:4px">Votre estimation</div>
+            <div id="prixTotalMontant" style="font-size:1.8rem;font-weight:900">—</div>
+            <div style="font-size:0.75rem;opacity:0.8;margin-top:4px">Tarifs indicatifs, devis personnalisé sur demande</div>
+          </div>
           <label class="checkbox-item">
             <input type="checkbox" required>
             J'accepte d'être recontacté.
@@ -1783,22 +1788,62 @@ $("#btnImport").onclick = () => $("#fileInput").click();
 $("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 // ========== RÉCAPITULATIF DYNAMIQUE ==========
+const PRIX_OPTIONS = {
+  logement_1sem: 50000,
+  logement_2mois: 80000,
+  vehicule_1mois: 60000,
+  vehicule_2mois: 90000,
+  navette: 15000,
+  sim: 10000,
+  banque: 0 // Inclus
+};
+
 function updateRecap() {
   const form = $("#contactForm");
   if (!form) return;
   const v = Object.fromEntries(new FormData(form));
   const lines = [];
+  
+  // Prix de base du pack
+  const packPrix = {
+    essentiel: 80000,
+    confort: 180000,
+    premium: 300000
+  };
+  let total = packPrix[v.pack] || 180000;
+  
   lines.push(`<b>Pack :</b> ${(PACKS[v.pack]||PACKS.confort).nom}`);
   if (v.arrivee) lines.push(`<b>Arrivée :</b> ${fr(v.arrivee)}`);
   if (v.quartier) lines.push(`<b>Quartier :</b> ${esc(v.quartier)}`);
+  
   const opts = [];
-  if (v.opt_logement) { let l = "🏨"; if (v.logement_type) l += `(${v.logement_type.replace("_"," ")})`; if (v.logement_2mois) l += "+2mois"; opts.push(l); }
-  if (v.opt_vehicule) { let o = "🚗"; if (v.vehicule_type) o += `(${v.vehicule_type})`; if (v.vehicule_2mois) o += "+2mois"; opts.push(o); }
-  if (v.opt_navette) opts.push("✈️");
-  if (v.opt_banque) opts.push("🏦");
-  if (v.opt_sim) opts.push("📱");
-  if (opts.length) lines.push(`<b>Besoins :</b> ${opts.join(" ")}`);
-  $("#recapContent").innerHTML = lines.join(" · ");
+  if (v.opt_logement) {
+    let l = "🏨 Logement";
+    if (v.logement_type) l += ` (${v.logement_type.replace("_"," ")})`;
+    if (v.logement_cuisine) l += " +cuisine";
+    if (v.logement_meuble) l += " +meublé";
+    if (v.logement_2mois) { l += " +2e mois"; total += PRIX_OPTIONS.logement_2mois; }
+    else total += PRIX_OPTIONS.logement_1sem;
+    opts.push(l);
+  }
+  if (v.opt_vehicule) {
+    let o = "🚗 Véhicule";
+    if (v.vehicule_type) o += ` (${v.vehicule_type})`;
+    if (v.vehicule_2mois) { o += " +2e mois"; total += PRIX_OPTIONS.vehicule_2mois; }
+    else total += PRIX_OPTIONS.vehicule_1mois;
+    opts.push(o);
+  }
+  if (v.opt_navette) { opts.push("✈️ Transfert aéroport"); total += PRIX_OPTIONS.navette; }
+  if (v.opt_banque) opts.push("🏦 Banque + CAFAT");
+  if (v.opt_sim) { opts.push("📱 Carte SIM"); total += PRIX_OPTIONS.sim; }
+  
+  if (opts.length) lines.push(`<b>Besoins :</b> ${opts.join(" · ")}`);
+  if (v.budget) lines.push(`<b>Budget logement :</b> ${v.budget} XPF/mois`);
+  
+  $("#recapContent").innerHTML = lines.join("<br>");
+  
+  // Afficher le prix total
+  $("#prixTotalMontant").textContent = total.toLocaleString() + " XPF";
 }
 document.addEventListener("change", function(e) { if (e.target.closest("#contactForm")) updateRecap(); });
 document.addEventListener("input", function(e) { if (e.target.closest("#contactForm")) updateRecap(); });
