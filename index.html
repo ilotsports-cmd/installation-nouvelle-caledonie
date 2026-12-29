@@ -689,6 +689,34 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             <label class="checkbox-item"><input type="checkbox" name="b2b_logement_long"> 🏠 Logement long terme (plusieurs mois)</label>
             <label class="checkbox-item"><input type="checkbox" name="b2b_logement_groupe"> 👥 Logement en groupe (plusieurs personnes ensemble)</label>
           </div>
+          <div id="b2b_logement_details" class="hidden" style="margin-left:28px;margin-bottom:16px">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="b2b_nb_logements">Nombre de logements nécessaires *</label>
+                <input type="number" id="b2b_nb_logements" name="b2b_nb_logements" min="1" max="100" placeholder="Ex: 15">
+              </div>
+              <div class="form-group">
+                <label for="b2b_type_hebergement">Type d'hébergement souhaité *</label>
+                <select id="b2b_type_hebergement" name="b2b_type_hebergement">
+                  <option value="">Sélectionnez...</option>
+                  <option value="partage">👥 Partagé (2-4 pers./logement)</option>
+                  <option value="individuel">🚪 Individuel (1 pers./logement)</option>
+                  <option value="groupe">🏢 Même établissement (résidence/hôtel)</option>
+                  <option value="indifferent">🤷 Indifférent</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="b2b_proximite">Proximité souhaitée</label>
+              <select id="b2b_proximite" name="b2b_proximite">
+                <option value="">Sélectionnez...</option>
+                <option value="meme_quartier">📍 Même quartier que le travail</option>
+                <option value="centre">🏙️ Centre-ville de Nouméa</option>
+                <option value="anse_vata">🏖️ Anse Vata / Baie des Citrons</option>
+                <option value="indifferent">🤷 Indifférent</option>
+              </select>
+            </div>
+          </div>
           <div class="form-group">
             <label>Besoins en transport & véhicule *</label>
             <label class="checkbox-item"><input type="checkbox" name="b2b_transfert"> ✈️ Transfert aéroport (groupe)</label>
@@ -1026,6 +1054,16 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catc
 $("#chk_logement").onchange = function() { $("#logement_opts").classList.toggle("hidden", !this.checked); };
 $("#chk_vehicule").onchange = function() { $("#vehicule_opts").classList.toggle("hidden", !this.checked); };
 
+// Afficher les détails logement B2B si une option logement est cochée
+document.addEventListener("change", function(e) {
+  if (e.target.name && e.target.name.startsWith("b2b_logement")) {
+    const form = e.target.closest("#b2bForm");
+    if (!form) return;
+    const anyChecked = form.querySelector('input[name="b2b_logement_court"]:checked, input[name="b2b_logement_long"]:checked, input[name="b2b_logement_groupe"]:checked');
+    $("#b2b_logement_details").classList.toggle("hidden", !anyChecked);
+  }
+});
+
 $("#contactForm").onsubmit = function(e) {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(this));
@@ -1083,6 +1121,9 @@ $("#b2bForm").onsubmit = function(e) {
       logement_court: !!v.b2b_logement_court,
       logement_long: !!v.b2b_logement_long,
       logement_groupe: !!v.b2b_logement_groupe,
+      nb_logements: parseInt(v.b2b_nb_logements) || 0,
+      type_hebergement: v.b2b_type_hebergement || "",
+      proximite: v.b2b_proximite || "",
       transfert: !!v.b2b_transfert,
       vehicules: !!v.b2b_vehicules,
       navette: !!v.b2b_navette,
@@ -1342,6 +1383,9 @@ function renderB2B() {
     if (d.besoins.logement_court) besoins.push("Logement court");
     if (d.besoins.logement_long) besoins.push("Logement long");
     if (d.besoins.logement_groupe) besoins.push("Logement groupe");
+    if (d.besoins.nb_logements) besoins.push(`${d.besoins.nb_logements} logement(s)`);
+    if (d.besoins.type_hebergement) besoins.push(d.besoins.type_hebergement);
+    if (d.besoins.proximite) besoins.push(d.besoins.proximite);
     if (d.besoins.transfert) besoins.push("Transfert");
     if (d.besoins.vehicules) besoins.push("Véhicules");
     if (d.besoins.navette) besoins.push("Navette");
