@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil Nouméa | Pack Sérénité — Arrivez l'esprit libre</title>
+<title>Cap Nouméa | Pack Sérénité — Arrivez l'esprit libre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -380,7 +380,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 
 <nav id="mainNav">
   <div class="wrap">
-    <div class="logo"><span class="wave">🌊</span> Accueil Nouméa</div>
+    <div class="logo"><span class="wave">🌊</span> Cap Nouméa</div>
     <div class="nav-actions">
       <a href="#packs">Packs</a>
       <a href="#comment">Comment</a>
@@ -919,7 +919,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
     <summary>✉️ Email type prestataires</summary>
     <div class="section-content">
       <div style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:10px;padding:16px;margin-bottom:12px;font-size:0.85rem;line-height:1.6">
-        <b>Objet :</b> Proposition de partenariat — Accueil Nouméa<br><br>
+        <b>Objet :</b> Proposition de partenariat — Cap Nouméa<br><br>
         Bonjour,<br><br>
         Je m'appelle Nicolas Richette et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.<br><br>
         <b>Le concept :</b> Un client me contacte une seule fois. Je m'occupe de tout en arrière-plan : je contacte les professionnels agréés comme vous. Le client paie directement les prestations. Je perçois un forfait de service.<br><br>
@@ -954,10 +954,10 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
 
 <footer>
   <div class="wrap">
-    <p class="logo">🌊 Accueil Nouméa</p>
+    <p class="logo">🌊 Cap Nouméa</p>
     <p>Un seul contact, tout est organisé</p>
     <p style="margin-top:8px">Nouméa, Nouvelle-Calédonie</p>
-    <p style="margin-top:16px;font-size:0.8rem;opacity:0.5">© 2024 Accueil Nouméa</p>
+    <p style="margin-top:16px;font-size:0.8rem;opacity:0.5">© 2024 Cap Nouméa</p>
     <p style="margin-top:8px"><a href="#" id="btn-admin-footer" style="color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.75rem">Espace pro</a></p>
   </div>
 </footer>
@@ -968,8 +968,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const KEY = "accueil_noumea_v11";
-const CODE_KEY = "accueil_noumea_code";
+const KEY = "cap_noumea_v12";
+const CODE_KEY = "cap_noumea_code";
 const DEFAULT_CODE = "nicolas2025";
 
 const jour = (n=0) => { const x = new Date(Date.now()+n*864e5); return new Date(x - x.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
@@ -1027,7 +1027,7 @@ $("#btnCopyEmail").onclick = function() {
 $("#btnNewPartnerEmail").onclick = function() {
   const email = $("#newPartnerEmail").value.trim();
   if (!email) { alert("Entrez l'email."); return; }
-  const s = encodeURIComponent("Proposition de partenariat — Accueil Nouméa");
+  const s = encodeURIComponent("Proposition de partenariat — Cap Nouméa");
   const body = encodeURIComponent(`Bonjour,\n\nJe m'appelle Nicolas Richette et je développe un service d'accompagnement pour les personnes qui s'installent en Nouvelle-Calédonie.\n\nLe concept : un client me contacte une seule fois. Je m'occupe de tout en arrière-plan. Le client paie directement les prestations. Je perçois un forfait de service.\n\nCe que je vous propose :\n1. Vos tarifs\n2. Commission 2e mois (10-15%)\n3. Mise en relation avec des clients qualifiés\n\nSeriez-vous disponible pour en discuter ?\n\nCordialement,\nNicolas Richette`);
   window.location.href = `mailto:${email}?subject=${s}&body=${body}`;
 };
@@ -1362,7 +1362,7 @@ function renderPropositions() {
   $$("[data-pcontact]").forEach(b => b.onclick = () => {
     const p = db.propositions.find(x => x.id === b.dataset.pcontact);
     if (!p) return;
-    const s = encodeURIComponent(`Votre proposition — Accueil Nouméa`);
+    const s = encodeURIComponent(`Votre proposition — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${p.nom},\n\nNous avons bien reçu votre proposition pour ${p.type}.\n\n1er mois : ${p.mois1.toLocaleString()} XPF\n2e mois : ${p.mois2.toLocaleString()} XPF\n\nNous revenons vers vous rapidement.\n\nÀ très vite,\nNicolas Richette`);
     window.location.href = `mailto:${p.contact}?subject=${s}&body=${body}`;
   });
@@ -1424,7 +1424,7 @@ function renderB2B() {
   $$("[data-b2bcontact]").forEach(b => b.onclick = () => {
     const d = db.b2b.find(x => x.id === b.dataset.b2bcontact);
     if (!d) return;
-    const s = encodeURIComponent(`Votre demande B2B — Accueil Nouméa`);
+    const s = encodeURIComponent(`Votre demande B2B — Cap Nouméa`);
     const body = encodeURIComponent(`Bonjour ${d.contact},\n\nNous avons bien reçu votre demande pour ${d.nombre} personne(s) avec une arrivée le ${fr(d.date)}.\n\nNous revenons vers vous sous 24h avec une proposition personnalisée.\n\nÀ très vite,\nNicolas Richette`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
