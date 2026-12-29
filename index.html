@@ -466,7 +466,8 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
         <ul style="list-style:none;margin-bottom:20px">
           <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Appel de préparation</li>
           <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Mise en relation avec professionnels agréés</li>
-          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Dossier bancaire + contacts CAFAT</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Ouverture de compte bancaire</li>
+          <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Démarches CAFAT et mise en relation MDF</li>
           <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Email de préparation personnalisé</li>
           <li style="padding:8px 0;display:flex;gap:8px;font-size:0.9rem"><span style="color:var(--success);font-weight:bold">✓</span> Un seul contact pour tout</li>
         </ul>
@@ -476,7 +477,8 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
             🏨 Apparthotel : dès 270 000 XPF/mois<br>
             🚗 Citadine : dès 140 000 XPF · SUV : dès 290 000 XPF<br>
             ✈️ Navette aéroport : dès 6 000 XPF · 📱 SIM : dès 12 000 XPF<br>
-            🏦 Banque + CAFAT : Inclus
+            🏦 Banque : accompagnement · 🏥 CAFAT : démarches d’inscription<br>
+            🤝 Mutuelle des Fonctionnaires (MDF) : mise en relation
           </div>
         </div>
         <p style="text-align:center;color:var(--text-light);font-size:0.85rem">Cochez vos options ci-dessous pour voir le prix total se calculer en direct.<br><span style="font-size:0.8rem">2e mois : tarif prestataire</span></p>
@@ -563,9 +565,14 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1000px;margin:0 auto">
         <div class="dual-card animate-fade-left" style="background:white;padding:24px;border-radius:16px;box-shadow:var(--shadow)">
-          <h3 style="color:var(--primary);margin-bottom:12px">🏦 CAFAT</h3>
-          <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:12px">Caisse des allocations familiales : assurance maladie, allocations, démarches.</p>
+          <h3 style="color:var(--primary);margin-bottom:12px">🏥 CAFAT</h3>
+          <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:12px">Sécurité sociale calédonienne : assurance maladie, retraite et prestations familiales.</p>
           <a href="https://www.cafat.nc" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.9rem">cafat.nc →</a>
+        </div>
+        <div class="dual-card animate-fade-left" style="background:white;padding:24px;border-radius:16px;box-shadow:var(--shadow)">
+          <h3 style="color:var(--primary);margin-bottom:12px">🤝 Mutuelle des Fonctionnaires</h3>
+          <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:12px">Complémentaire santé MDF pour les fonctionnaires et agents des services publics. Mise en relation proposée.</p>
+          <a href="https://www.mdf.nc" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.9rem">mdf.nc →</a>
         </div>
         <div class="dual-card animate-fade-left" style="background:white;padding:24px;border-radius:16px;box-shadow:var(--shadow)">
           <h3 style="color:var(--primary);margin-bottom:12px">🏛️ Province Sud</h3>
@@ -582,6 +589,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           <ul style="font-size:0.85rem;color:var(--text-light);line-height:1.8;list-style:none;padding:0">
             <li>✓ Ouvrir un compte bancaire</li>
             <li>✓ S'inscrire à la CAFAT</li>
+            <li>✓ Compléter avec une mutuelle si besoin (MDF pour les fonctionnaires)</li>
             <li>✓ Souscrire une assurance</li>
             <li>✓ Carte SIM / téléphone</li>
             <li>✓ Inscription école (si enfants)</li>
@@ -671,7 +679,9 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="vehicule_2mois"> 📅 Ajouter le 2e mois (tarif prestataire)</label>
             </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Transfert aéroport — dès 6 000 XPF/trajet</label>
-            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Banque + CAFAT — Inclus</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Ouverture de compte bancaire — Accompagnement</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_cafat"> 🏥 CAFAT — Démarches d’inscription</label>
+            <label class="checkbox-item"><input type="checkbox" name="opt_mutuelle"> 🤝 Mutuelle des Fonctionnaires (MDF) — Mise en relation</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_sim"> 📱 Carte SIM (1 mois) — dès 12 000 XPF</label>
           </div>
           <div class="form-row">
@@ -1005,6 +1015,7 @@ footer .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color:
           <option value="navette">Transport</option>
           <option value="banque">Banque</option>
           <option value="cafat">CAFAT</option>
+          <option value="mutuelle">Mutuelle</option>
         </select>
         <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Ajouter</button>
       </form>
@@ -1090,7 +1101,8 @@ const DEFAULT_PARTNERS = [
   { id: "p3", nom: "Hôtel A", email: "hotel@exemple.nc", type: "logement", agre: true },
   { id: "p4", nom: "Hôtel B", email: "hotel2@exemple.nc", type: "logement", agre: true },
   { id: "p5", nom: "Transporteur A", email: "transpo@exemple.nc", type: "navette", agre: true },
-  { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true }
+  { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true },
+  { id: "p7", nom: "Mutuelle des Fonctionnaires (MDF)", email: "", type: "mutuelle", tel: "27 28 21", agre: true }
 ];
 
 function getCode() { return localStorage.getItem(CODE_KEY) || DEFAULT_CODE; }
@@ -1249,7 +1261,7 @@ $("#contactForm").onsubmit = async function(e) {
     id: uid(), nom: v.nom, email: v.email, tel: v.tel,
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     quartier: v.quartier || "",
-    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_sim: !!v.opt_sim,
+    opt_logement: !!v.opt_logement, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim,
     logement_type: v.opt_logement ? "aparthotel" : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
     vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour()
@@ -1370,11 +1382,14 @@ function renderCA() {
     if (d.opt_vehicule) parType.vehicule = (parType.vehicule || 0) + 1;
     if (d.opt_navette) parType.navette = (parType.navette || 0) + 1;
     if (d.opt_banque) parType.banque = (parType.banque || 0) + 1;
+    if (d.opt_cafat || (d.opt_banque && d.opt_cafat === undefined)) parType.cafat = (parType.cafat || 0) + 1;
+    if (d.opt_mutuelle) parType.mutuelle = (parType.mutuelle || 0) + 1;
     if (d.opt_sim) parType.sim = (parType.sim || 0) + 1;
   });
+  const typeLabels = { logement: "🏨 Logement", vehicule: "🚗 Véhicule", navette: "✈️ Transport", banque: "🏦 Banque", cafat: "🏥 CAFAT", mutuelle: "🤝 MDF", sim: "📱 SIM" };
   $("#caList").innerHTML = Object.entries(parType).map(([type, count]) =>
     `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
-      <span style="font-size:0.9rem">${type === "logement" ? "🏨 Logement" : type === "vehicule" ? "🚗 Véhicule" : type === "navette" ? "✈️ Transport" : type === "banque" ? "🏦 Banque" : "📱 SIM"}</span>
+      <span style="font-size:0.9rem">${typeLabels[type] || type}</span>
       <b>${count} réservation(s)</b>
     </div>`
   ).join("") || `<p style="color:var(--text-light);text-align:center;padding:12px">Aucune réservation.</p>`;
@@ -1432,7 +1447,9 @@ function renderDossiers() {
       besoins.push(v);
     }
     if (d.opt_navette) besoins.push("Transfert aéroport");
-    if (d.opt_banque) besoins.push("Banque + CAFAT");
+    if (d.opt_banque) besoins.push(d.opt_cafat === undefined ? "Banque + CAFAT" : "🏦 Banque");
+    if (d.opt_cafat) besoins.push("🏥 CAFAT");
+    if (d.opt_mutuelle) besoins.push("🤝 MDF");
     if (d.opt_sim) besoins.push("Carte SIM");
     
     return `<div class="dossier-card status-${d.statut}">
@@ -1524,6 +1541,7 @@ function renderPartners() {
     navette: { label: "✈️ Transport", color: "#8b5cf6" },
     banque: { label: "🏦 Banque", color: "#10b981" },
     cafat: { label: "🏥 CAFAT", color: "#ef4444" },
+    mutuelle: { label: "🤝 MDF", color: "#14b8a6" },
     sim: { label: "📱 Carte SIM", color: "#ec4899" }
   };
   
@@ -1542,7 +1560,7 @@ function renderPartners() {
           <div class="partner-item" style="padding:10px 0">
             <div style="flex:1">
               <div class="partner-name">${esc(p.nom)}</div>
-              <div class="partner-type">${esc(p.email)}${p.tel ? " · " + esc(p.tel) : ""}</div>
+              <div class="partner-type">${esc(p.email)}${p.tel ? (p.email ? " · " : "") + esc(p.tel) : ""}</div>
               ${p.fichier ? `<div style="font-size:0.75rem;color:var(--success)">📎 ${esc(p.fichier)}</div>` : ""}
             </div>
             <div style="display:flex;gap:6px;align-items:center">
@@ -1605,7 +1623,12 @@ function generateDevis(d) {
     lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prix > 0 ? prix.toLocaleString() + " XPF" : "Sur devis"}</b></td></tr>`);
   }
   if (d.opt_navette) { total += PRIX_OPTIONS.navette; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">✈️ Transfert aéroport</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.navette.toLocaleString()} XPF</b></td></tr>`); }
-  if (d.opt_banque) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🏦 Ouverture compte bancaire + CAFAT</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Inclus</b></td></tr>`);
+  if (d.opt_banque && d.opt_cafat === undefined) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🏦 Ouverture compte bancaire + CAFAT</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Accompagnement</b></td></tr>`);
+  else {
+    if (d.opt_banque) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🏦 Ouverture compte bancaire</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Accompagnement</b></td></tr>`);
+    if (d.opt_cafat) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🏥 Démarches CAFAT</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Accompagnement</b></td></tr>`);
+  }
+  if (d.opt_mutuelle) lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">🤝 Mise en relation Mutuelle des Fonctionnaires (MDF)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>Mise en relation</b></td></tr>`);
   if (d.opt_sim) { total += PRIX_OPTIONS.sim; lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">📱 Carte SIM téléphone (1 mois)</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${PRIX_OPTIONS.sim.toLocaleString()} XPF</b></td></tr>`); }
   
   const devisHTML = `
@@ -1702,7 +1725,9 @@ function renderFicheClient() {
     besoins.push(v);
   }
   if (d.opt_navette) besoins.push("✈️ Transfert aéroport");
-  if (d.opt_banque) besoins.push("🏦 Banque + CAFAT");
+  if (d.opt_banque) besoins.push(d.opt_cafat === undefined ? "🏦 Banque + CAFAT" : "🏦 Banque");
+  if (d.opt_cafat) besoins.push("🏥 CAFAT");
+  if (d.opt_mutuelle) besoins.push("🤝 MDF");
   if (d.opt_sim) besoins.push("📱 Carte SIM");
   
   $("#ficheContent").innerHTML = `
@@ -1987,7 +2012,9 @@ function updateRecap() {
     opts.push(o);
   }
   if (v.opt_navette) { opts.push(`✈️ Transfert aéroport — ${PRIX_OPTIONS.navette.toLocaleString()} XPF`); total += PRIX_OPTIONS.navette; }
-  if (v.opt_banque) opts.push("🏦 Banque + CAFAT — Inclus");
+  if (v.opt_banque) opts.push("🏦 Ouverture de compte bancaire — Accompagnement");
+  if (v.opt_cafat) opts.push("🏥 CAFAT — Démarches d’inscription");
+  if (v.opt_mutuelle) opts.push("🤝 Mutuelle des Fonctionnaires (MDF) — Mise en relation");
   if (v.opt_sim) { opts.push(`📱 Carte SIM — ${PRIX_OPTIONS.sim.toLocaleString()} XPF`); total += PRIX_OPTIONS.sim; }
   
   if (opts.length) lines.push(`<b>Options :</b><br>${opts.join("<br>")}`);
