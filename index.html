@@ -1076,6 +1076,10 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
           <option value="cafat">CAFAT</option>
           <option value="mutuelle">Mutuelle</option>
         </select>
+        <input name="tel" placeholder="Téléphone (optionnel)" style="grid-column:1/-1">
+        <input name="adresse" placeholder="Adresse (optionnel)" style="grid-column:1/-1">
+        <input name="details" placeholder="Détails utiles : véhicules, appartement, services... (optionnel)" style="grid-column:1/-1">
+        <input name="source" type="url" placeholder="Site ou source (optionnel)" style="grid-column:1/-1">
         <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Ajouter</button>
       </form>
     </div>
@@ -1190,14 +1194,41 @@ const STATUTS = {
 };
 
 const DEFAULT_PARTNERS = [
-  { id: "p1", nom: "Loueur A", email: "loueur@exemple.nc", type: "vehicule", agre: true },
-  { id: "p2", nom: "Loueur B", email: "loueur2@exemple.nc", type: "vehicule", agre: true },
-  { id: "p3", nom: "Hôtel A", email: "hotel@exemple.nc", type: "logement", agre: true },
-  { id: "p4", nom: "Hôtel B", email: "hotel2@exemple.nc", type: "logement", agre: true },
-  { id: "p5", nom: "Transporteur A", email: "transpo@exemple.nc", type: "navette", agre: true },
+  { id: "hertz-nc", nom: "Hertz Nouvelle-Calédonie", email: "ducos@hertz.nc", type: "vehicule", tel: "+687 26 18 22", adresse: "2 rue Fleming, Ducos, Nouméa", details: "Citadines, SUV, 4x4, minibus, utilitaires, électriques/hybrides. Agences Nouméa, Ducos, Koné et Tontouta.", source: "https://www.hertz.nc/", agre: true },
+  { id: "europcar-noumea", nom: "Europcar Nouméa", email: "", type: "vehicule", tel: "+687 28 48 00 / +687 23 20 20", adresse: "128 route de l’Anse-Vata, Nouméa", details: "Citadines, SUV, pick-up, minibus et utilitaires. Livraison gratuite dans les hôtels de l’Anse Vata et de la baie des Citrons.", source: "https://www.europcar.nc/agences/noumea", agre: true },
+  { id: "avis-nc", nom: "Avis Nouvelle-Calédonie", email: "avis@avis.nc", type: "vehicule", tel: "+687 28 32 32", adresse: "12 rue Lavoisier, Ducos, Nouméa", details: "Agences Ducos, Anse Vata, Quai Ferry, Koné, Tontouta et Magenta. Livraison possible dans les hôtels de Nouméa.", source: "https://www.avis.nc/", agre: true },
+  { id: "point-rouge", nom: "Point Rouge Location", email: "reservation@pointrouge.com", type: "vehicule", tel: "+687 28 59 20", adresse: "96 avenue du Général de Gaulle, Baie de l’Orphelinat, 98800 Nouméa", details: "Tourisme, SUV, 4x4, minibus, utilitaires et véhicules électriques. Location longue durée et assistance 24h/24.", source: "https://www.pointrouge.com/", agre: true },
+  { id: "appartel-24", nom: "Appartel 24", email: "sci22@lagoon.nc", type: "logement", tel: "+687 78 33 25", adresse: "24 rue Eugène Porcheron, Quartier Latin, 98800 Nouméa", details: "19 appartements du studio au F3, cuisine équipée, rooftop et parking gratuit. À partir de 3 550 F CFP/nuit, à confirmer.", source: "https://www.appartel24.nc/", agre: true },
+  { id: "chateau-royal", nom: "Château Royal Beach Resort & Spa", email: "reception@chateau-royal.nc", type: "logement", tel: "+687 29 64 00", adresse: "140 Promenade Roger Laroque, Anse Vata, Nouméa", details: "Suites équipées, bord de mer et séjours longs possibles.", source: "https://www.hotelchateauroyal.nc/", agre: true },
+  { id: "ramada-noumea", nom: "Ramada Nouméa Hotel & Suites", email: "info@ramadanoumea.com", type: "logement", tel: "+687 23 90 00", adresse: "7 rue Louis Blériot, Anse Vata, 98800 Nouméa", details: "Chambres et appartements jusqu’à trois chambres, piscine et restaurant.", source: "https://ramadanoumea.com/contacts/", agre: true },
+  { id: "casa-del-sole", nom: "La Casa Del Sole", email: "resa@casadelsole.nc", type: "logement", tel: "+687 25 87 00 / +687 95 02 88", adresse: "10 route de l’Aquarium, Baie des Citrons, 98800 Nouméa", details: "127 appartements avec une ou deux chambres, vue mer et location courte ou longue durée.", source: "https://www.casadelsole.nc/contact", agre: true },
+  { id: "hotel-du-centre", nom: "Hôtel du Centre Nouméa", email: "reservation@hotelducentre.nc", type: "logement", tel: "+687 23 07 00", adresse: "30 route de la Baie des Dames, Le Centre, Ducos, BP 27896, 98863 Nouméa Cedex", details: "Studios de 30 m² et lofts de 60 m², cuisine équipée, lave-linge/sèche-linge, conciergerie et navette.", source: "https://hotelducentre.nc/fr/reservation", agre: true },
+  { id: "marina-beach", nom: "Résidence Marina Beach Hotel", email: "reservation@marinabeach.nc", type: "logement", tel: "+687 28 76 33 / +687 74 73 89", adresse: "4 rue Auguste Page, Baie des Citrons, 98800 Nouméa", details: "Studios, F1, F2 et F3 avec kitchenette, court et long séjour, proche de la plage.", source: "https://marinabeach.nc/fr/", agre: true },
   { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true },
   { id: "p7", nom: "Mutuelle des Fonctionnaires (MDF)", email: "", type: "mutuelle", tel: "27 28 21", agre: true }
 ];
+const freshPartners = () => DEFAULT_PARTNERS.map(p => ({ ...p }));
+const PLACEHOLDER_PARTNERS = [
+  { id: "p1", nom: "Loueur A", email: "loueur@exemple.nc" },
+  { id: "p2", nom: "Loueur B", email: "loueur2@exemple.nc" },
+  { id: "p3", nom: "Hôtel A", email: "hotel@exemple.nc" },
+  { id: "p4", nom: "Hôtel B", email: "hotel2@exemple.nc" },
+  { id: "p5", nom: "Transporteur A", email: "transpo@exemple.nc" }
+];
+const mergePartners = current => {
+  if (!Array.isArray(current)) return freshPartners();
+  let list = current.map(p => ({ ...p }));
+  PLACEHOLDER_PARTNERS.forEach(ph => {
+    const existing = list.find(x => x.id === ph.id);
+    if (existing && existing.nom === ph.nom && existing.email === ph.email) list = list.filter(x => x.id !== ph.id);
+  });
+  DEFAULT_PARTNERS.forEach(p => {
+    const existing = list.find(x => x.id === p.id);
+    if (!existing) list.push({ ...p });
+    else ["tel", "adresse", "details", "source"].forEach(k => { if (!existing[k] && p[k]) existing[k] = p[k]; });
+  });
+  return list;
+};
 
 const DEFAULT_PROSPECTS = [
   { id: "gouv-nc", organisation: "Gouvernement de la Nouvelle-Calédonie", type: "collectivite", contact: "Formulaire de contact en ligne", email: "", tel: "+687 24 65 65", adresse: "Immeuble le Lys Rouge, angle des rues Galliéni et Anatole France, BP M2, 98849 Nouméa Cedex", source: "https://gouv.nc/webform/contactez-nous", notes: "Fort potentiel expat — recrutement de fonctionnaires et agents mobiles." },
@@ -1369,12 +1400,12 @@ function undo() {
   save(); renderAdmin(); alert("Action annulée.");
 }
 
-let db = { dossiers: [], partenaires: [], propositions: [], b2b: [], prospects: freshProspects(), email: COMPANY.email, telephone: COMPANY.telephone };
+let db = { dossiers: [], partenaires: freshPartners(), propositions: [], b2b: [], prospects: freshProspects(), email: COMPANY.email, telephone: COMPANY.telephone };
 try {
   const saved = localStorage.getItem(KEY);
-  if (saved) { db = JSON.parse(saved); db.prospects = mergeProspects(db.prospects); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
-  else { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
-} catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
+  if (saved) { db = JSON.parse(saved); db.prospects = mergeProspects(db.prospects); db.partenaires = mergePartners(db.partenaires); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; }
+  else { db.partenaires = freshPartners(); db.prospects = freshProspects(); }
+} catch(e) { db.partenaires = freshPartners(); db.prospects = freshProspects(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
 async function supabaseRpc(fn, params) {
@@ -1867,7 +1898,7 @@ function renderDossiers() {
 
 function renderPartners() {
   const types = {
-    logement: { label: "🏨 Logement", color: "#f59e0b" },
+    logement: { label: "🏨 Logement / appart-hôtel", color: "#f59e0b" },
     vehicule: { label: "🚗 Véhicule", color: "#3b82f6" },
     navette: { label: "✈️ Transport", color: "#8b5cf6" },
     taxi: { label: "🚕 Taxi", color: "#f97316" },
@@ -1893,16 +1924,19 @@ function renderPartners() {
             <div style="flex:1">
               <div class="partner-name">${esc(p.nom)}</div>
               <div class="partner-type">${esc(p.email)}${p.tel ? (p.email ? " · " : "") + esc(p.tel) : ""}</div>
+              ${p.adresse ? `<div class="partner-type">${esc(p.adresse)}</div>` : ""}
+              ${p.details ? `<div style="font-size:0.75rem;color:var(--text-light);margin-top:4px">${esc(p.details)}</div>` : ""}
+              ${p.source && /^https?:\/\//.test(p.source) ? `<a href="${esc(p.source)}" target="_blank" rel="noopener" style="font-size:0.75rem;color:var(--accent)">Site / source ↗</a>` : ""}
               ${p.fichier ? `<div style="font-size:0.75rem;color:var(--success)">📎 ${esc(p.fichier)}</div>` : ""}
             </div>
             <div style="display:flex;gap:6px;align-items:center">
-              <select class="btn btn-outline btn-sm" data-pstatus="${p.id}" style="width:auto">
+              <select class="btn btn-outline btn-sm" data-pstatus="${esc(p.id)}" style="width:auto">
                 <option value="disponible" ${!p.statut || p.statut==="disponible"?"selected":""}>✅</option>
                 <option value="reserve" ${p.statut==="reserve"?"selected":""}>🔒</option>
                 <option value="indisponible" ${p.statut==="indisponible"?"selected":""}>❌</option>
               </select>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer">📎<input type="file" data-pfile="${p.id}" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden"></label>
-              <button class="btn btn-outline btn-sm" data-out="${p.id}" style="color:#dc2626">✕</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer">📎<input type="file" data-pfile="${esc(p.id)}" accept=".pdf,.doc,.docx,.jpg,.png" class="hidden"></label>
+              <button class="btn btn-outline btn-sm" data-out="${esc(p.id)}" style="color:#dc2626">✕</button>
             </div>
           </div>
         `).join("")}
@@ -2586,7 +2620,7 @@ $("#monTelephone").onchange = function() { db.telephone = this.value.trim(); sav
 $("#monRib").onchange = function() { setRib(this.value.trim()); };
 $("#btnExport").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"})); a.download = `accueil-${jour()}.json`; a.click(); };
 $("#btnImport").onclick = () => $("#fileInput").click();
-$("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; if (!Array.isArray(db.prospects)) db.prospects = []; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
+$("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; if (!Array.isArray(db.prospects)) db.prospects = []; if (!Array.isArray(db.partenaires)) db.partenaires = []; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 // ========== RÉCAPITULATIF DYNAMIQUE ==========
 const PRIX_BASE = 80000;
