@@ -689,6 +689,17 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             <label>Vos besoins</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Apparthotel — dès 270 000 XPF/mois</label>
             <div id="logement_opts" class="hidden" style="margin-left:28px;margin-bottom:10px">
+              <select name="logement_type" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
+                <option value="aparthotel">Apparthotel</option>
+                <option value="studio">Studio</option>
+                <option value="t2">T2</option>
+                <option value="t3">T3</option>
+                <option value="t4">T4+</option>
+                <option value="hotel">Hôtel temporaire</option>
+              </select>
+              <select name="logement_prestataire" id="logement_prestataire" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
+                <option value="">Prestataire de logement à définir</option>
+              </select>
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+25 000 XPF/mois)</label>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
@@ -703,6 +714,9 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
                 <option value="suv">SUV / 4x4 — dès 290 000 XPF/mois</option>
                 <option value="van">Van / Minibus — dès 350 000 XPF/mois</option>
                 <option value="pick-up">Pick-up / Utilitaire — dès 315 000 XPF/mois</option>
+              </select>
+              <select name="vehicule_prestataire" id="vehicule_prestataire" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
+                <option value="">Loueur de véhicules à définir</option>
               </select>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="vehicule_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
@@ -982,6 +996,11 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
   </div>
 
   <div class="dashboard-stats" id="dashboardStats"></div>
+  <div id="dashboardBreakdown" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px"></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+    <button class="btn btn-accent btn-sm" id="btnAutoAssign">⚡ Attribuer les prestataires</button>
+    <span style="font-size:0.8rem;color:var(--text-light)">Attribution automatique des dossiers sans prestataire, sans écraser les choix manuels.</span>
+  </div>
 
   <!-- Alertes -->
   <div id="alertes" class="hidden" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-bottom:24px">
@@ -1193,17 +1212,18 @@ const STATUTS = {
   termine: { label: "Terminé", next: "Installé ✓" }
 };
 
+const TYPES_VEHICULE = ["citadine", "compacte", "berline", "suv", "van", "pick-up"];
 const DEFAULT_PARTNERS = [
-  { id: "hertz-nc", nom: "Hertz Nouvelle-Calédonie", email: "ducos@hertz.nc", type: "vehicule", tel: "+687 26 18 22", adresse: "2 rue Fleming, Ducos, Nouméa", details: "Citadines, SUV, 4x4, minibus, utilitaires, électriques/hybrides. Agences Nouméa, Ducos, Koné et Tontouta.", source: "https://www.hertz.nc/", agre: true },
-  { id: "europcar-noumea", nom: "Europcar Nouméa", email: "", type: "vehicule", tel: "+687 28 48 00 / +687 23 20 20", adresse: "128 route de l’Anse-Vata, Nouméa", details: "Citadines, SUV, pick-up, minibus et utilitaires. Livraison gratuite dans les hôtels de l’Anse Vata et de la baie des Citrons.", source: "https://www.europcar.nc/agences/noumea", agre: true },
-  { id: "avis-nc", nom: "Avis Nouvelle-Calédonie", email: "avis@avis.nc", type: "vehicule", tel: "+687 28 32 32", adresse: "12 rue Lavoisier, Ducos, Nouméa", details: "Agences Ducos, Anse Vata, Quai Ferry, Koné, Tontouta et Magenta. Livraison possible dans les hôtels de Nouméa.", source: "https://www.avis.nc/", agre: true },
-  { id: "point-rouge", nom: "Point Rouge Location", email: "reservation@pointrouge.com", type: "vehicule", tel: "+687 28 59 20", adresse: "96 avenue du Général de Gaulle, Baie de l’Orphelinat, 98800 Nouméa", details: "Tourisme, SUV, 4x4, minibus, utilitaires et véhicules électriques. Location longue durée et assistance 24h/24.", source: "https://www.pointrouge.com/", agre: true },
-  { id: "appartel-24", nom: "Appartel 24", email: "sci22@lagoon.nc", type: "logement", tel: "+687 78 33 25", adresse: "24 rue Eugène Porcheron, Quartier Latin, 98800 Nouméa", details: "19 appartements du studio au F3, cuisine équipée, rooftop et parking gratuit. À partir de 3 550 F CFP/nuit, à confirmer.", source: "https://www.appartel24.nc/", agre: true },
-  { id: "chateau-royal", nom: "Château Royal Beach Resort & Spa", email: "reception@chateau-royal.nc", type: "logement", tel: "+687 29 64 00", adresse: "140 Promenade Roger Laroque, Anse Vata, Nouméa", details: "Suites équipées, bord de mer et séjours longs possibles.", source: "https://www.hotelchateauroyal.nc/", agre: true },
-  { id: "ramada-noumea", nom: "Ramada Nouméa Hotel & Suites", email: "info@ramadanoumea.com", type: "logement", tel: "+687 23 90 00", adresse: "7 rue Louis Blériot, Anse Vata, 98800 Nouméa", details: "Chambres et appartements jusqu’à trois chambres, piscine et restaurant.", source: "https://ramadanoumea.com/contacts/", agre: true },
-  { id: "casa-del-sole", nom: "La Casa Del Sole", email: "resa@casadelsole.nc", type: "logement", tel: "+687 25 87 00 / +687 95 02 88", adresse: "10 route de l’Aquarium, Baie des Citrons, 98800 Nouméa", details: "127 appartements avec une ou deux chambres, vue mer et location courte ou longue durée.", source: "https://www.casadelsole.nc/contact", agre: true },
-  { id: "hotel-du-centre", nom: "Hôtel du Centre Nouméa", email: "reservation@hotelducentre.nc", type: "logement", tel: "+687 23 07 00", adresse: "30 route de la Baie des Dames, Le Centre, Ducos, BP 27896, 98863 Nouméa Cedex", details: "Studios de 30 m² et lofts de 60 m², cuisine équipée, lave-linge/sèche-linge, conciergerie et navette.", source: "https://hotelducentre.nc/fr/reservation", agre: true },
-  { id: "marina-beach", nom: "Résidence Marina Beach Hotel", email: "reservation@marinabeach.nc", type: "logement", tel: "+687 28 76 33 / +687 74 73 89", adresse: "4 rue Auguste Page, Baie des Citrons, 98800 Nouméa", details: "Studios, F1, F2 et F3 avec kitchenette, court et long séjour, proche de la plage.", source: "https://marinabeach.nc/fr/", agre: true },
+  { id: "hertz-nc", nom: "Hertz Nouvelle-Calédonie", email: "ducos@hertz.nc", type: "vehicule", tel: "+687 26 18 22", adresse: "2 rue Fleming, Ducos, Nouméa", details: "Citadines, SUV, 4x4, minibus, utilitaires, électriques/hybrides. Agences Nouméa, Ducos, Koné et Tontouta.", source: "https://www.hertz.nc/", types_vehicule: TYPES_VEHICULE, quartiers: ["Anse Vata", "Centre-ville"], agre: true },
+  { id: "europcar-noumea", nom: "Europcar Nouméa", email: "", type: "vehicule", tel: "+687 28 48 00 / +687 23 20 20", adresse: "128 route de l’Anse-Vata, Nouméa", details: "Citadines, SUV, pick-up, minibus et utilitaires. Livraison gratuite dans les hôtels de l’Anse Vata et de la baie des Citrons.", source: "https://www.europcar.nc/agences/noumea", types_vehicule: TYPES_VEHICULE, quartiers: ["Anse Vata", "Baie des Citrons", "Centre-ville"], agre: true },
+  { id: "avis-nc", nom: "Avis Nouvelle-Calédonie", email: "avis@avis.nc", type: "vehicule", tel: "+687 28 32 32", adresse: "12 rue Lavoisier, Ducos, Nouméa", details: "Agences Ducos, Anse Vata, Quai Ferry, Koné, Tontouta et Magenta. Livraison possible dans les hôtels de Nouméa.", source: "https://www.avis.nc/", types_vehicule: TYPES_VEHICULE, quartiers: ["Anse Vata", "Centre-ville", "Quartier Latin"], agre: true },
+  { id: "point-rouge", nom: "Point Rouge Location", email: "reservation@pointrouge.com", type: "vehicule", tel: "+687 28 59 20", adresse: "96 avenue du Général de Gaulle, Baie de l’Orphelinat, 98800 Nouméa", details: "Tourisme, SUV, 4x4, minibus, utilitaires et véhicules électriques. Location longue durée et assistance 24h/24.", source: "https://www.pointrouge.com/", types_vehicule: TYPES_VEHICULE, quartiers: ["Centre-ville", "Quartier Latin"], agre: true },
+  { id: "appartel-24", nom: "Appartel 24", email: "sci22@lagoon.nc", type: "logement", tel: "+687 78 33 25", adresse: "24 rue Eugène Porcheron, Quartier Latin, 98800 Nouméa", details: "19 appartements du studio au F3, cuisine équipée, rooftop et parking gratuit. À partir de 3 550 F CFP/nuit, à confirmer.", source: "https://www.appartel24.nc/", types_logement: ["studio", "t2", "t3"], quartiers: ["Quartier Latin", "Centre-ville"], agre: true },
+  { id: "chateau-royal", nom: "Château Royal Beach Resort & Spa", email: "reception@chateau-royal.nc", type: "logement", tel: "+687 29 64 00", adresse: "140 Promenade Roger Laroque, Anse Vata, Nouméa", details: "Suites équipées, bord de mer et séjours longs possibles.", source: "https://www.hotelchateauroyal.nc/", types_logement: ["studio", "t2", "t3", "t4"], quartiers: ["Anse Vata"], agre: true },
+  { id: "ramada-noumea", nom: "Ramada Nouméa Hotel & Suites", email: "info@ramadanoumea.com", type: "logement", tel: "+687 23 90 00", adresse: "7 rue Louis Blériot, Anse Vata, 98800 Nouméa", details: "Chambres et appartements jusqu’à trois chambres, piscine et restaurant.", source: "https://ramadanoumea.com/contacts/", types_logement: ["studio", "t2", "t3", "t4"], quartiers: ["Anse Vata"], agre: true },
+  { id: "casa-del-sole", nom: "La Casa Del Sole", email: "resa@casadelsole.nc", type: "logement", tel: "+687 25 87 00 / +687 95 02 88", adresse: "10 route de l’Aquarium, Baie des Citrons, 98800 Nouméa", details: "127 appartements avec une ou deux chambres, vue mer et location courte ou longue durée.", source: "https://www.casadelsole.nc/contact", types_logement: ["t2", "t3"], quartiers: ["Baie des Citrons"], agre: true },
+  { id: "hotel-du-centre", nom: "Hôtel du Centre Nouméa", email: "reservation@hotelducentre.nc", type: "logement", tel: "+687 23 07 00", adresse: "30 route de la Baie des Dames, Le Centre, Ducos, BP 27896, 98863 Nouméa Cedex", details: "Studios de 30 m² et lofts de 60 m², cuisine équipée, lave-linge/sèche-linge, conciergerie et navette.", source: "https://hotelducentre.nc/fr/reservation", types_logement: ["studio", "t2", "t3"], quartiers: ["Centre-ville"], agre: true },
+  { id: "marina-beach", nom: "Résidence Marina Beach Hotel", email: "reservation@marinabeach.nc", type: "logement", tel: "+687 28 76 33 / +687 74 73 89", adresse: "4 rue Auguste Page, Baie des Citrons, 98800 Nouméa", details: "Studios, F1, F2 et F3 avec kitchenette, court et long séjour, proche de la plage.", source: "https://marinabeach.nc/fr/", types_logement: ["studio", "t2", "t3"], quartiers: ["Baie des Citrons"], agre: true },
   { id: "p6", nom: "CAFAT", email: "contact@cafat.nc", type: "cafat", tel: "25 58 35", agre: true },
   { id: "p7", nom: "Mutuelle des Fonctionnaires (MDF)", email: "", type: "mutuelle", tel: "27 28 21", agre: true }
 ];
@@ -1225,7 +1245,7 @@ const mergePartners = current => {
   DEFAULT_PARTNERS.forEach(p => {
     const existing = list.find(x => x.id === p.id);
     if (!existing) list.push({ ...p });
-    else ["tel", "adresse", "details", "source"].forEach(k => { if (!existing[k] && p[k]) existing[k] = p[k]; });
+    else ["tel", "adresse", "details", "source", "types_vehicule", "types_logement", "quartiers"].forEach(k => { if (!existing[k] && p[k]) existing[k] = p[k]; });
   });
   return list;
 };
@@ -1407,6 +1427,83 @@ try {
   else { db.partenaires = freshPartners(); db.prospects = freshProspects(); }
 } catch(e) { db.partenaires = freshPartners(); db.prospects = freshProspects(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
+
+function populatePartnerSelects() {
+  [["#logement_prestataire", "logement", "Prestataire de logement à définir"], ["#vehicule_prestataire", "vehicule", "Loueur de véhicules à définir"]].forEach(([selector, type, placeholder]) => {
+    const select = $(selector);
+    if (!select) return;
+    const current = select.value;
+    select.innerHTML = `<option value="">${placeholder}</option>` + db.partenaires.filter(p => p.type === type).map(p => `<option value="${esc(p.nom)}">${esc(p.nom)}</option>`).join("");
+    if (current && db.partenaires.some(p => p.type === type && p.nom === current)) select.value = current;
+  });
+}
+populatePartnerSelects();
+
+function partnerOptions(type, current) {
+  const partners = db.partenaires.filter(p => p.type === type);
+  const missing = current && !partners.some(p => p.nom === current);
+  return `<option value="">À définir automatiquement</option>` +
+    (missing ? `<option value="${esc(current)}" selected>${esc(current)}</option>` : "") +
+    partners.map(p => `<option value="${esc(p.nom)}" ${p.nom === current ? "selected" : ""}>${esc(p.nom)}${p.statut === "indisponible" ? " (indisponible)" : ""}</option>`).join("");
+}
+
+function attribuerPrestataire(dossier, type) {
+  const isLogement = type === "logement";
+  const field = isLogement ? "logement_prestataire" : "vehicule_prestataire";
+  const optionField = isLogement ? "opt_logement" : "opt_vehicule";
+  if (!dossier[optionField] || dossier[field]) return false;
+  const candidates = db.partenaires.filter(p => p.type === type && p.statut !== "indisponible");
+  if (!candidates.length) return false;
+  const wantedType = isLogement ? dossier.logement_type : dossier.vehicule_type;
+  const genericLogement = !wantedType || wantedType === "aparthotel" || wantedType === "hotel";
+  const exact = candidates.filter(p => {
+    const types = isLogement ? p.types_logement : p.types_vehicule;
+    return genericLogement || !wantedType || !Array.isArray(types) || !types.length || types.includes(wantedType);
+  });
+  const pool = exact.length ? exact : candidates;
+  const scored = pool.map(p => {
+    let score = p.statut === "reserve" ? 1 : 2;
+    const types = isLogement ? p.types_logement : p.types_vehicule;
+    if (!genericLogement && wantedType && Array.isArray(types) && types.length && types.includes(wantedType)) score += 5;
+    if (dossier.quartier && Array.isArray(p.quartiers) && p.quartiers.includes(dossier.quartier)) score += 4;
+    const load = db.dossiers.filter(x => x[field] === p.nom).length;
+    score -= load * 0.05;
+    return { partner: p, score };
+  }).sort((a, b) => b.score - a.score || a.partner.nom.localeCompare(b.partner.nom, "fr"));
+  const chosen = scored[0].partner;
+  dossier[field] = chosen.nom;
+  dossier[field + "_auto"] = true;
+  return true;
+}
+
+function attribuerPrestataires(dossier) {
+  let changed = false;
+  if (attribuerPrestataire(dossier, "logement")) changed = true;
+  if (attribuerPrestataire(dossier, "vehicule")) changed = true;
+  return changed;
+}
+
+const autoAssignButton = $("#btnAutoAssign");
+if (autoAssignButton) autoAssignButton.onclick = async () => {
+  const targets = db.dossiers.filter(d => (d.opt_logement && !d.logement_prestataire) || (d.opt_vehicule && !d.vehicule_prestataire));
+  if (!targets.length) { alert("Tous les dossiers avec logement ou véhicule ont déjà un prestataire."); return; }
+  const updated = [];
+  targets.forEach(d => {
+    const previous = JSON.parse(JSON.stringify(d));
+    if (attribuerPrestataires(d)) {
+      pushHistory("update", { id: d.id, previous });
+      updated.push(d);
+    }
+  });
+  if (!updated.length) { alert("Aucun prestataire disponible pour le moment."); return; }
+  save();
+  renderAdmin();
+  let syncError = false;
+  for (const d of updated) {
+    try { await updateRemoteDossier(d); } catch(e) { syncError = true; }
+  }
+  alert(`${updated.length} dossier(s) mis à jour${syncError ? " localement ; synchronisation impossible" : ""}.`);
+};
 
 async function supabaseRpc(fn, params) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -1616,10 +1713,11 @@ $("#contactForm").onsubmit = async function(e) {
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     quartier: v.quartier || "",
     opt_logement: !!v.opt_logement, opt_taxi: !!v.opt_taxi, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim, opt_internet: !!v.opt_internet,
-    logement_type: v.opt_logement ? "aparthotel" : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
-    vehicule_type: v.vehicule_type || "", vehicule_2mois: !!v.vehicule_2mois,
+    logement_type: v.opt_logement ? (v.logement_type || "aparthotel") : "", logement_prestataire: v.opt_logement ? (v.logement_prestataire || "") : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
+    vehicule_type: v.vehicule_type || "", vehicule_prestataire: v.opt_vehicule ? (v.vehicule_prestataire || "") : "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour(), serenite: false
   };
+  attribuerPrestataires(dossier);
   dossier.documents = defaultDocuments(dossier);
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
@@ -1715,6 +1813,25 @@ function renderStats() {
   `;
 }
 
+function renderDashboardBreakdown() {
+  const countBy = (key, filter, labels = {}) => {
+    const counts = {};
+    db.dossiers.filter(filter).forEach(d => {
+      const value = d[key] || "non_precise";
+      counts[value] = (counts[value] || 0) + 1;
+    });
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
+    return entries.length ? entries.map(([value, count]) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0"><span>${esc(labels[value] || value)}</span><b>${count}</b></div>`).join("") : `<p style="color:var(--text-light);font-size:0.85rem">Aucun client</p>`;
+  };
+  const logementLabels = { aparthotel: "Apparthotel", studio: "Studio", t2: "T2", t3: "T3", t4: "T4+", hotel: "Hôtel temporaire", non_precise: "Non précisé" };
+  $("#dashboardBreakdown").innerHTML = `
+    <div class="glass-card" style="padding:16px"><h4 style="color:var(--primary);margin-bottom:8px">🏨 Clients avec logement par prestataire</h4>${countBy("logement_prestataire", d => d.opt_logement, { non_precise: "Non précisé" })}</div>
+    <div class="glass-card" style="padding:16px"><h4 style="color:var(--primary);margin-bottom:8px">📐 Clients avec logement par type</h4>${countBy("logement_type", d => d.opt_logement, logementLabels)}</div>
+    <div class="glass-card" style="padding:16px"><h4 style="color:var(--primary);margin-bottom:8px">📍 Clients par lieu / quartier</h4>${countBy("quartier", () => true, { non_precise: "Non précisé" })}</div>
+    <div class="glass-card" style="padding:16px"><h4 style="color:var(--primary);margin-bottom:8px">🚗 Clients avec véhicule par loueur</h4>${countBy("vehicule_prestataire", d => d.opt_vehicule, { non_precise: "Non précisé" })}</div>
+  `;
+}
+
 function renderCA() {
   const totalCA = db.dossiers.reduce((sum, d) => {
     return sum + PRIX_BASE;
@@ -1795,6 +1912,7 @@ function renderDossiers() {
     if (d.opt_logement) {
       let l = "Logement";
       if (d.logement_type) l += ` (${d.logement_type === "aparthotel" ? "Apparthotel" : d.logement_type.replace(/_/g, " ")})`;
+      if (d.logement_prestataire) l += ` · ${esc(d.logement_prestataire)}`;
       if (d.logement_cuisine) l += ", cuisine";
       if (d.logement_2mois) l += ", 2e mois";
       besoins.push(l);
@@ -1803,6 +1921,7 @@ function renderDossiers() {
     if (d.opt_vehicule) {
       let v = "Véhicule";
       if (d.vehicule_type) v += ` (${d.vehicule_type})`;
+      if (d.vehicule_prestataire) v += ` · ${esc(d.vehicule_prestataire)}`;
       if (d.vehicule_2mois) v += ", 2e mois";
       besoins.push(v);
     }
@@ -2091,6 +2210,7 @@ function renderFicheClient() {
   if (d.opt_logement) {
     let l = "🏨 Logement";
     if (d.logement_type) l += ` (${d.logement_type === "aparthotel" ? "Apparthotel" : d.logement_type.replace(/_/g, " ")})`;
+    if (d.logement_prestataire) l += ` · ${esc(d.logement_prestataire)}`;
     if (d.logement_cuisine) l += ", cuisine équipée";
     if (d.logement_2mois) l += ", 2e mois";
     besoins.push(l);
@@ -2099,6 +2219,7 @@ function renderFicheClient() {
   if (d.opt_vehicule) {
     let v = "🚗 Véhicule";
     if (d.vehicule_type) v += ` (${d.vehicule_type})`;
+    if (d.vehicule_prestataire) v += ` · ${esc(d.vehicule_prestataire)}`;
     if (d.vehicule_2mois) v += ", 2e mois";
     besoins.push(v);
   }
@@ -2125,6 +2246,8 @@ function renderFicheClient() {
         <h4 style="color:var(--primary);margin-bottom:8px">✅ Ce que le client veut</h4>
         ${besoins.length ? besoins.map(b => `<p style="font-size:0.9rem;margin:4px 0">• ${b}</p>`).join("") : `<p style="font-size:0.9rem;color:var(--text-light)">Aucun besoin précisé</p>`}
         ${d.budget ? `<p style="font-size:0.9rem;margin:4px 0"><b>Budget :</b> ${esc(d.budget)} XPF/mois</p>` : ""}
+        ${d.opt_logement ? `<div style="margin-top:12px"><label style="display:block;font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:4px">🏨 Prestataire logement</label><select data-fiche-partner="logement" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px">${partnerOptions("logement", d.logement_prestataire)}</select>${d.logement_prestataire_auto ? `<p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">✓ Attribution automatique — modifiable ci-dessus</p>` : ""}</div>` : ""}
+        ${d.opt_vehicule ? `<div style="margin-top:12px"><label style="display:block;font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:4px">🚗 Loueur de véhicules</label><select data-fiche-partner="vehicule" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px">${partnerOptions("vehicule", d.vehicule_prestataire)}</select>${d.vehicule_prestataire_auto ? `<p style="font-size:0.75rem;color:var(--text-light);margin-top:4px">✓ Attribution automatique — modifiable ci-dessus</p>` : ""}</div>` : ""}
       </div>
     </div>
     ${d.notes ? `<div style="background:#fef3c7;border-radius:8px;padding:12px;margin-bottom:16px"><b style="font-size:0.85rem">📝 Notes :</b><p style="font-size:0.9rem;margin-top:4px">${esc(d.notes)}</p></div>` : ""}
@@ -2194,6 +2317,16 @@ function renderFicheClient() {
     dossier.serenite = c.checked;
     save(); renderAdmin(); renderFicheClient();
     try { await updateRemoteDossier(dossier); } catch(e) { alert("Forfait modifié localement, mais synchronisation impossible."); }
+  });
+  $$("[data-fiche-partner]").forEach(s => s.onchange = async () => {
+    const dossier = db.dossiers.find(x => x.id === d.id);
+    if (!dossier) return;
+    const field = s.dataset.fichePartner === "logement" ? "logement_prestataire" : "vehicule_prestataire";
+    pushHistory("update", { id: dossier.id, previous: JSON.parse(JSON.stringify(dossier)) });
+    dossier[field] = s.value;
+    dossier[field + "_auto"] = false;
+    save(); renderAdmin(); renderFicheClient();
+    try { await updateRemoteDossier(dossier); } catch(e) { alert("Prestataire modifié localement, mais synchronisation impossible."); }
   });
   $("[data-fichestatus]").onchange = async function() {
     const dossier = db.dossiers.find(x => x.id === d.id);
@@ -2608,7 +2741,7 @@ ${COMPANY.telephone}`;
 }
 
 function renderAdmin() {
-  renderStats(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderProspects(); renderSereniteToolbox();
+  renderStats(); renderDashboardBreakdown(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderProspects(); renderSereniteToolbox(); populatePartnerSelects();
   $("#monEmail").value = db.email || COMPANY.email;
   $("#monTelephone").value = db.telephone || COMPANY.telephone;
   $("#monRib").value = getRib();
@@ -2657,8 +2790,11 @@ function updateRecap() {
   
   const opts = [];
   if (v.opt_logement) {
-    let l = "🏨 Apparthotel";
-    let prixLogement = PRIX_OPTIONS.logement_aparthotel;
+    const types = { aparthotel: ["Apparthotel", "logement_aparthotel"], studio: ["Studio", "logement_studio"], t2: ["T2", "logement_t2"], t3: ["T3", "logement_t3"], t4: ["T4+", "logement_t4"], hotel: ["Hôtel temporaire", "logement_hotel"] };
+    const [label, key] = types[v.logement_type] || types.aparthotel;
+    let l = `🏨 ${label}`;
+    let prixLogement = PRIX_OPTIONS[key];
+    if (v.logement_prestataire) l += ` · ${esc(v.logement_prestataire)}`;
     if (v.logement_cuisine) { prixLogement += 25000; l += " +cuisine (+25 000 XPF)"; }
     if (v.logement_2mois) l += " +2e mois";
     total += prixLogement;
@@ -2677,6 +2813,7 @@ function updateRecap() {
         o += ` (${v.vehicule_type})`;
       }
     }
+    if (v.vehicule_prestataire) o += ` · ${esc(v.vehicule_prestataire)}`;
     if (v.vehicule_2mois) o += " +2e mois";
     if (prixVehicule > 0) { total += prixVehicule; o += ` — ${prixVehicule.toLocaleString()} XPF`; }
     opts.push(o);
