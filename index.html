@@ -1800,16 +1800,78 @@ $("#b2bForm").onsubmit = function(e) {
 
 let currentMonth = moisDe(jour());
 
+function documentsToCollect(d) {
+  const documents = Array.isArray(d.documents) ? d.documents : defaultDocuments(d);
+  return documents.filter(x => x.statut !== "recu" && x.statut !== "non_concerne");
+}
+
+function missingPartnerLabels(d) {
+  const missing = [];
+  if (d.opt_logement && !d.logement_prestataire) missing.push("logement");
+  if (d.opt_vehicule && !d.vehicule_prestataire) missing.push("véhicule");
+  return missing;
+}
+
+function prepareDossierEmail(d) {
+  if (!d.email) { alert("Ajoutez l’e-mail du client avant de préparer la relance."); return; }
+  const firstName = d.nom.split(" ")[0];
+  const pending = documentsToCollect(d);
+  const missing = missingPartnerLabels(d);
+  const subject = d.statut === "nouveau" ? "Votre demande — Cap Nouméa" : "Suivi de votre installation — Cap Nouméa";
+  const lines = [];
+  if (d.statut === "nouveau") {
+    lines.push(`Nous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.`);
+    lines.push("Pour avancer, merci de nous confirmer vos options et de nous transmettre les pièces listées dans votre dossier.");
+  } else {
+    lines.push(`Nous faisons le point sur votre installation prévue le ${fr(d.arrivee)}.`);
+  }
+  if (missing.length) lines.push(`Nous finalisons la mise en relation pour le ${missing.join(" et le ")}.`);
+  if (pending.length) lines.push(`Il reste ${pending.length} étape(s) à préparer : ${pending.map(x => x.label).join(", ")}.`);
+  if (!missing.length && !pending.length) lines.push("Votre dossier est à jour. N’hésitez pas à nous indiquer vos questions.");
+  lines.push("Nous vous accompagnons pour arriver en Nouvelle-Calédonie avec sérénité.");
+  const body = `Bonjour ${firstName},\n\n${lines.join("\n\n")}\n\nÀ très vite,\nNicolas Richette\nCap Nouméa`;
+  window.location.href = `mailto:${d.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function prepareRenewalEmail(d) {
+  if (!d.email) { alert("Ajoutez l’e-mail du client avant de préparer le renouvellement."); return; }
+  const subject = encodeURIComponent("Renouvellement — 2e mois");
+  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre 1er mois se termine bientôt. Souhaitez-vous renouveler pour le 2e mois ?\n\nÀ très vite,\nNicolas`);
+  window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+}
+
+function openDossierFiche(id) {
+  const dossier = db.dossiers.find(x => x.id === id);
+  if (!dossier) return;
+  currentMonth = moisDe(dossier.arrivee);
+  renderAdmin();
+  showFicheClient(id);
+}
+
+async function assignDossierPartners(dossier) {
+  const previous = JSON.parse(JSON.stringify(dossier));
+  if (!attribuerPrestataires(dossier)) return false;
+  pushHistory("update", { id: dossier.id, previous });
+  save();
+  renderAdmin();
+  try { await updateRemoteDossier(dossier); } catch(e) { alert("Prestataires attribués localement, mais synchronisation impossible."); }
+  return true;
+}
+
 function renderStats() {
   const all = db.dossiers;
   const c = { nouveau: 0, contacte: 0, "en-cours": 0, termine: 0 };
   all.forEach(d => { c[d.statut] = (c[d.statut] || 0) + 1; });
+  const aAttribuer = all.filter(d => missingPartnerLabels(d).length > 0).length;
+  const aCollecter = all.filter(d => d.statut !== "termine" && documentsToCollect(d).length > 0).length;
   $("#dashboardStats").innerHTML = `
     <div class="stat-card stat-total"><div class="stat-number">${all.length}</div><div class="stat-label">Total</div></div>
     <div class="stat-card stat-nouveau"><div class="stat-number">${c.nouveau}</div><div class="stat-label">Nouveaux</div></div>
     <div class="stat-card stat-contacte"><div class="stat-number">${c.contacte}</div><div class="stat-label">Contactés</div></div>
     <div class="stat-card stat-en-cours"><div class="stat-number">${c["en-cours"]}</div><div class="stat-label">En cours</div></div>
     <div class="stat-card stat-termine"><div class="stat-number">${c.termine}</div><div class="stat-label">Terminés</div></div>
+    <div class="stat-card stat-nouveau"><div class="stat-number">${aAttribuer}</div><div class="stat-label">Prestataires à attribuer</div></div>
+    <div class="stat-card stat-contacte"><div class="stat-number">${aCollecter}</div><div class="stat-label">Dossiers avec pièces à collecter</div></div>
   `;
 }
 
@@ -1892,9 +1954,7 @@ function renderRenewals() {
   }).join("") : `<p style="color:var(--text-light);text-align:center;padding:12px">Aucun renouvellement.</p>`;
   $$("[data-renew]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.renew);
-    const s = encodeURIComponent(`Renouvellement — 2e mois`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVotre 1er mois se termine bientôt. Souhaitez-vous renouveler pour le 2e mois ?\n\nÀ très vite,\nNicolas`);
-    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
+    if (d) prepareRenewalEmail(d);
   });
 }
 
@@ -1948,6 +2008,8 @@ function renderDossiers() {
       <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:8px">🗂️ Pièces : ${documentsTraites}/${documents.length} traitées</p>
       <div class="dossier-actions">
         <button class="btn btn-primary btn-sm" data-fiche="${d.id}">📋 Fiche</button>
+        ${missingPartnerLabels(d).length ? `<button class="btn btn-accent btn-sm" data-assign="${d.id}">⚡ Attribuer</button>` : ""}
+        <button class="btn btn-outline btn-sm" data-mail="${d.id}">✉️ Relancer</button>
         <select class="btn btn-outline btn-sm" data-status="${d.id}" style="width:auto">
           <option value="nouveau" ${d.statut==="nouveau"?"selected":""}>Nouveau</option>
           <option value="contacte" ${d.statut==="contacte"?"selected":""}>Contacté</option>
@@ -1962,11 +2024,18 @@ function renderDossiers() {
   $$("[data-fiche]").forEach(b => b.onclick = () => {
     showFicheClient(b.dataset.fiche);
   });
+  $$("[data-assign]").forEach(b => b.onclick = async () => {
+    const d = db.dossiers.find(x => x.id === b.dataset.assign);
+    if (!d) return;
+    if (!await assignDossierPartners(d)) alert("Aucun prestataire disponible pour ce besoin.");
+  });
   $$("[data-status]").forEach(s => s.onchange = async () => {
     const d = db.dossiers.find(x => x.id === s.dataset.status);
     if (!d) return;
+    const previousStatut = d.statut;
     pushHistory("update", { id: d.id, previous: { ...d } });
     d.statut = s.value;
+    if (s.value === "contacte" && previousStatut !== "contacte") d.dernier_contact = jour();
     save(); renderAdmin();
     try { await updateRemoteDossier(d); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
   });
@@ -2000,9 +2069,7 @@ function renderDossiers() {
   });
   $$("[data-mail]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.mail);
-    const s = encodeURIComponent(`Votre demande — Cap Nouméa`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
-    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
+    if (d) prepareDossierEmail(d);
   });
   $$("[data-del]").forEach(b => b.onclick = async () => {
     if (!confirm("Supprimer ?")) return;
@@ -2240,6 +2307,7 @@ function renderFicheClient() {
         <p style="font-size:0.9rem;margin:4px 0"><b>Personnes :</b> ${esc(d.foyer)}</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Téléphone :</b> ${esc(d.tel)}</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Email :</b> ${esc(d.email)}</p>
+        ${d.dernier_contact ? `<p style="font-size:0.9rem;margin:4px 0"><b>Dernier contact :</b> ${fr(d.dernier_contact)}</p>` : ""}
         ${d.quartier ? `<p style="font-size:0.9rem;margin:4px 0"><b>Quartier :</b> ${esc(d.quartier)}</p>` : ""}
       </div>
       <div>
@@ -2331,8 +2399,10 @@ function renderFicheClient() {
   $("[data-fichestatus]").onchange = async function() {
     const dossier = db.dossiers.find(x => x.id === d.id);
     if (!dossier) return;
+    const previousStatut = dossier.statut;
     pushHistory("update", { id: dossier.id, previous: { ...dossier } });
     dossier.statut = this.value;
+    if (this.value === "contacte" && previousStatut !== "contacte") dossier.dernier_contact = jour();
     save(); renderAdmin(); renderFicheClient();
     try { await updateRemoteDossier(dossier); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
   };
@@ -2384,11 +2454,7 @@ function renderFicheClient() {
     const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter ? Répondez "OUI" ou "NON".\n\nÀ très vite,\nNicolas`);
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   };
-  $("[data-fichemail]").onclick = () => {
-    const s = encodeURIComponent(`Votre demande — Cap Nouméa`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous avons bien reçu votre demande pour une arrivée le ${fr(d.arrivee)}.\n\nNous nous occupons de tout.\n\nÀ très vite,\nNicolas`);
-    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
-  };
+  $("[data-fichemail]").onclick = () => prepareDossierEmail(d);
 }
 
 function renderPropositions() {
@@ -2597,39 +2663,54 @@ $("#btnProspectCancel").onclick = resetProspectForm;
 function renderAlertes() {
   const alertes = [];
   const today = new Date();
-  
+  const add = (dossier, action, text, label) => alertes.push({ dossier, action, text, label });
+
   db.dossiers.forEach(d => {
     if (d.statut === "termine") return;
-    
+
     if (d.statut === "nouveau") {
       const created = parseDate(d.createdAt);
       if (created) {
         const jours = Math.ceil((today - created) / 86400000);
-        if (jours >= 2) alertes.push(`⏰ ${d.nom} : dossier "nouveau" depuis ${jours} jours — à contacter`);
+        if (jours >= 2) add(d, "mail", `⏰ ${d.nom} : dossier "nouveau" depuis ${jours} jours — à contacter`, "✉️ Relancer");
       }
     }
-    
+
+    const missing = missingPartnerLabels(d);
+    if (missing.length) add(d, "assign", `⚡ ${d.nom} : prestataire${missing.length > 1 ? "s" : ""} à attribuer (${missing.join(", ")})`, "⚡ Attribuer");
+
+    const pending = documentsToCollect(d);
+    if (pending.length && d.statut !== "nouveau") add(d, "docs", `🗂️ ${d.nom} : ${pending.length} pièce(s) à collecter`, "📋 Ouvrir");
+
     if ((d.statut === "nouveau" || d.statut === "contacte") && d.arrivee) {
       const arrivee = parseDate(d.arrivee);
       if (arrivee) {
         const jours = Math.ceil((arrivee - today) / 86400000);
-        if (jours >= 0 && jours <= 7) alertes.push(`✈️ ${d.nom} : arrivée dans ${jours} jour(s) — préparer l'installation`);
+        if (jours >= 0 && jours <= 7) add(d, "fiche", `✈️ ${d.nom} : arrivée dans ${jours} jour(s) — préparer l'installation`, "📋 Préparer");
       }
     }
-    
+
     if (d.arrivee) {
       const a = parseDate(d.arrivee);
       if (a) {
         a.setMonth(a.getMonth() + 1);
         const j = Math.ceil((a - today) / 86400000);
-        if (j <= 30 && j >= 0 && d.statut !== "termine") alertes.push(`🔄 ${d.nom} : proposer le renouvellement du 2e mois (${j} j restants)`);
+        if (j <= 30 && j >= 0) add(d, "renew", `🔄 ${d.nom} : proposer le renouvellement du 2e mois (${j} j restants)`, "🔄 Renouveler");
       }
     }
   });
-  
+
   if (alertes.length) {
     $("#alertes").classList.remove("hidden");
-    $("#alertesList").innerHTML = alertes.map(a => `<div style="padding:6px 0;font-size:0.9rem;color:#92400e">• ${a}</div>`).join("");
+    $("#alertesList").innerHTML = alertes.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;font-size:0.9rem;color:#92400e"><span>${esc(a.text)}</span><button class="btn btn-outline btn-sm" data-alert-action="${a.action}" data-alert-dossier="${esc(a.dossier.id)}">${a.label}</button></div>`).join("");
+    $$("[data-alert-action]").forEach(b => b.onclick = async () => {
+      const d = db.dossiers.find(x => x.id === b.dataset.alertDossier);
+      if (!d) return;
+      if (b.dataset.alertAction === "mail") prepareDossierEmail(d);
+      else if (b.dataset.alertAction === "assign") { if (!await assignDossierPartners(d)) alert("Aucun prestataire disponible pour ce besoin."); }
+      else if (b.dataset.alertAction === "renew") prepareRenewalEmail(d);
+      else openDossierFiche(d.id);
+    });
   } else {
     $("#alertes").classList.add("hidden");
   }
