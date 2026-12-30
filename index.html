@@ -697,9 +697,6 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
                 <option value="t4">T4+</option>
                 <option value="hotel">Hôtel temporaire</option>
               </select>
-              <select name="logement_prestataire" id="logement_prestataire" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
-                <option value="">Prestataire de logement à définir</option>
-              </select>
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+25 000 XPF/mois)</label>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
@@ -714,9 +711,6 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
                 <option value="suv">SUV / 4x4 — dès 290 000 XPF/mois</option>
                 <option value="van">Van / Minibus — dès 350 000 XPF/mois</option>
                 <option value="pick-up">Pick-up / Utilitaire — dès 315 000 XPF/mois</option>
-              </select>
-              <select name="vehicule_prestataire" id="vehicule_prestataire" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:6px;margin-bottom:8px">
-                <option value="">Loueur de véhicules à définir</option>
               </select>
               <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="vehicule_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
@@ -1429,17 +1423,6 @@ try {
 } catch(e) { db.partenaires = freshPartners(); db.prospects = freshProspects(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
-function populatePartnerSelects() {
-  [["#logement_prestataire", "logement", "Prestataire de logement à définir"], ["#vehicule_prestataire", "vehicule", "Loueur de véhicules à définir"]].forEach(([selector, type, placeholder]) => {
-    const select = $(selector);
-    if (!select) return;
-    const current = select.value;
-    select.innerHTML = `<option value="">${placeholder}</option>` + db.partenaires.filter(p => p.type === type).map(p => `<option value="${esc(p.nom)}">${esc(p.nom)}</option>`).join("");
-    if (current && db.partenaires.some(p => p.type === type && p.nom === current)) select.value = current;
-  });
-}
-populatePartnerSelects();
-
 function partnerOptions(type, current) {
   const partners = db.partenaires.filter(p => p.type === type);
   const missing = current && !partners.some(p => p.nom === current);
@@ -1714,11 +1697,10 @@ $("#contactForm").onsubmit = async function(e) {
     arrivee: v.arrivee, foyer: v.foyer || "1", budget: v.budget || "", notes: v.notes || "",
     quartier: v.quartier || "",
     opt_logement: !!v.opt_logement, opt_taxi: !!v.opt_taxi, opt_vehicule: !!v.opt_vehicule, opt_navette: !!v.opt_navette, opt_banque: !!v.opt_banque, opt_cafat: !!v.opt_cafat, opt_mutuelle: !!v.opt_mutuelle, opt_sim: !!v.opt_sim, opt_internet: !!v.opt_internet,
-    logement_type: v.opt_logement ? (v.logement_type || "aparthotel") : "", logement_prestataire: v.opt_logement ? (v.logement_prestataire || "") : "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
-    vehicule_type: v.vehicule_type || "", vehicule_prestataire: v.opt_vehicule ? (v.vehicule_prestataire || "") : "", vehicule_2mois: !!v.vehicule_2mois,
+    logement_type: v.opt_logement ? (v.logement_type || "aparthotel") : "", logement_prestataire: "", logement_cuisine: !!v.logement_cuisine, logement_2mois: !!v.logement_2mois,
+    vehicule_type: v.vehicule_type || "", vehicule_prestataire: "", vehicule_2mois: !!v.vehicule_2mois,
     statut: "nouveau", createdAt: jour(), serenite: false
   };
-  attribuerPrestataires(dossier);
   dossier.documents = defaultDocuments(dossier);
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
@@ -2844,7 +2826,7 @@ ${COMPANY.telephone}`;
 }
 
 function renderAdmin() {
-  renderStats(); renderDashboardBreakdown(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderProspects(); renderSereniteToolbox(); populatePartnerSelects();
+  renderStats(); renderDashboardBreakdown(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderProspects(); renderSereniteToolbox();
   $("#monEmail").value = db.email || COMPANY.email;
   $("#monTelephone").value = db.telephone || COMPANY.telephone;
   $("#monRib").value = getRib();
@@ -2897,7 +2879,6 @@ function updateRecap() {
     const [label, key] = types[v.logement_type] || types.aparthotel;
     let l = `🏨 ${label}`;
     let prixLogement = PRIX_OPTIONS[key];
-    if (v.logement_prestataire) l += ` · ${esc(v.logement_prestataire)}`;
     if (v.logement_cuisine) { prixLogement += 25000; l += " +cuisine (+25 000 XPF)"; }
     if (v.logement_2mois) l += " +2e mois";
     total += prixLogement;
@@ -2916,7 +2897,6 @@ function updateRecap() {
         o += ` (${v.vehicule_type})`;
       }
     }
-    if (v.vehicule_prestataire) o += ` · ${esc(v.vehicule_prestataire)}`;
     if (v.vehicule_2mois) o += " +2e mois";
     if (prixVehicule > 0) { total += prixVehicule; o += ` — ${prixVehicule.toLocaleString()} XPF`; }
     opts.push(o);
