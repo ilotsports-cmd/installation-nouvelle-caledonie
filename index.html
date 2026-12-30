@@ -1028,6 +1028,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
     <summary>💰 Chiffre d'affaires & Renouvellements</summary>
     <div class="section-content">
       <div id="caStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px"></div>
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:16px">CA calculé à partir des règlements confirmés dans le back-office, options comprises.</p>
       <div id="caList" style="margin-bottom:20px"></div>
       <h4 style="color:var(--primary);margin:16px 0 8px">🔄 Renouvellements à venir</h4>
       <div id="renewalsList"></div>
@@ -1710,7 +1711,7 @@ $("#contactForm").onsubmit = async function(e) {
     db.dossiers.push(dossier);
     pushHistory("add", dossier);
     save();
-    form.reset();
+    resetContactForm();
     alert(SUPABASE_ENABLED ? "✅ Demande envoyée ! Nous vous recontactons sous 24h." : "✅ Demande enregistrée en local. Configuration en ligne incomplète.");
   } catch(err) {
     alert("❌ Envoi impossible. Vérifiez votre connexion et réessayez.");
@@ -1887,18 +1888,15 @@ function renderDashboardBreakdown() {
 }
 
 function renderCA() {
-  const totalCA = db.dossiers.reduce((sum, d) => {
-    return sum + PRIX_BASE;
-  }, 0);
-  const caMois = db.dossiers.filter(d => moisDe(d.arrivee) === currentMonth)
-    .reduce((sum, d) => {
-      return sum + PRIX_BASE;
-    }, 0);
-  const nbResa = db.dossiers.filter(d => d.statut !== "nouveau").length;
+  const paidDossiers = db.dossiers.filter(d => d.reglement_date);
+  const totalCA = paidDossiers.reduce((sum, d) => sum + calculateDossierTotal(d), 0);
+  const caMois = paidDossiers.filter(d => moisDe(d.reglement_date) === currentMonth)
+    .reduce((sum, d) => sum + calculateDossierTotal(d), 0);
+  const nbResa = db.dossiers.filter(d => d.statut === "en-cours" || d.statut === "termine").length;
   const nbTermine = db.dossiers.filter(d => d.statut === "termine").length;
   $("#caStats").innerHTML = `
-    <div class="stat-card stat-total"><div class="stat-number">${(totalCA/1000).toFixed(0)}k</div><div class="stat-label">CA total</div></div>
-    <div class="stat-card stat-contacte"><div class="stat-number">${(caMois/1000).toFixed(0)}k</div><div class="stat-label">CA ce mois</div></div>
+    <div class="stat-card stat-total"><div class="stat-number">${(totalCA/1000).toFixed(0)}k</div><div class="stat-label">CA encaissé</div></div>
+    <div class="stat-card stat-contacte"><div class="stat-number">${(caMois/1000).toFixed(0)}k</div><div class="stat-label">Encaissé ce mois</div></div>
     <div class="stat-card stat-en-cours"><div class="stat-number">${nbResa}</div><div class="stat-label">Réservations</div></div>
     <div class="stat-card stat-termine"><div class="stat-number">${nbTermine}</div><div class="stat-label">Installés</div></div>
   `;
@@ -2031,33 +2029,10 @@ function renderDossiers() {
     save(); renderAdmin();
     try { await updateRemoteDossier(d); } catch(e) { alert("Statut modifié localement, mais synchronisation impossible."); }
   });
-  $$("[data-edit]").forEach(b => b.onclick = async () => {
-    const d = db.dossiers.find(x => x.id === b.dataset.edit);
-    if (!d) return;
-    const nom = prompt("Nom :", d.nom); if (nom === null) return;
-    const email = prompt("Email :", d.email); if (email === null) return;
-    const tel = prompt("Téléphone :", d.tel); if (tel === null) return;
-    const arrivee = prompt("Date (AAAA-MM-JJ) :", d.arrivee); if (arrivee === null) return;
-    pushHistory("update", { id: d.id, previous: { ...d } });
-    d.nom = nom; d.email = email; d.tel = tel; d.arrivee = arrivee;
-    save(); renderAdmin();
-    try { await updateRemoteDossier(d); alert("✅ Modifié."); } catch(e) { alert("Modification locale, mais synchronisation impossible."); }
-  });
   $$("[data-devis]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.devis);
     if (!d) return;
     generateDevis(d);
-  });
-  $$("[data-propose]").forEach(b => b.onclick = () => {
-    const d = db.dossiers.find(x => x.id === b.dataset.propose);
-    if (!d) return;
-    const type = prompt("Type (logement/véhicule/navette) :", "logement");
-    if (!type) return;
-    const detail = prompt("Détails :", "");
-    if (detail === null) return;
-    const s = encodeURIComponent(`Proposition — Cap Nouméa`);
-    const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous vous proposons :\n\n📋 ${type.toUpperCase()} : ${detail}\n\n📍 Quartier : ${d.quartier || "À définir"}\n📅 Arrivée : ${fr(d.arrivee)}\n\nSouhaitez-vous accepter ? Répondez "OUI" ou "NON".\n\nÀ très vite,\nNicolas`);
-    window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   });
   $$("[data-mail]").forEach(b => b.onclick = () => {
     const d = db.dossiers.find(x => x.id === b.dataset.mail);
@@ -2308,6 +2283,7 @@ function renderFicheClient() {
         <p style="font-size:0.9rem;margin:4px 0"><b>Téléphone :</b> ${esc(d.tel)}</p>
         <p style="font-size:0.9rem;margin:4px 0"><b>Email :</b> ${esc(d.email)}</p>
         ${d.dernier_contact ? `<p style="font-size:0.9rem;margin:4px 0"><b>Dernier contact :</b> ${fr(d.dernier_contact)}</p>` : ""}
+        ${d.reglement_date ? `<p style="font-size:0.9rem;margin:4px 0"><b>Règlement reçu :</b> ${fr(d.reglement_date)}</p>` : ""}
         ${d.quartier ? `<p style="font-size:0.9rem;margin:4px 0"><b>Quartier :</b> ${esc(d.quartier)}</p>` : ""}
       </div>
       <div>
@@ -2447,8 +2423,18 @@ function renderFicheClient() {
   };
   $("[data-fichedevis]").onclick = () => generateDevis(d);
   const paymentConfirmationButton = $("[data-payment-confirm]");
-  if (paymentConfirmationButton) paymentConfirmationButton.onclick = () => {
-    if (confirm("Confirmez-vous avoir reçu et vérifié le règlement de ce client ?")) preparePaymentConfirmation(d);
+  if (paymentConfirmationButton) paymentConfirmationButton.onclick = async () => {
+    if (!confirm("Confirmez-vous avoir reçu et vérifié le règlement de ce client ?")) return;
+    const dossier = db.dossiers.find(x => x.id === d.id);
+    if (!dossier) return;
+    if (!dossier.reglement_date) {
+      pushHistory("update", { id: dossier.id, previous: JSON.parse(JSON.stringify(dossier)) });
+      dossier.reglement_date = jour();
+    }
+    save();
+    try { await updateRemoteDossier(dossier); } catch(e) { alert("Date de règlement enregistrée localement, mais synchronisation impossible."); }
+    preparePaymentConfirmation(dossier);
+    renderAdmin(); renderFicheClient();
   };
   $("[data-fichepropose]").onclick = () => {
     const type = prompt("Type (logement/véhicule/navette) :", "logement");
@@ -2862,6 +2848,25 @@ const PRIX_OPTIONS = {
   banque: 0
 };
 
+function calculateDossierTotal(d) {
+  let total = PRIX_BASE;
+  if (d.opt_logement) {
+    const typesMap = { aparthotel: "logement_aparthotel", studio: "logement_studio", t2: "logement_t2", t3: "logement_t3", t4: "logement_t4", hotel: "logement_hotel" };
+    const key = typesMap[d.logement_type] || "logement_aparthotel";
+    total += PRIX_OPTIONS[key] || 0;
+    if (d.logement_cuisine) total += 25000;
+  }
+  if (d.opt_taxi) total += PRIX_OPTIONS.taxi;
+  if (d.opt_vehicule) {
+    const typesMap = { citadine: "vehicule_citadine", compacte: "vehicule_compacte", berline: "vehicule_berline", suv: "vehicule_suv", van: "vehicule_van", "pick-up": "vehicule_pickup" };
+    const key = typesMap[d.vehicule_type];
+    if (key) total += PRIX_OPTIONS[key] || 0;
+  }
+  if (d.opt_navette) total += PRIX_OPTIONS.navette;
+  if (d.opt_sim) total += PRIX_OPTIONS.sim;
+  return total;
+}
+
 function updateRecap() {
   const form = $("#contactForm");
   if (!form) return;
@@ -2920,6 +2925,19 @@ function updateRecap() {
 }
 document.addEventListener("change", function(e) { if (e.target.closest("#contactForm")) updateRecap(); });
 document.addEventListener("input", function(e) { if (e.target.closest("#contactForm")) updateRecap(); });
+
+function resetContactForm() {
+  const form = $("#contactForm");
+  if (form) form.reset();
+  $("#logement_opts").classList.add("hidden");
+  $("#vehicule_opts").classList.add("hidden");
+  $("#quartier").value = "";
+  $("#quartierDisplay").textContent = "";
+  if (map && marker) map.removeLayer(marker);
+  marker = null;
+  if (map) map.setView([-22.2758, 166.4580], 13);
+  updateRecap();
+}
 
 // ========== CARTE ==========
 let map, marker;
