@@ -577,7 +577,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
         </details>
         <details class="faq-item">
           <summary>Comment se passent les paiements ?</summary>
-          <p>Vous réglez Cap Nouméa par virement bancaire. Cap Nouméa coordonne les réservations et règle ensuite les prestataires — logement, véhicule, transport — selon les conditions convenues. Votre devis détaille le montant à payer à Cap Nouméa.</p>
+          <p>Vous réglez Cap Nouméa par virement bancaire en indiquant le numéro de votre devis dans le motif. Après réception et vérification du règlement, nous vous envoyons un e-mail de confirmation et de prise en charge de votre dossier. Cap Nouméa coordonne ensuite les réservations et règle les prestataires selon les conditions convenues.</p>
         </details>
         <details class="faq-item">
           <summary>Les prix sont-ils transparents ?</summary>
@@ -970,7 +970,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
         </div>
         <div class="condition-block">
           <h3>💳 Paiement & annulation</h3>
-          <p>Le client règle Cap Nouméa par <b>virement bancaire</b> à la confirmation. Cap Nouméa coordonne les réservations et règle ensuite les prestataires selon les conditions convenues. Coordonnées communiquées sur demande. Annulation avant appel = remboursement intégral. Après appel = frais engagés dus.</p>
+          <p>Le client règle Cap Nouméa par <b>virement bancaire</b> à la confirmation en indiquant le numéro de son devis dans le motif. Après réception et vérification du règlement, un e-mail de confirmation et de prise en charge est envoyé au client. Cap Nouméa coordonne les réservations et règle ensuite les prestataires selon les conditions convenues. Coordonnées communiquées sur demande. Annulation avant appel = remboursement intégral. Après appel = frais engagés dus.</p>
         </div>
         <div class="condition-block">
           <h3>📞 Contact</h3>
@@ -1841,6 +1841,14 @@ function prepareRenewalEmail(d) {
   window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
 }
 
+function preparePaymentConfirmation(d) {
+  if (!d.email) { alert("Ajoutez l’e-mail du client avant de confirmer le règlement."); return; }
+  const numeroDevis = getDevisNumero(d);
+  const subject = encodeURIComponent(`Confirmation de règlement — Devis ${numeroDevis}`);
+  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nNous confirmons la réception de votre règlement pour le devis ${numeroDevis}.\n\nNous prenons désormais en charge votre dossier et nous vous recontactons pour la suite de votre installation en Nouvelle-Calédonie.\n\nÀ très vite,\nNicolas Richette\nCap Nouméa`);
+  window.location.href = `mailto:${d.email}?subject=${subject}&body=${body}`;
+}
+
 function openDossierFiche(id) {
   const dossier = db.dossiers.find(x => x.id === id);
   if (!dossier) return;
@@ -2141,7 +2149,14 @@ function renderPartners() {
   });
 }
 
+function getDevisNumero(d) {
+  const date = String(d.createdAt || jour()).slice(0, 10).replace(/-/g, "");
+  const suffix = String(d.id || "DOSSIER").replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toUpperCase();
+  return `CN-${date}-${suffix}`;
+}
+
 function generateDevis(d) {
+  const numeroDevis = getDevisNumero(d);
   const prixBase = PRIX_BASE;
   let total = prixBase;
   
@@ -2208,6 +2223,7 @@ function generateDevis(d) {
     <div class="header">
       <img src="${COMPANY.logo}" alt="Cap Nouméa" class="devis-logo">
       <p>Devis personnalisé</p>
+      <p><b>Numéro du devis :</b> ${numeroDevis}</p>
     </div>
     <div class="client-info">
       <h3>Informations client</h3>
@@ -2224,7 +2240,7 @@ function generateDevis(d) {
     </table>
     <div class="total">Total 1er mois à régler à Cap Nouméa : ${total.toLocaleString()} XPF</div>
     <div class="conditions">
-      <b>Conditions :</b> Devis valable 30 jours. Paiement par virement bancaire à Cap Nouméa à la confirmation. Cap Nouméa coordonne les réservations et règle ensuite les prestataires selon les conditions convenues.
+      <b>Conditions :</b> Devis valable 30 jours. Pour votre virement, indiquez le numéro <b>${numeroDevis}</b> dans le motif. Après réception et vérification du règlement, nous vous envoyons un e-mail de confirmation et de prise en charge de votre dossier. Cap Nouméa coordonne les réservations et règle ensuite les prestataires selon les conditions convenues.
       Demande à faire au minimum 1 mois avant l'arrivée.
     </div>
     <div class="footer">
@@ -2239,13 +2255,13 @@ function generateDevis(d) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `devis-${d.nom.replace(/\s/g, "-")}-${jour()}.html`;
+  a.download = `devis-${numeroDevis}-${d.nom.replace(/\s/g, "-")}-${jour()}.html`;
   a.click();
   URL.revokeObjectURL(url);
   
   // Proposer aussi l'envoi par email
-  const s = encodeURIComponent(`Votre devis — Cap Nouméa`);
-  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre devis personnalisé.\n\nTotal 1er mois à régler à Cap Nouméa : ${total.toLocaleString()} XPF\n\nCap Nouméa coordonne les réservations et règle ensuite les prestataires. Nous vous recontactons sous 24h pour confirmer.\n\nÀ très vite,\nNicolas Richette`);
+  const s = encodeURIComponent(`Votre devis ${numeroDevis} — Cap Nouméa`);
+  const body = encodeURIComponent(`Bonjour ${d.nom.split(" ")[0]},\n\nVoici votre devis personnalisé.\nNuméro du devis : ${numeroDevis}\n\nTotal 1er mois à régler à Cap Nouméa : ${total.toLocaleString()} XPF\n\nPour votre virement, indiquez ce numéro de devis dans le motif. Après réception et vérification du règlement, nous vous enverrons un e-mail de confirmation et de prise en charge.\n\nCap Nouméa coordonne les réservations et règle ensuite les prestataires. Nous vous recontactons sous 24h pour confirmer.\n\nÀ très vite,\nNicolas Richette`);
   if (confirm("Devis généré ! Voulez-vous aussi envoyer un email au client ?")) {
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   }
@@ -2366,6 +2382,7 @@ function renderFicheClient() {
         <option value="termine" ${d.statut==="termine"?"selected":""}>Terminé</option>
       </select>
       <button class="btn btn-accent btn-sm" data-fichedevis="${d.id}">📄 Devis</button>
+      <button class="btn btn-accent btn-sm" data-payment-confirm="${d.id}" title="À utiliser après vérification du virement">✉️ Confirmer le règlement</button>
       <button class="btn btn-accent btn-sm" data-fichepropose="${d.id}">📨 Proposer</button>
       <button class="btn btn-accent btn-sm" data-fichemail="${d.id}">✉️ Contacter</button>
     </div>
@@ -2446,6 +2463,10 @@ function renderFicheClient() {
     window.location.href = `mailto:${d.email}?subject=${s}&body=${body}`;
   };
   $("[data-fichedevis]").onclick = () => generateDevis(d);
+  const paymentConfirmationButton = $("[data-payment-confirm]");
+  if (paymentConfirmationButton) paymentConfirmationButton.onclick = () => {
+    if (confirm("Confirmez-vous avoir reçu et vérifié le règlement de ce client ?")) preparePaymentConfirmation(d);
+  };
   $("[data-fichepropose]").onclick = () => {
     const type = prompt("Type (logement/véhicule/navette) :", "logement");
     if (!type) return;
