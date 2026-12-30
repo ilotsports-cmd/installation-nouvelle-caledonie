@@ -495,7 +495,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             🤝 Mutuelle des Fonctionnaires (MDF) : mise en relation
           </div>
         </div>
-        <p style="text-align:center;color:var(--text-light);font-size:0.85rem">Cochez vos options ci-dessous pour voir le prix total se calculer en direct.<br><span style="font-size:0.8rem">2e mois : tarif prestataire</span></p>
+        <p style="text-align:center;color:var(--text-light);font-size:0.85rem">Cochez vos options ci-dessous pour voir le prix total se calculer en direct.</p>
         <a href="#contact" style="display:block;text-align:center;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700;text-decoration:none;margin-top:16px">Faire ma demande →</a>
       </div>
     </div>
@@ -683,7 +683,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
             <label class="checkbox-item"><input type="checkbox" name="opt_logement" id="chk_logement"> 🏨 Apparthotel — dès 270 000 XPF/mois</label>
             <div id="logement_opts" class="hidden" style="margin-left:28px;margin-bottom:10px">
               <label class="checkbox-item" style="padding:8px 12px;margin-bottom:6px"><input type="checkbox" name="logement_cuisine"> 🍳 Cuisine équipée (+25 000 XPF/mois)</label>
-              <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois (tarif prestataire)</label>
+              <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="logement_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_taxi" id="chk_taxi"> 🚕 Taxi aparthotel → agence de location — dès 2 500 XPF/course</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_vehicule" id="chk_vehicule"> 🚗 Véhicule</label>
@@ -697,7 +697,7 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
                 <option value="van">Van / Minibus — dès 350 000 XPF/mois</option>
                 <option value="pick-up">Pick-up / Utilitaire — dès 315 000 XPF/mois</option>
               </select>
-              <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="vehicule_2mois"> 📅 Ajouter le 2e mois (tarif prestataire)</label>
+              <label class="checkbox-item" style="padding:8px 12px"><input type="checkbox" name="vehicule_2mois"> 📅 Ajouter le 2e mois</label>
             </div>
             <label class="checkbox-item"><input type="checkbox" name="opt_navette"> ✈️ Transfert aéroport — dès 6 000 XPF/trajet</label>
             <label class="checkbox-item"><input type="checkbox" name="opt_banque" checked> 🏦 Ouverture de compte bancaire — Accompagnement</label>
@@ -1852,7 +1852,7 @@ function generateDevis(d) {
       desc += ` (${d.logement_type === "aparthotel" ? "Apparthotel" : d.logement_type === "hotel" ? "Hôtel temporaire" : d.logement_type.toUpperCase()})`;
     }
     if (d.logement_cuisine) { prix += 25000; desc += " +cuisine (+25 000 XPF)"; }
-    if (d.logement_2mois) desc += " + 2e mois (tarif prestataire)";
+    if (d.logement_2mois) desc += " + 2e mois";
     if (prix > 0) { total += prix; desc += ` — ${prix.toLocaleString()} XPF`; }
     else desc += " — Sur devis";
     lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prix > 0 ? prix.toLocaleString() + " XPF" : "Sur devis"}</b></td></tr>`);
@@ -1866,7 +1866,7 @@ function generateDevis(d) {
       prix = PRIX_OPTIONS[typesMap[d.vehicule_type]];
       desc += ` (${d.vehicule_type})`;
     }
-    if (d.vehicule_2mois) desc += " + 2e mois (tarif prestataire)";
+    if (d.vehicule_2mois) desc += " + 2e mois";
     if (prix > 0) { total += prix; desc += ` — ${prix.toLocaleString()} XPF`; }
     else desc += " — Sur devis";
     lignes.push(`<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${desc}</td><td style="text-align:right;padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${prix > 0 ? prix.toLocaleString() + " XPF" : "Sur devis"}</b></td></tr>`);
@@ -1920,7 +1920,7 @@ function generateDevis(d) {
     <div class="total">Total 1er mois : ${total.toLocaleString()} XPF</div>
     <div class="conditions">
       <b>Conditions :</b> Devis valable 30 jours. Paiement par virement bancaire à la confirmation.
-      Le 2e mois sera facturé au tarif prestataire. Demande à faire au minimum 1 mois avant l'arrivée.
+      Demande à faire au minimum 1 mois avant l'arrivée.
     </div>
     <div class="footer">
       <p><b>${COMPANY.nom}</b> — ${COMPANY.proprietaire} — ${COMPANY.activite}</p>
@@ -2447,7 +2447,7 @@ function updateRecap() {
     let l = "🏨 Apparthotel";
     let prixLogement = PRIX_OPTIONS.logement_aparthotel;
     if (v.logement_cuisine) { prixLogement += 25000; l += " +cuisine (+25 000 XPF)"; }
-    if (v.logement_2mois) l += " +2e mois (tarif prestataire)";
+    if (v.logement_2mois) l += " +2e mois";
     total += prixLogement;
     l += ` — ${prixLogement.toLocaleString()} XPF`;
     opts.push(l);
@@ -2464,7 +2464,7 @@ function updateRecap() {
         o += ` (${v.vehicule_type})`;
       }
     }
-    if (v.vehicule_2mois) o += " +2e mois (tarif prestataire)";
+    if (v.vehicule_2mois) o += " +2e mois";
     if (prixVehicule > 0) { total += prixVehicule; o += ` — ${prixVehicule.toLocaleString()} XPF`; }
     opts.push(o);
   }
@@ -2479,7 +2479,6 @@ function updateRecap() {
   if (v.budget) lines.push(`<b>Budget logement :</b> ${v.budget} XPF/mois`);
   
   lines.push(`<br><b style="color:var(--accent)">Total 1er mois : ${total.toLocaleString()} XPF</b>`);
-  lines.push(`<span style="font-size:0.85rem;color:var(--text-light)">2e mois : tarif prestataire + commission partner</span>`);
   
   $("#recapContent").innerHTML = lines.join("<br>");
   $("#prixTotalMontant").textContent = total.toLocaleString() + " XPF";
