@@ -1239,6 +1239,16 @@ const DEFAULT_PROSPECTS = [
   { id: "eec-engie", organisation: "EEC Engie Nouvelle-Calédonie", type: "entreprise", contact: "Service clientèle", email: "clientele.eec@engie.com", tel: "+687 05 36 36", adresse: "15 rue Jean Chalier, PK 4, 98800 Nouméa, BP F3, 98848 Nouméa Cedex", source: "https://service-public.nc/contact/eec-engie", notes: "" }
 ];
 const freshProspects = () => DEFAULT_PROSPECTS.map(p => ({ statut: "a_contacter", ...p }));
+const mergeProspects = current => {
+  if (!Array.isArray(current)) return freshProspects();
+  const list = current.map(p => ({ ...p }));
+  DEFAULT_PROSPECTS.forEach(p => {
+    const existing = list.find(x => x.id === p.id);
+    if (!existing) list.push({ statut: "a_contacter", ...p });
+    else if (!existing.notes && p.notes) existing.notes = p.notes;
+  });
+  return list;
+};
 
 const DOCUMENT_STATUTS = {
   a_preparer: "À préparer",
@@ -1362,7 +1372,7 @@ function undo() {
 let db = { dossiers: [], partenaires: [], propositions: [], b2b: [], prospects: freshProspects(), email: COMPANY.email, telephone: COMPANY.telephone };
 try {
   const saved = localStorage.getItem(KEY);
-  if (saved) { db = JSON.parse(saved); if (!Array.isArray(db.prospects)) db.prospects = freshProspects(); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
+  if (saved) { db = JSON.parse(saved); db.prospects = mergeProspects(db.prospects); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
   else { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
 } catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
