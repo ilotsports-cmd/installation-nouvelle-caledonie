@@ -1028,6 +1028,32 @@ footer .footer-logo { display: block; width: 220px; max-width: 80%; height: auto
   </details>
 
   <details class="admin-section">
+    <summary>🎯 Prospects organisations</summary>
+    <div class="section-content">
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:12px">Contacts publics d’organisations à prospecter. Ces entrées ne créent pas de dossier client. Vérifiez les coordonnées avant tout envoi.</p>
+      <input id="prospectSearch" type="search" placeholder="Rechercher une organisation, une ville ou un contact…" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;margin-bottom:12px;">
+      <div id="prospectsList"></div>
+      <form id="prospectForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+        <input name="organisation" required placeholder="Organisation *">
+        <select name="type">
+          <option value="collectivite">🏛️ Collectivité</option>
+          <option value="entreprise">🏢 Entreprise</option>
+          <option value="association">🤝 Association</option>
+          <option value="autre">Autre</option>
+        </select>
+        <input name="contact" placeholder="Contact / service">
+        <input name="email" type="email" placeholder="Email">
+        <input name="tel" placeholder="Téléphone">
+        <input name="adresse" placeholder="Adresse">
+        <input name="source" type="url" placeholder="Source (URL)">
+        <input name="notes" placeholder="Notes">
+        <button class="btn btn-primary" type="submit" id="btnProspectSubmit" style="grid-column:1/-1">+ Ajouter le prospect</button>
+        <button class="btn btn-outline" type="button" id="btnProspectCancel" style="grid-column:1/-1;display:none">Annuler la modification</button>
+      </form>
+    </div>
+  </details>
+
+  <details class="admin-section">
     <summary>📨 Propositions reçues des prestataires</summary>
     <div class="section-content">
       <div id="propositionsList"></div>
@@ -1173,6 +1199,46 @@ const DEFAULT_PARTNERS = [
   { id: "p7", nom: "Mutuelle des Fonctionnaires (MDF)", email: "", type: "mutuelle", tel: "27 28 21", agre: true }
 ];
 
+const DEFAULT_PROSPECTS = [
+  { id: "gouv-nc", organisation: "Gouvernement de la Nouvelle-Calédonie", type: "collectivite", contact: "Formulaire de contact en ligne", email: "", tel: "+687 24 65 65", adresse: "Immeuble le Lys Rouge, angle des rues Galliéni et Anatole France, BP M2, 98849 Nouméa Cedex", source: "https://gouv.nc/webform/contactez-nous", notes: "" },
+  { id: "congres-nc", organisation: "Congrès de la Nouvelle-Calédonie", type: "collectivite", contact: "Secrétariat général", email: "sg@congres.nc", tel: "05 20 14", adresse: "1 boulevard Vauban, Nouméa", source: "https://www.congres.nc/contact/", notes: "" },
+  { id: "senat-coutumier", organisation: "Sénat coutumier de la Nouvelle-Calédonie", type: "collectivite", contact: "Secrétariat", email: "senat-coutumier@gouv.nc", tel: "+687 24 20 00", adresse: "68 avenue James Cook, BP 1059, 98845 Nouméa Cedex", source: "https://www.nouvelle-caledonie.gouv.fr/Services-de-l-Etat/La-Nouvelle-Caledonie/Institutions-du-territoire/Le-senat-coutumier-de-la-Nouvelle-Caledonie/Coordonnees-et-contacts", notes: "" },
+  { id: "vice-rectorat", organisation: "Vice-rectorat de la Nouvelle-Calédonie", type: "collectivite", contact: "Service concerné", email: "", tel: "+687 26 61 00", adresse: "BP G4, 98848 Nouméa Cedex", source: "https://www.ac-noumea.nc/spip.php?article17=", notes: "" },
+  { id: "province-sud", organisation: "Province Sud", type: "collectivite", contact: "Accueil", email: "contact@province-sud.nc", tel: "+687 20 30 40", adresse: "6 route des Artifices - Mozelle, 98800 Nouméa", source: "https://mouv.province-sud.nc/contact", notes: "" },
+  { id: "province-nord-ddee", organisation: "Province Nord — Direction du développement économique et de l’environnement", type: "collectivite", contact: "DDEE", email: "ddee.contact@province-nord.nc", tel: "+687 47 72 39", adresse: "41 avenue Jimmy Welepane, BP 41, 98860 Koohnê (Koné)", source: "https://service-public.nc/contact/direction-du-developpement-economique-et-de-l-environnement-province-nord", notes: "" },
+  { id: "province-iles", organisation: "Province des Îles Loyauté — Service des Ressources Humaines", type: "collectivite", contact: "Secrétariat général", email: "sec_dag@loyalty.nc", tel: "", adresse: "Hôtel de la province des Îles Loyauté, Wé, 98820 Lifou", source: "https://service-public.nc/annuaire/service-des-ressources-humaines-dag-province-des-iles-loyaute", notes: "" },
+  { id: "mairie-noumea", organisation: "Mairie de Nouméa", type: "collectivite", contact: "Direction de la vie citoyenne, éducative et sportive", email: "mairie@ville-noumea.nc", tel: "+687 27 07 35", adresse: "16 rue du Général Mangin, Hôtel de ville, 98800 Nouméa", source: "https://service-public.nc/annuaire/direction-de-la-vie-citoyenne-educative-et-sportive-dvces-mairie-de-noumea", notes: "" },
+  { id: "tpi-noumea", organisation: "Tribunal de première instance de Nouméa", type: "collectivite", contact: "Greffe / formulaire en ligne", email: "", tel: "+687 27 93 50", adresse: "rue de Metz, BP F4, 98848 Nouméa Cedex", source: "https://service-public.nc/contact/tribunal-de-premiere-instance-de-noumea", notes: "" },
+  { id: "tribunal-administratif", organisation: "Tribunal administratif de Nouvelle-Calédonie", type: "collectivite", contact: "Greffe", email: "greffe.ta-noumea@juradm.fr", tel: "+687 25 06 30", adresse: "85 rue Charles de Gaulle, BP Q3, 98851 Nouméa Cedex", source: "https://nouvelle-caledonie.tribunal-administratif.fr/vos-demarches/contacts-et-informations-pratiques", notes: "" },
+  { id: "cour-appel-noumea", organisation: "Cour d’appel de Nouméa", type: "collectivite", contact: "Formulaire de contact", email: "", tel: "+687 27 93 50", adresse: "rue de Metz, BP F4, 98848 Nouméa Cedex", source: "https://www.cours-appel.justice.fr/noumea/contact", notes: "" },
+  { id: "rsma-noumea", organisation: "RSMA-NC — Cellule recrutement Nouméa", type: "collectivite", contact: "Cellule recrutement", email: "smarecrute@rsma.nc", tel: "+687 28 98 84", adresse: "La Maison du SMA, 11 boulevard Vauban, 98800 Nouméa", source: "https://service-public.nc/contact/cellule-recrutement-du-rsma-nc-noumea", notes: "" },
+  { id: "dirisi-base-navale", organisation: "Forces armées en Nouvelle-Calédonie — DIRISI / Base navale", type: "collectivite", contact: "DIRISI Nouméa", email: "", tel: "+687 29 41 26", adresse: "Base navale, BP 38, 98843 Nouméa Cedex", source: "http://forcesarmees.nc/index.php/fanc/dirisi", notes: "Contact militaire professionnel." },
+  { id: "base-aerienne-186", organisation: "Base aérienne 186 Nouméa-Tontouta", type: "collectivite", contact: "Secrétariat de base", email: "", tel: "+687 44 45 94", adresse: "BP 38, Tontouta, Païta", source: "https://www.facebook.com/ba186Tontouta/", notes: "Coordonnées publiques à revérifier." },
+  { id: "cht-gaston-bourret", organisation: "Centre Hospitalier Territorial Gaston-Bourret", type: "collectivite", contact: "Standard", email: "info@cht.nc", tel: "+687 20 80 00", adresse: "110 boulevard Joseph-Wamytan, BP J5, 98849 Nouméa Cedex", source: "https://www.cht.nc/contacts/", notes: "" },
+  { id: "chs-albert-bousquet", organisation: "Centre hospitalier spécialisé Albert Bousquet", type: "collectivite", contact: "Secrétariat de la direction générale", email: "sec.direction@chs.nc", tel: "+687 24 36 31", adresse: "42 rue du Dr Eschembrenner, BP 120, 98845 Nouméa Cedex", source: "https://www.chs.nc/contact", notes: "" },
+  { id: "unc", organisation: "Université de la Nouvelle-Calédonie", type: "collectivite", contact: "Accueil de l’université", email: "", tel: "+687 29 02 90", adresse: "Campus de Nouville, 98800 Nouméa", source: "https://service-public.nc/contact/accueil-de-l-universite", notes: "" },
+  { id: "dass-nc", organisation: "Direction des Affaires sanitaires et sociales de la Nouvelle-Calédonie", type: "collectivite", contact: "DASS NC", email: "dass@gouv.nc", tel: "+687 24 37 00", adresse: "7 avenue Paul Doumer, BP M2, 98849 Nouméa", source: "https://service-public.nc/contact/direction-des-affaires-sanitaires-et-sociales-de-la-nouvelle-caledonie", notes: "" },
+  { id: "drhfpnc", organisation: "Direction des Ressources Humaines, de la Formation et de la Pause de la Nouvelle-Calédonie", type: "collectivite", contact: "DRHFPNC", email: "drhfpnc@gouv.nc", tel: "", adresse: "18 avenue Paul Doumer, BP M2, 98800 Nouméa", source: "https://service-public.nc/contact/drhfpnc", notes: "" },
+  { id: "cafat", organisation: "CAFAT — Service assurance maladie", type: "collectivite", contact: "Service assurance maladie", email: "maladie@cafat.nc", tel: "+687 25 58 10", adresse: "4 rue du Général Mangin, 98800 Nouméa", source: "https://service-public.nc/contact/service-assurance-maladie-cafat", notes: "" },
+  { id: "opt-nc", organisation: "Office des Postes et Télécommunications de Nouvelle-Calédonie", type: "collectivite", contact: "Service clientèle", email: "1000@opt.nc", tel: "+687 26 82 00", adresse: "Port Plaisance, 2 rue Paul Montchovet, 98841 Nouméa Cedex", source: "https://office.opt.nc/fr/l-opt-nc/contact", notes: "" },
+  { id: "panc", organisation: "Port Autonome de la Nouvelle-Calédonie", type: "collectivite", contact: "Standard", email: "", tel: "+687 25 50 00", adresse: "BP 14, 98845 Nouméa Cedex", source: "https://noumeaport.nc/contacts/", notes: "" },
+  { id: "ace", organisation: "Agence Calédonienne de l’Énergie", type: "collectivite", contact: "Accueil", email: "contact@agence-energie.nc", tel: "+687 28 58 28", adresse: "34 rue de l’Alma, BP 5536, 98853 Nouméa Cedex", source: "https://gouv.nc/etablissement-public/agence-caledonienne-de-lenergie", notes: "" },
+  { id: "cci-nc", organisation: "Chambre de commerce et d’industrie de Nouvelle-Calédonie", type: "collectivite", contact: "Accueil", email: "cci@cci.nc", tel: "+687 24 31 00", adresse: "15 rue de Verdun, BP M3, 98849 Nouméa Cedex", source: "https://www.cci.nc/contactez-nous", notes: "" },
+  { id: "cma-nc", organisation: "Chambre de métiers et de l’artisanat de Nouvelle-Calédonie", type: "collectivite", contact: "Service communication", email: "service.com@cma.nc", tel: "+687 28 23 37", adresse: "10 avenue James Cook, BP 4186, Nouméa", source: "https://www.cma.nc/mentions-legales", notes: "" },
+  { id: "medef-nc", organisation: "MEDEF Nouvelle-Calédonie", type: "entreprise", contact: "Formulaire de contact", email: "", tel: "+687 27 35 25", adresse: "6 rue Jean Jaurès, 98800 Nouméa", source: "https://www.medef.nc/contact", notes: "" },
+  { id: "wwf-nc", organisation: "WWF Nouvelle-Calédonie", type: "association", contact: "Secrétariat", email: "secretariat@wwf.nc", tel: "+687 27 50 25", adresse: "Parc forestier Michel-Corbasson, route du Mont Té, BP 692, 98845 Nouméa Cedex", source: "https://www.wwf.fr/faq/nouvelle-caledonie", notes: "" },
+  { id: "asnnc", organisation: "Association pour la Sauvegarde de la Nature Néo-Calédonienne", type: "association", contact: "Secrétariat", email: "asnnc@canl.nc", tel: "+687 28 32 75", adresse: "12 boulevard Vauban, Centre-Ville, 98800 Nouméa", source: "https://ladresse.nc/entreprise/association-sauvegarde-nature/", notes: "" },
+  { id: "fol-nc", organisation: "Fédération des Œuvres Laïques de Nouvelle-Calédonie", type: "association", contact: "Secrétariat", email: "secretariat@folnc.nc", tel: "+687 27 21 40", adresse: "51 rue du Pasteur Marcel Ariège, Centre culturel Marcel Bousquet, 98800 Nouméa", source: "https://fol.nc/contact/", notes: "Coordonnées publiques à revérifier." },
+  { id: "smsp", organisation: "Société Minière du Sud Pacifique", type: "entreprise", contact: "Communication", email: "communication@smsp.nc", tel: "+687 28 13 53", adresse: "9 rue d’Austerlitz, Immeuble SAM3, BP 66, 98845 Nouméa Cedex", source: "https://smsp.nc/contact/", notes: "" },
+  { id: "sln", organisation: "Société Le Nickel", type: "entreprise", contact: "Communication", email: "com@eramet-sln.com", tel: "+687 24 55 55", adresse: "2 rue Desjardins, Doniambo, BP E5, 98848 Nouméa Cedex", source: "https://sln.eramet.com/mentions-legales/", notes: "" },
+  { id: "sct", organisation: "Société Calédonienne de Transports", type: "entreprise", contact: "Accueil", email: "sct@sct.nc", tel: "+687 28 42 23", adresse: "23 rue d’Austerlitz, BP 11688, Centre Ville, Nouméa", source: "https://www.sct.nc/contact/", notes: "" },
+  { id: "aircalin", organisation: "Aircalin", type: "entreprise", contact: "Agence Nouméa", email: "", tel: "+687 26 55 00", adresse: "47 rue de Sébastopol, BP 3736, 98846 Nouméa Cedex", source: "https://www.aircalin.nc/fr/contact/nous-contacter", notes: "" },
+  { id: "air-caledonie", organisation: "Air Calédonie", type: "entreprise", contact: "Agence de Magenta", email: "", tel: "+687 25 21 77", adresse: "Aérodrome de Magenta, BP 212, 98845 Nouméa Cedex", source: "https://www.air-caledonie.nc/contact/", notes: "" },
+  { id: "cma-cgm", organisation: "CMA CGM Nouvelle-Calédonie", type: "entreprise", contact: "Agence Nouméa", email: "", tel: "+687 27 01 86", adresse: "14 avenue James Cook, Nouville, BP 10899, 98805 Nouméa Cedex", source: "https://www.cma-cgm.com/local/NC-343/offices-contacts", notes: "" },
+  { id: "eec-engie", organisation: "EEC Engie Nouvelle-Calédonie", type: "entreprise", contact: "Service clientèle", email: "clientele.eec@engie.com", tel: "+687 05 36 36", adresse: "15 rue Jean Chalier, PK 4, 98800 Nouméa, BP F3, 98848 Nouméa Cedex", source: "https://service-public.nc/contact/eec-engie", notes: "" }
+];
+const freshProspects = () => DEFAULT_PROSPECTS.map(p => ({ statut: "a_contacter", ...p }));
+
 const DOCUMENT_STATUTS = {
   a_preparer: "À préparer",
   demande: "Demandé",
@@ -1292,12 +1358,12 @@ function undo() {
   save(); renderAdmin(); alert("Action annulée.");
 }
 
-let db = { dossiers: [], partenaires: [], propositions: [], b2b: [], email: COMPANY.email, telephone: COMPANY.telephone };
+let db = { dossiers: [], partenaires: [], propositions: [], b2b: [], prospects: freshProspects(), email: COMPANY.email, telephone: COMPANY.telephone };
 try {
   const saved = localStorage.getItem(KEY);
-  if (saved) { db = JSON.parse(saved); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
-  else db.partenaires = [...DEFAULT_PARTNERS];
-} catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; }
+  if (saved) { db = JSON.parse(saved); if (!Array.isArray(db.prospects)) db.prospects = freshProspects(); if (!db.email) db.email = COMPANY.email; if (!db.telephone) db.telephone = COMPANY.telephone; DEFAULT_PARTNERS.forEach(p => { if (!db.partenaires.some(e => e.id === p.id)) db.partenaires.push(p); }); }
+  else { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
+} catch(e) { db.partenaires = [...DEFAULT_PARTNERS]; db.prospects = freshProspects(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 
 async function supabaseRpc(fn, params) {
@@ -2255,6 +2321,101 @@ function renderOrganisations() {
   });
 }
 
+let prospectEditingId = null;
+
+function resetProspectForm() {
+  const form = $("#prospectForm");
+  if (!form) return;
+  form.reset();
+  prospectEditingId = null;
+  $("#btnProspectSubmit").textContent = "+ Ajouter le prospect";
+  $("#btnProspectCancel").style.display = "none";
+}
+
+function renderProspects() {
+  const query = ($("#prospectSearch")?.value || "").trim().toLowerCase();
+  const typeLabels = { entreprise: "🏢 Entreprise", association: "🤝 Association", collectivite: "🏛️ Collectivité", autre: "Autre" };
+  const statutLabels = { a_contacter: "À contacter", contacte: "Contacté", qualifie: "Qualifié" };
+  const list = (db.prospects || []).filter(p => {
+    if (!query) return true;
+    return [p.organisation, p.adresse, p.contact, p.email, p.tel].join(" ").toLowerCase().includes(query);
+  }).sort((a, b) => String(a.organisation || "").localeCompare(String(b.organisation || ""), "fr"));
+  $("#prospectsList").innerHTML = list.length ? list.map(p => {
+    const statut = p.statut || "a_contacter";
+    const sourceOk = p.source && /^https?:\/\//.test(p.source);
+    return `<div class="dossier-card" style="border-left-color:var(--accent)">
+      <div class="dossier-header">
+        <h4>${esc(p.organisation)} <span class="pack-badge">${esc(typeLabels[p.type] || p.type || "Organisation")}</span></h4>
+        <div class="dossier-meta">${esc(p.adresse || "Adresse non publiée")}</div>
+      </div>
+      <div style="font-size:0.85rem;margin:8px 0">
+        <b>Email :</b> ${p.email ? `<a href="mailto:${esc(p.email)}" style="color:var(--accent)">${esc(p.email)}</a>` : "Non publié"}<br>
+        <b>Téléphone :</b> ${p.tel ? `<a href="tel:${esc(p.tel)}" style="color:var(--accent)">${esc(p.tel)}</a>` : "Non publié"}<br>
+        <b>Contact :</b> ${esc(p.contact || "Non précisé")}
+      </div>
+      ${p.notes ? `<p style="font-size:0.8rem;color:var(--text-light);margin-bottom:8px">${esc(p.notes)}</p>` : ""}
+      ${sourceOk ? `<a href="${esc(p.source)}" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--accent)">Source publique ↗</a>` : ""}
+      <div class="dossier-actions">
+        <select class="btn btn-outline btn-sm" data-prospect-statut="${esc(p.id)}" style="width:auto">
+          ${Object.entries(statutLabels).map(([value, label]) => `<option value="${value}" ${statut === value ? "selected" : ""}>${label}</option>`).join("")}
+        </select>
+        ${p.email ? `<button class="btn btn-accent btn-sm" data-prospect-mail="${esc(p.id)}">✉️ Contacter</button>` : ""}
+        ${p.tel ? `<button class="btn btn-outline btn-sm" data-prospect-call="${esc(p.id)}">📞 Appeler</button>` : ""}
+        <button class="btn btn-outline btn-sm" data-prospect-edit="${esc(p.id)}">Modifier</button>
+        <button class="btn btn-outline btn-sm" data-prospect-del="${esc(p.id)}" style="color:#dc2626">✕</button>
+      </div>
+    </div>`;
+  }).join("") : `<p style="color:var(--text-light);text-align:center;padding:16px">Aucun prospect trouvé.</p>`;
+
+  $$("[data-prospect-statut]").forEach(s => s.onchange = () => {
+    const p = (db.prospects || []).find(x => x.id === s.dataset.prospectStatut);
+    if (p) { p.statut = s.value; save(); }
+  });
+  $$("[data-prospect-mail]").forEach(b => b.onclick = () => {
+    const p = (db.prospects || []).find(x => x.id === b.dataset.prospectMail);
+    if (!p || !p.email) return;
+    const s = encodeURIComponent("Cap Nouméa — installation de vos équipes");
+    const body = encodeURIComponent(`Bonjour,\n\nJe suis Nicolas Richette, Cap Nouméa. Je peux vous accompagner pour l’installation de vos équipes en Nouvelle-Calédonie.\n\nSeriez-vous disponible pour en discuter ?\n\nCordialement,\nNicolas Richette`);
+    window.location.href = `mailto:${p.email}?subject=${s}&body=${body}`;
+  });
+  $$("[data-prospect-call]").forEach(b => b.onclick = () => {
+    const p = (db.prospects || []).find(x => x.id === b.dataset.prospectCall);
+    if (p && p.tel) window.location.href = `tel:${p.tel}`;
+  });
+  $$("[data-prospect-edit]").forEach(b => b.onclick = () => {
+    const p = (db.prospects || []).find(x => x.id === b.dataset.prospectEdit);
+    if (!p) return;
+    const form = $("#prospectForm");
+    ["organisation", "type", "contact", "email", "tel", "adresse", "source", "notes"].forEach(k => { form.elements[k].value = p[k] || ""; });
+    prospectEditingId = p.id;
+    $("#btnProspectSubmit").textContent = "✅ Enregistrer";
+    $("#btnProspectCancel").style.display = "block";
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $$("[data-prospect-del]").forEach(b => b.onclick = () => {
+    const id = b.dataset.prospectDel;
+    if (!confirm("Supprimer ce prospect ?")) return;
+    db.prospects = (db.prospects || []).filter(x => x.id !== id);
+    if (prospectEditingId === id) resetProspectForm();
+    save(); renderAdmin();
+  });
+}
+
+$("#prospectSearch").oninput = renderProspects;
+$("#prospectForm").onsubmit = function(e) {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(this));
+  if (prospectEditingId) {
+    const p = (db.prospects || []).find(x => x.id === prospectEditingId);
+    if (p) Object.assign(p, v);
+  } else {
+    if (!Array.isArray(db.prospects)) db.prospects = [];
+    db.prospects.push({ id: uid(), statut: "a_contacter", ...v });
+  }
+  save(); resetProspectForm(); renderAdmin();
+};
+$("#btnProspectCancel").onclick = resetProspectForm;
+
 function renderAlertes() {
   const alertes = [];
   const today = new Date();
@@ -2402,7 +2563,7 @@ ${COMPANY.telephone}`;
 }
 
 function renderAdmin() {
-  renderStats(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderSereniteToolbox();
+  renderStats(); renderCA(); renderAlertes(); renderRenewals(); renderDossiers(); renderPartners(); renderPropositions(); renderOrganisations(); renderProspects(); renderSereniteToolbox();
   $("#monEmail").value = db.email || COMPANY.email;
   $("#monTelephone").value = db.telephone || COMPANY.telephone;
   $("#monRib").value = getRib();
@@ -2414,7 +2575,7 @@ $("#monTelephone").onchange = function() { db.telephone = this.value.trim(); sav
 $("#monRib").onchange = function() { setRib(this.value.trim()); };
 $("#btnExport").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"})); a.download = `accueil-${jour()}.json`; a.click(); };
 $("#btnImport").onclick = () => $("#fileInput").click();
-$("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
+$("#fileInput").onchange = async function() { try { const d = JSON.parse(await this.files[0].text()); if (confirm("Remplacer ?")) { db = d; if (!Array.isArray(db.prospects)) db.prospects = []; save(); renderAdmin(); } } catch(e) { alert("Invalide."); } this.value = ""; };
 
 // ========== RÉCAPITULATIF DYNAMIQUE ==========
 const PRIX_BASE = 80000;
